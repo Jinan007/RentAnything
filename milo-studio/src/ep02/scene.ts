@@ -110,7 +110,7 @@ export function createScene(canvas: HTMLCanvasElement) {
   const L = (a: number[][], b: number[][], k: number) => a.map((p, i) => p.map((v, j) => Math.round(lerp(v, b[i][j], k) * 10) / 10));
   const R0 = [[98, 172], [150, 232], [136, 300]], L0 = [[-98, 172], [-150, 232], [-136, 300]], UP = [[-98, 172], [-222, 128], [-226, -40]];
   const POSE: Record<string, [number[][], number[][]]> = {
-    hang: [L0, R0], wave: [UP, R0], stuck: [UP, R0], stretch: [[[-98, 172], [-226, 70], [-196, -120]], [[98, 172], [196, 236], [286, 262]]], bigger: [[[-98, 172], [-250, 60], [-170, -236]], [[98, 172], [206, 214], [312, 204]]],
+    hang: [L0, R0], wave: [UP, R0], stuck: [UP, R0], stretch: [[[-98, 172], [-226, 70], [-196, -120]], [[98, 172], [186, 236], [246, 262]]], bigger: [[[-98, 172], [-250, 60], [-170, -236]], [[98, 172], [186, 214], [250, 196]]],
     point: [[[-98, 172], [-206, 60], [-224, -190]], R0], shrug: [[[-98, 172], [-190, 250], [-206, 178]], [[98, 172], [172, 268], [232, 238]]],
   };
   const ARMS: [number, string][] = [[-9, 'shrug'], [-.3, 'hang'], [A.milo2 - .16, 'wave'], [E.hug, 'stuck'], [A.brain5 + .12, 'stretch'], [A.brain6 + .1, 'bigger'], [E.point - .06, 'point'], [E.board, 'hang'], [E.out + .1, 'shrug']];
@@ -136,7 +136,7 @@ export function createScene(canvas: HTMLCanvasElement) {
     let arms = [L(prev[0], pose[0], ak), L(prev[1], pose[1], ak)];
     const swing = name === 'wave' ? 46 * Math.sin((t - A.milo2) * 17) : name === 'stuck' ? 5 * Math.sin(t * 40) * cl(1 - (t - E.hug) / .5) + (t > E.crow ? 2.5 * Math.sin(t * 46) : 0) : 0;
     arms = arms.map((a, n) => [a[0], [a[1][0] + sway(n + 1), a[1][1] + sway(n + 3)], [a[2][0] + sway(n + 5) * 1.3 + (n ? 0 : swing), a[2][1] + sway(n + 7) * 1.3 - (name === 'hang' ? vm * 9 : 0)]]);
-    const base = [[-9, 4], [-.2, -4], [A.milo1 - .1, 5], [E.freeze + .3, 4], [A.milo2 - .16, 8], [E.hug, 3], [A.grandma1 + .4, -8], [E.freeze2, 2], [A.milo3, -6], [A.brain5 + .1, 11], [A.brain6 + .1, 17], [E.point - .06, -7], [E.stop, 0], [A.milo4 - .1, 7], [E.board, -9], [E.out, 5]];
+    const base = [[-9, 4], [-.2, -4], [A.milo1 - .1, 5], [E.freeze + .3, 4], [A.milo2 - .16, 8], [E.hug, 3], [A.grandma1 + .4, -8], [E.freeze2, 2], [A.milo3, -6], [A.brain5 + .1, 11], [A.brain6 + .1, 17], [A.brain7 - .24, -5], [E.point - .06, -7], [E.stop, 0], [A.milo4 - .1, 7], [E.board, -9], [E.out, 5]];
     let b0 = base[0][1]; for (const [a, v] of base) if (t >= a) b0 = lerp(b0, v, Math.min(1.12, spring(t, a, 1.4, 9)));
     const tilt = b0 + noise(t * .9, 11) * 2.4 + jolt * 7 + vm * 4 * hash(Math.floor(t * 2.2)), hx = noise(t * .7, 12) * 5, hy = noise(t * 1.1, 13) * 3 - jolt * 16 + vm * 6;
     e = {...e, tuft: (e.tuft ?? 0) + noise(t * 1.6, 14) * 7 - jolt * 26} as Expr;

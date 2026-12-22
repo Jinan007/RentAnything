@@ -32,7 +32,7 @@ export const Episode: React.FC = () => {
       <canvas ref={ref} width={W} height={H} style={{width: W, height: H}} />
       <AbsoluteFill style={{opacity: k, background: 'radial-gradient(ellipse 62% 46% at 50% 46%, rgba(18,20,48,0) 45%, rgba(18,20,48,.38) 100%)'}} />
       <AbsoluteFill style={{opacity: flash * .6, background: '#dfe8ff'}} />
-      {t >= E.away + .4 && t < E.stop2 + .1 ? <div style={{position: 'absolute', top: H * .16, width: W, textAlign: 'center', transform: `rotate(-2deg) scale(${.8 + .2 * up(E.away + .4, .1)})`}}><span style={{font: '66px "Archivo Black", Arial', color: '#2b1a2a', background: '#ffd23f', border: '10px solid #2b1a2a', borderRadius: 18, padding: '10px 30px', whiteSpace: 'nowrap'}}>ONE BUS RIDE LATER</span></div> : null}
+      {t >= E.away + .4 && t < Math.min(E.stop2 + .1, timing.lines.find((l) => l.id === 'denise2')!.start - .3) - .001 ? <div style={{position: 'absolute', top: H * .16, width: W, textAlign: 'center', transform: `rotate(-2deg) scale(${.8 + .2 * up(E.away + .4, .1)})`}}><span style={{font: '66px "Archivo Black", Arial', color: '#2b1a2a', background: '#ffd23f', border: '10px solid #2b1a2a', borderRadius: 18, padding: '10px 30px', whiteSpace: 'nowrap'}}>ONE BUS RIDE LATER</span></div> : null}
       <Caption t={t} />
       <Audio src={staticFile('ep02/mix.mp3')} />
     </AbsoluteFill>

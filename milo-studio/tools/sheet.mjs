@@ -7,7 +7,7 @@ const W = 2000, H = 2050, at = (x, y, k, s) => `<g transform="translate(${x} ${y
 const txt = (x, y, t, size = 26, w = 700, a = 'middle', col = C.ink) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" text-anchor="${a}" fill="${col}">${t}</text>`;
 const shadow = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx * .13}" fill="#2b1a2a" opacity=".16"/>`;
 let s = `<rect width="${W}" height="${H}" fill="#f7e6cf"/><path d="M0,0H${W}V880Q1000,960 0,880Z" fill="#9ccfc6"/>`;
-s += txt(70, 96, 'MILO OVERTHINKS', 60, 900, 'start') + txt(72, 140, 'Character sheet v2', 28, 600, 'start');
+s += txt(70, 96, "MILO'S BRAIN", 60, 900, 'start') + txt(72, 140, 'Character sheet v2', 28, 600, 'start');
 const floor = 860, k = .92, y = floor - 452 * k;
 s += shadow(290, floor, 170) + at(290, y, k, miloFront()) + txt(290, 920, 'Front');
 s += shadow(740, floor, 170) + at(740, y, k, miloFront({expr: 'panic', arms: 'shrug', brain: brainFront({expr: 'selling', arms: 'point'})})) + txt(740, 920, 'With Brain in his hood');

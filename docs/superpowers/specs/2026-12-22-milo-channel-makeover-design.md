@@ -16,7 +16,7 @@ The channel is stuck at 1-2k views and 80 subscribers. The stick-figure advice v
 **It has failed if:** Milo gives advice, a narrator explains the joke, the joke makes fun of Milo for being poor, or it looks like a copy of another channel.
 
 ## The show
-**Working name:** *Milo Overthinks*. "Milo" alone is a drinks brand and an existing kids' TV series, so the channel shouldn't be called just "Milo".
+**Name:** *Milo's Brain* (first called Milo Overthinks). "Milo" alone is a drinks brand and an existing kids' TV series, so the channel shouldn't be called just "Milo".
 **One line:** Small everyday problems, handled as badly as possible by a man and his own brain.
 **Audience (assumed):** English speakers, about 16-30.
 
@@ -77,8 +77,7 @@ Card-decline jokes are already a popular meme. That shows people get it, but it'
 ## Channel page
 - Keep the existing channel and its old videos.
 - Once three Milo Shorts are ready, change the name, picture, banner and description together.
-- Picture: Milo's face, with Brain peeking out of the hood, on teal.
-- Banner: Milo in a queue, everyone staring. Text: "It's fine. It's fine."
+- Pictures: `milo-studio/brand/`, drawn by `tools/brand.mjs`. Both show the freeze: a cold blue world staring, only Milo and Brain lit.
 - Description: "Milo is doing his best. His brain is not helping."
 - Handle availability must be checked on YouTube before we commit to the name.
 

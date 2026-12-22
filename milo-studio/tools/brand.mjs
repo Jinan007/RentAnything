@@ -1,4 +1,4 @@
-// Channel pictures: brand/logo.png (800x800, safe inside a circle) and brand/banner-<name>.png (2560x1440). usage: node tools/brand.mjs [preview dir]
+// Channel pictures: brand/logo.png (800x800, safe inside a circle) and brand/banner.png (2560x1440). usage: node tools/brand.mjs [preview dir]
 // The idea is the show's freeze: the world is cold and blue and staring, only Milo and Brain are lit.
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -37,16 +37,16 @@ b += `<g filter="url(#cold)">${cold('office', 60, 700, .84, 15, 7) + cold('grand
 b += `<g filter="url(#sticker)">${at(1690, 768, 1.06, pair({...look('fake', 13, -1), eye: 1.1}, 'selling', 'point', 1.6, 30, -80, -5))}</g>`;
 b += `<rect y="1100" width="${W}" height="350" fill="#222e58"/><rect y="1100" width="${W}" height="46" fill="#3a4a80"/><ellipse cx="1700" cy="1128" rx="560" ry="26" fill="#ffd98a" opacity=".85"/><g filter="url(#sticker)">${at(1330, 1060, .95, candle(0, 0))}</g>`;
 b += `<text x="604" y="912" font-size="37" fill="#9fb2ee" letter-spacing="1.5">It’s fine. It’s fine. It’s fine.</text>`;
-const NAMES = {'milo-overthinks': word(600, 702, 184, 'MILO', '#ffc53d', 3) + word(600, 838, 109, 'OVERTHINKS', CREAM, 9), 'milos-brain': word(600, 676, 150, 'MILO’S', '#ffc53d', 3) + word(600, 848, 184, 'BRAIN', CREAM, 8)};
+b += word(600, 676, 150, 'MILO’S', '#ffc53d', 3) + word(600, 848, 184, 'BRAIN', CREAM, 8);
 
 const br = await chromium.launch(), pg = await br.newPage();
 const shot = async (path, w, h, s) => { await pg.setViewportSize({width: w, height: h}); await pg.setContent(`<style>@font-face{font-family:AB;src:url(data:font/woff2;base64,${font})}body{margin:0}</style><svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" font-family="AB">${s}</svg>`); await pg.evaluate(() => document.fonts.load('80px AB').then(() => document.fonts.ready)); await pg.screenshot({path}); };
 const PICK = 'night', dir = process.argv[2];
-await shot('brand/logo.png', 800, 800, logo(PICK)); for (const n in NAMES) await shot(`brand/banner-${n}.png`, W, H, b + NAMES[n]);
+await shot('brand/logo.png', 800, 800, logo(PICK)); await shot('brand/banner.png', W, H, b);
 if (dir) { // how YouTube crops them, at the sizes people see
-  const img = (p) => `data:image/png;base64,${readFileSync(p).toString('base64')}`, bans = Object.keys(NAMES).map((n) => img(`brand/banner-${n}.png`)), lo = img('brand/logo.png');
+  const img = (p) => `data:image/png;base64,${readFileSync(p).toString('base64')}`, ban = img('brand/banner.png'), lo = img('brand/logo.png');
   const crop = (ban, y, w) => `<svg x="40" y="${y}" width="${w * .58}" height="${423 * .58}" viewBox="${(W - w) / 2} 508 ${w} 423"><image href="${ban}" width="${W}" height="${H}"/></svg>`;
   const circ = (x, y, r) => `<clipPath id="c${r}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><image href="${lo}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" clip-path="url(#c${r})"/>`;
-  await shot(`${dir}/brand_preview.png`, 1560, 1330, `<rect width="1560" height="1330" fill="#fff"/>${crop(bans[0], 20, 2560)}${crop(bans[1], 285, 2560)}${crop(bans[0], 550, 1546)}${crop(bans[1], 815, 1546)}<image href="${bans[0]}" x="960" y="1080" width="400"/>${circ(1220, 760, 200)}${circ(1450, 640, 48)}${circ(1450, 740, 24)}`);
+  await shot(`${dir}/brand_preview.png`, 1560, 1330, `<rect width="1560" height="1330" fill="#fff"/>${crop(ban, 20, 2560)}${crop(ban, 550, 1546)}<image href="${ban}" x="960" y="1080" width="400"/>${circ(1220, 760, 200)}${circ(1450, 640, 48)}${circ(1450, 740, 24)}`);
 }
 await br.close();

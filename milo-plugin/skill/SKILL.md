@@ -1,9 +1,9 @@
 ---
 name: milo-overthinks
-description: Plan, write, build, voice, check and render episodes of the YouTube Shorts series Milo Overthinks (Milo in the mustard hoodie, his Brain in the hood). Use whenever the user mentions Milo, Brain, Denise, Meh Mart, "the next episode", or wants a new Short, script, character, set, voice or fix for this channel.
+description: Plan, write, build, voice, check and render episodes of the YouTube Shorts series Milo's Brain (formerly Milo Overthinks) (Milo in the mustard hoodie, his Brain in the hood). Use whenever the user mentions Milo, Brain, Denise, Meh Mart, "the next episode", or wants a new Short, script, character, set, voice, title, thumbnail, channel art or fix for this channel.
 ---
 
-# Milo Overthinks
+# Milo's Brain
 
 Small everyday problems, handled as badly as possible by a man and his own brain. Vertical 1080x1920, 30 fps, about 20-30 seconds, always looping.
 
@@ -19,6 +19,7 @@ Small everyday problems, handled as badly as possible by a man and his own brain
 | Voices, sound effects, music | `references/05_VOICE_AND_SOUND.md` |
 | Build, render, check | `references/06_BUILD_AND_CHECK.md` |
 | Before you call anything finished | `references/07_LESSONS.md` |
+| Logo, banner, titles, descriptions, tags | `studio/brand/` |
 | See the finished standard | `example/ep01_preview.mp4`, `example/ep01_story.md` |
 
 `studio/` is the complete, working project for episode 1. Copy it into the user's own folder before changing it; never edit it inside the plugin.

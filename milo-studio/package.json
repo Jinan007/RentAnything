@@ -4,5 +4,24 @@
   "private": true,
   "type": "module",
   "description": "Milo Overthinks: characters and tools for the animated Shorts",
-  "scripts": { "sheet": "node tools/sheet.mjs" }
+  "scripts": {
+    "sheet": "node tools/sheet.mjs",
+    "studio": "remotion studio src/index.tsx",
+    "render": "remotion render src/index.tsx Ep01-first10s out/ep01-first10s.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/archivo-black": "5.2.8",
+    "@remotion/cli": "4.0.540",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.540",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
 }

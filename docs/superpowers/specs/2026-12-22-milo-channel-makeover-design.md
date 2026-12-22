@@ -1,6 +1,6 @@
 # Milo: channel makeover design
 
-Status: waiting for approval. Nothing here is built yet.
+Status: approved. Characters approved; first 10 seconds of episode 1 built and waiting for approval.
 
 ## Why
 The channel is stuck at 1-2k views and 80 subscribers. The stick-figure advice videos give people no reason to come back. The owner asked for a new character, a niche people relate to, a new animation style and a new directing style. They picked Milo.
@@ -90,10 +90,9 @@ Card-decline jokes are already a popular meme. That shows people get it, but it'
 | AI-generated video | Quick single clips | Milo would change from shot to shot, and per-clip costs |
 
 ## How it gets made
-- A new `milo-studio/` folder based on the Animated Shorts Kit, separate from the existing project because the two need different React versions.
-- Reused: camera system, walking and expressions, checks, captions.
-- New: Milo, Brain, the hoodie, the freeze effect, and a modern checkout. The kit's grocery store is 1930s style, so its shell is reused and re-dressed with a belt, card reader and scanner.
-- Voices: two contrasting ElevenLabs voices plus side characters, using the owner's credits. The same voices are kept for every episode.
+- A new `milo-studio/` folder with its own small three.js + Remotion scene. (Changed during the build: the Animated Shorts Kit's directing rules are followed, but its code isn't used, because our characters and store are our own.)
+- Built for the show: Milo, Brain, Denise, the queue, the freeze effect and a modern checkout.
+- Voices: test voices come from Kokoro (free, runs locally). Final voices are still to be chosen by the owner.
 - Final renders are best run on the owner's own computer. Cloud rendering works but is slow.
 
 ## Order of work

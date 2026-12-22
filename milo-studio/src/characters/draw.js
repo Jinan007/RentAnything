@@ -7,6 +7,9 @@ export const C = {
   suit: '#2c3b6e', suitD: '#1e2950', shirt: '#fbf3e0', tie: '#cf3a2f', white: '#fffaf0', mouth: '#6e1f2e', tongue: '#e0705f',
 };
 let uid = 0;
+/** Draw with other colours (used for the supporting cast). */
+export function withColours(over, fn) { const keep = {...C}; Object.assign(C, over); try { return fn(); } finally { Object.assign(C, keep); } }
+export const resetIds = () => { uid = 0; }; // same pose in = same SVG out
 const p = (d, fill, more = '') => `<path d="${d}" fill="${fill}" ${more}/>`;
 const line = (d, w = 6, col = C.ink) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const tf = (t, s) => `<g transform="${t}">${s}</g>`;
@@ -33,6 +36,8 @@ export const EXPR = {
   lying:   {lid: .25, eye: 1, look: [17, -4], pup: 12, brow: [-8, -4, 12], mouth: 'side', tuft: 12, sweat: 1},
   dying:   {lid: .62, eye: 1, look: [0, 10], pup: 12, brow: [4, -20, 0], mouth: 'sad', tuft: 78},
   winning: {lid: .1, eye: 1.08, look: [0, -3], pup: 17, brow: [-14, -4, 0], mouth: 'open', tuft: -10, shine: 1},
+  confused:{lid: .08, eye: 1.08, look: [9, -13], pup: 11, brow: [-6, -16, 20], mouth: 'o', tuft: 34},
+  stare:   {lid: .3, eye: .95, look: [0, 0], pup: 12, brow: [0, 0, 0], mouth: 'flat', tuft: 0},
   // Brain
   certain: {lid: .16, eye: 1, look: [0, 0], pup: 14, brow: [-4, 10, 8], mouth: 'smirk'},
   selling: {lid: 0, eye: 1.08, look: [0, 0], pup: 15, brow: [-16, -4, 0], mouth: 'grin', shine: 1},
@@ -42,8 +47,17 @@ export const EXPR = {
   victory: {lid: 1, eye: 1, look: [0, 0], pup: 14, brow: [-14, -6, 0], mouth: 'open'},
 };
 
+const mix = (a, b, k) => a + (b - a) * k;
+/** Blend two expressions; the mouth switches halfway. */
+export function blend(a, b, k) {
+  const A = typeof a === 'string' ? EXPR[a] : a, B = typeof b === 'string' ? EXPR[b] : b;
+  if (k <= 0) return A; if (k >= 1) return B;
+  const m = (n, d = 0) => mix(A[n] ?? d, B[n] ?? d, k);
+  return {...(k > .5 ? B : A), lid: Math.min(m('lid'), .97), eye: m('eye'), pup: m('pup'), tuft: m('tuft'), look: [0, 1].map((i) => mix(A.look[i], B.look[i], k)), brow: [0, 1, 2].map((i) => mix(A.brow[i], B.brow[i], k))};
+}
 function eye(x, y, e, bags) {
   const id = `e${uid++}`, rx = 35 * e.eye, ry = 41 * e.eye, [lx, ly] = e.look;
+  if (e.blink) return line(`M${x - 30},${y + 12} Q${x},${y + 24} ${x + 30},${y + 12}`, 9);
   if (e.lid >= 1) return line(`M${x - 32},${y + 10} Q${x},${y - 30} ${x + 32},${y + 10}`, 9);
   const top = y - ry, cut = top + 2 * ry * e.lid;
   return `<clipPath id="${id}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/></clipPath>`
@@ -65,6 +79,8 @@ function mouth(k, x, y) {
     open: p('M-38,-14 Q0,-6 38,-14 Q36,32 0,34 Q-36,32 -38,-14Z', C.mouth, `stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"`) + p('M-20,22 Q0,8 20,22 Q10,31 0,31 Q-10,31 -20,22Z', C.tongue),
     smirk: line('M-24,6 Q8,12 32,-10 M27,-17 Q35,-12 37,-4', 7),
     grin: p('M-54,-18 Q0,-4 54,-18 Q48,32 0,34 Q-48,32 -54,-18Z', C.white, `stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"`) + line('M-49,4 Q0,16 49,4', 4),
+    talkA: p('M-28,-12 Q0,-20 28,-12 Q30,24 0,27 Q-30,24 -28,-12Z', C.mouth, `stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"`) + p('M-16,18 Q0,6 16,18 Q8,24 0,24 Q-8,24 -16,18Z', C.tongue),
+    talkE: p('M-26,-6 Q0,-12 26,-6 Q22,13 0,14 Q-22,13 -26,-6Z', C.mouth, `stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"`),
     o: `<ellipse cx="12" cy="4" rx="11" ry="13" fill="${C.mouth}" stroke="${C.ink}" stroke-width="6"/>`,
   };
   return tf(`translate(${x} ${y})`, m[k]);
@@ -78,7 +94,7 @@ const MOP = 'M-150,34 C-190,-78 -122,-178 -12,-178 C104,-180 186,-92 152,30 Q150
 const SLICK = 'M-152,20 C-182,-90 -112,-172 -4,-174 C110,-176 180,-92 152,20 Q146,-34 118,-58 C70,-74 -10,-72 -64,-104 Q-84,-70 -124,-52 Q-146,-24 -152,20Z';
 
 export function headFront(who, exprName) {
-  const e = EXPR[exprName], milo = who === 'milo', [by, ba, asym] = e.brow, ey = 26;
+  const e = typeof exprName === 'string' ? EXPR[exprName] : exprName, milo = who === 'milo', [by, ba, asym] = e.brow, ey = 26;
   let s = '';
   for (const k of [-1, 1]) s += tf(`translate(${k * 150} 24) scale(${k} 1)`, shape('M-14,-28 C14,-40 34,-20 28,6 C24,28 4,36 -14,26Z', C.skin, C.skinD, {w: 7, sx: 5, sy: -4}) + line('M4,-12 Q18,-6 8,12', 4));
   if (milo) s += tuft(6, -166, e.tuft);
@@ -117,11 +133,12 @@ const ARMS = {
 };
 /** Brain from the waist up: the hood hides the rest. */
 const inHood = (s) => `<clipPath id="h${uid}"><rect x="-400" y="-400" width="800" height="710"/></clipPath><g clip-path="url(#h${uid++})">${s}</g>`;
+const risen = (b, k) => { const id = `h${uid++}`; return `<clipPath id="${id}"><rect x="100" y="-400" width="300" height="520"/></clipPath><g clip-path="url(#${id})">${tf(`translate(214 ${6 + (1 - k) * 190}) scale(.36)`, b)}</g>`; };
 /** Milo, front. arms: 'hang' | 'shrug' | [left, right] point lists. front = drawn over the body (e.g. a prop). */
-export function miloFront({expr = 'tired', arms = 'hang', brain = null, front = ''} = {}) {
+export function miloFront({expr = 'tired', arms = 'hang', brain = null, rise = 1, head = [0, 0, -3], front = ''} = {}) {
   const [l, r] = typeof arms === 'string' ? ARMS[arms] : arms;
   let s = shape('M-138,150 C-186,60 -140,20 -96,40 L96,40 C148,14 196,62 138,150Z', C.hoodieD, '#8f5b1c', {sx: 10, sy: -8}); // hood, behind the head
-  if (brain) s += tf('translate(214 6) scale(.36)', inHood(brain)) + shape('M108,150 C112,96 160,84 208,90 C262,88 288,104 270,142 C250,196 160,206 108,176Z', C.hoodie, C.hoodieD, {sx: 12, sy: -10});
+  if (brain) s += risen(brain, rise) + shape('M108,150 C112,96 160,84 208,90 C262,88 288,104 270,142 C250,196 160,206 108,176Z', C.hoodie, C.hoodieD, {sx: 12, sy: -10});
   s += limb([[-52, 320], [-54, 370], [-54, 408]], 56, C.jeans, C.jeansD) + limb([[52, 320], [54, 370], [54, 408]], 56, C.jeans, C.jeansD);
   s += shoe(-60, 432, -1, false) + shoe(60, 432, 1, true);
   s += shape(TORSO, C.hoodie, C.hoodieD, {inside:
@@ -130,7 +147,7 @@ export function miloFront({expr = 'tired', arms = 'hang', brain = null, front = 
   s += shape('M-112,132 C-104,104 -60,96 0,140 C60,96 104,104 112,132 C104,176 44,196 0,200 C-44,196 -104,176 -112,132Z', C.hoodie, C.hoodieD, {sx: 10, sy: -9});
   s += line('M-30,176 Q-36,206 -30,226', 7, C.shoe) + line('M32,174 Q38,226 30,254', 7, C.shoe);
   s += sleeve(l) + sleeve(r) + front;
-  return s + tf('rotate(-3)', headFront('milo', expr));
+  return s + tf(`translate(${head[0]} ${head[1]}) rotate(${head[2]} 0 120)`, headFront('milo', expr));
 }
 
 const hand = (x, y, deg = 0, point = false) => tf(`translate(${x} ${y}) rotate(${deg})`, (point ? limb([[0, 0], [22, 0], [48, -2]], 16, C.skin, C.skinD) : '')
@@ -141,8 +158,8 @@ const BARMS = {
   open: [[[-70, 168], [-140, 220], [-196, 168], 200], [[70, 168], [140, 220], [196, 168], -20]],
 };
 /** Brain: Milo's head, awake and combed, on a small navy suit. */
-export function brainFront({expr = 'certain', arms = 'tie'} = {}) {
-  const [l, r] = BARMS[arms];
+export function brainFront({expr = 'certain', arms = 'tie', head = 0} = {}) {
+  const [l, r] = typeof arms === 'string' ? BARMS[arms] : arms;
   let s = limb([[-34, 310], [-36, 360], [-36, 400]], 42, C.suit, C.suitD) + limb([[34, 310], [36, 360], [36, 400]], 42, C.suit, C.suitD);
   for (const k of [-1, 1]) s += tf(`translate(${k * 42} 418) scale(${k} 1)`, shape('M-24,-16 L12,-16 Q44,-8 48,14 L-26,14Z', '#5a2f2a', '#3d1d1e', {w: 7, sx: 6, sy: -5}));
   s += shape('M-72,118 C-98,136 -92,250 -86,318 Q0,330 86,318 C92,250 98,136 72,118Z', C.suit, C.suitD, {inside:
@@ -150,7 +167,7 @@ export function brainFront({expr = 'certain', arms = 'tie'} = {}) {
       + p('M-78,112 L-40,112 L0,256 L-46,206 L-32,188 L-62,176Z M78,112 L40,112 L0,256 L46,206 L32,188 L62,176Z', '#3a4c89', `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`)});
   s += p('M-15,142 L15,142 L9,162 L20,222 L0,246 L-20,222 L-9,162Z', C.tie, `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`);
   s += limb(r.slice(0, 3), 38, C.suit, C.suitD) + hand(...r[2], r[3], r[4]) + limb(l.slice(0, 3), 38, C.suit, C.suitD) + hand(...l[2], l[3], l[4]);
-  return s + headFront('brain', expr);
+  return s + tf(`rotate(${head} 0 120)`, headFront('brain', expr));
 }
 
 /** Milo from the side, facing right. The hood hangs at the back: that's where Brain lives. */
@@ -172,4 +189,42 @@ export function miloSide({expr = 'tired', brain = null} = {}) {
   h += tf('translate(-24 30)', shape('M-16,-26 C10,-38 30,-20 24,6 C18,28 0,34 -16,24Z', C.skin, C.skinD, {w: 7, sx: 5, sy: -4}) + line('M0,-12 Q14,-6 4,10', 4));
   h += brow(88, -32 + by, 58, ba, 1);
   return s + tf('translate(14 6) rotate(5)', h); // slouch
+}
+
+/* ---------- supporting cast: same construction, different silhouettes ---------- */
+const dots = (list, fill) => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.ink}" stroke="${C.ink}" stroke-width="12"/>`).join('') + list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`).join('');
+const CAST = {
+  denise: {pal: {skin: '#f0c3a4', skinD: '#d8997f', bag: '#c98a86', hair: '#b4432f', hairL: '#d56b50'}, dark: '#7f2a24', top: '#2f8f88', topD: '#1f6b69', glasses: 'cat',
+    back: () => shape('M-120,-40 C-160,-150 -120,-300 0,-305 C120,-300 160,-150 120,-40Z', C.hair, '#7f2a24', {inside: line('M-84,-190 Q0,-236 84,-190 M-100,-140 Q0,-190 100,-140 M-54,-246 Q0,-270 54,-246', 7, C.hairL)}),
+    front: 'M-152,24 C-178,-90 -110,-168 0,-170 C110,-168 178,-90 152,24 Q138,-40 104,-66 Q30,-40 -40,-96 Q-60,-54 -122,-48 Q-144,-20 -152,24Z',
+    body: () => `<rect x="-78" y="186" width="66" height="34" rx="6" fill="#fffaf0" stroke="${C.ink}" stroke-width="5"/><text x="-45" y="209" font-family="Arial" font-weight="900" font-size="17" text-anchor="middle" fill="${C.ink}">DENISE</text>` + line('M0,150 V330', 6)},
+  grandma: {pal: {skin: '#f3cdb2', skinD: '#d9a48c', bag: '#c99a94', hair: '#efeae2', hairL: '#ffffff'}, dark: '#c4bcc0', top: '#8d6bb0', topD: '#6a4c8c', glasses: 'round',
+    back: () => shape('M-52,-160 C-64,-250 64,-250 52,-160Z', C.hair, '#c4bcc0'), front: SLICK, body: () => line('M0,150 V330', 6) + [180, 220, 260].map((y) => `<circle cx="14" cy="${y}" r="7" fill="#fffaf0" stroke="${C.ink}" stroke-width="4"/>`).join('')},
+  bigguy: {pal: {skin: '#b9785a', skinD: '#955a45', bag: '#8a4c48', hair: '#2f2026', hairL: '#4c3840'}, dark: '#1e1319', top: '#d8604c', topD: '#aa4038', wide: 1.18, beard: 1, front: null},
+  teen: {pal: {skin: '#dca37c', skinD: '#bb7c60', bag: '#ab6c68', hair: '#5b7fb5', hairL: '#8fb0dc'}, dark: '#3f5d8c', top: '#e9e0d2', topD: '#c2b6aa', phones: 1,
+    front: 'M-156,-22 C-182,-120 -110,-186 0,-186 C110,-186 182,-120 156,-22 Q0,-70 -156,-22Z'},
+  office: {pal: {skin: '#8f5a44', skinD: '#6f4234', bag: '#6d3a3a', hair: '#2b1c24', hairL: '#48323c'}, dark: '#1a1016', top: '#c85f86', topD: '#99405f',
+    back: () => dots([[-130, -60, 62], [130, -60, 62], [-150, 20, 50], [150, 20, 50], [-80, -140, 62], [80, -140, 62], [0, -165, 62]], C.hair),
+    front: 'M-150,-2 C-168,-100 -100,-168 0,-168 C100,-168 168,-100 150,-2 Q120,-70 60,-88 Q0,-66 -60,-88 Q-120,-70 -150,-2Z'},
+};
+export function extra(who, {expr = 'stare', head = [0, 0, 0], arms = 'hang'} = {}) {
+  const k = CAST[who], e = typeof expr === 'string' ? EXPR[expr] : expr, [by, ba, asym] = e.brow;
+  return withColours(k.pal, () => {
+    const [l, r] = typeof arms === 'string' ? ARMS[arms] : arms, w = k.wide ?? 1;
+    let b = limb([[-46, 320], [-48, 370], [-48, 410]], 54, C.jeans, C.jeansD) + limb([[46, 320], [48, 370], [48, 410]], 54, C.jeans, C.jeansD) + shoe(-54, 432, -1) + shoe(54, 432, 1);
+    b += shape(TORSO, k.top, k.topD, {inside: k.body ? k.body() : ''});
+    for (const a of [l, r]) b += limb(a, 46, k.top, k.topD) + hand(a[2][0], a[2][1], 90);
+    let h = k.back ? k.back() : '';
+    for (const q of [-1, 1]) h += tf(`translate(${q * 150} 24) scale(${q} 1)`, shape('M-14,-28 C14,-40 34,-20 28,6 C24,28 4,36 -14,26Z', C.skin, C.skinD, {w: 7, sx: 5, sy: -4}));
+    h += shape(HEAD, C.skin, C.skinD, {sx: 17, sy: -15});
+    if (k.beard) h += shape('M-150,10 Q-128,60 -84,62 Q0,46 84,62 Q128,60 152,10 C156,100 90,166 4,166 C-90,166 -156,100 -150,10Z', C.hair, k.dark, {sx: 12, sy: -9});
+    h += eye(-54, 22, e, false) + eye(54, 22, e, false) + line('M-3,56 Q15,66 2,76', 6);
+    h += k.beard ? withColours({ink: '#f3e2d2'}, () => mouth(e.mouth, 0, 102)) : mouth(e.mouth, 0, 102);
+    if (k.front) h += shape(k.front, C.hair, k.dark, {sx: 12, sy: -9});
+    h += brow(-56, -36 + by, 58, ba, -1) + brow(56, -36 + by - asym, 58, ba, 1);
+    if (k.glasses === 'cat') h += line('M-104,-6 Q-58,-26 -14,2 Q-12,66 -56,70 Q-98,66 -104,-6Z M104,-6 Q58,-26 14,2 Q12,66 56,70 Q98,66 104,-6Z M-14,8 Q0,0 14,8 M-104,-6 L-124,-18 M104,-6 L124,-18', 9, '#7a2f5c');
+    if (k.glasses === 'round') h += line('M-102,24 a47,47 0 1 0 94,0 a47,47 0 1 0 -94,0 M8,24 a47,47 0 1 0 94,0 a47,47 0 1 0 -94,0 M-8,20 Q0,12 8,20', 8, '#6b5240');
+    if (k.phones) h += line('M-158,10 C-180,-240 180,-240 158,10', 20) + line('M-158,10 C-180,-240 180,-240 158,10', 9, '#cf3a2f') + [-1, 1].map((q) => tf(`translate(${q * 160} 28) scale(${q} 1)`, shape('M-18,-38 Q34,-38 34,0 Q34,38 -18,38Z', '#cf3a2f', '#962a28', {w: 7}))).join('');
+    return tf(`scale(${w} 1)`, b) + tf(`translate(${head[0]} ${head[1]}) rotate(${head[2]} 0 120)`, h);
+  });
 }

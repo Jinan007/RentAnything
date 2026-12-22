@@ -30,7 +30,8 @@ function talk(who: string, t: number, e: Expr): Expr {
   return e;
 }
 /** Natural blinks at uneven gaps, plus any we ask for. */
-const blink = (e: Expr, t: number, seed: number, at: number[] = []): Expr => { const n = Math.floor(t / 2.3), b = n * 2.3 + 1.1 + .9 * hash(n + seed); return (t >= b && t < b + .1) || at.some((x) => t >= x && t < x + .1) ? {...e, blink: 1} : e; };
+const speaking = (who: string, t: number) => timing.lines.some((l) => l.who === who && t > l.start - .1 && t < l.end + .15);
+const blink = (e: Expr, t: number, seed: number, at: number[] = [], hold = false): Expr => { if (hold) return e; const n = Math.floor(t / 2.3), b = n * 2.3 + 1.1 + .9 * hash(n + seed); return (t >= b && t < b + .1) || at.some((x) => t >= x && t < x + .1) ? {...e, blink: 1} : e; };
 const eyes = (e: Expr, d: [number, number]): Expr => ({...e, look: [e.look[0] + d[0], e.look[1] + d[1]]});
 
 /** A flat character standing in the 3D world. Redrawn only when its drawing changes. */
@@ -58,11 +59,13 @@ type Cam = {p: [number, number, number]; d: number; yaw: number; up: number};
 const c = (x: number, y: number, z: number, d: number, yaw = 0, up = .05): Cam => ({p: [x, y, z], d, yaw, up});
 const MILO = c(.32, 1.0, 0, 2.45), BRAIN = c(.84, 1.04, 0, 1.3, -.1, 0), DENISE = c(-1.12, 1.2, 0, 2.5, .12, .06);
 const CAMS: [number, number, Cam][] = [
-  [0, 0, c(-.42, .84, 1.02, .86, .1, .22)],
-  [A.denise1 + .16, A.denise1 + .46, DENISE],
+  [0, 0, c(.26, .95, 0, 2.25, 0, .02)], // his face AND the bad news, from the very first frame
+  [A.denise1 + .3, A.denise1 + .3, DENISE],
   [A.milo1 - .32, A.milo1 - .02, MILO],
   [E.queue - .1, E.queue + .26, c(.3, 1.02, -.6, 5.5, 0, .55)],
-  [E.freeze + .06, E.freeze + .42, c(.58, 1.02, 0, 2.95, -.06, .08)],
+  [E.freeze + .06, E.freeze + .42, c(.62, 1.02, 0, 2.45, -.06, .06)],
+  [A.brain1 - .04, A.brain1 - .04, c(.76, 1.03, 0, 1.75, -.1, .02)],
+  [A.brain2 - .04, A.brain2 - .04, BRAIN],
   [A.milo3 - .05, A.milo3 - .05, c(.32, .98, 0, 2.15, .04, .02)],
   [A.brain3 - .04, A.brain3 - .04, BRAIN],
   [E.unfreeze, E.unfreeze, c(.36, 1.02, 0, 2.3, 0, .04)],
@@ -109,9 +112,10 @@ export function createScene(canvas: HTMLCanvasElement) {
     reach: [[[-98, 172], [-150, 232], [-136, 300]], [[98, 172], [196, 168], [256, 92]]], hug: [[[-98, 172], [-214, 262], [-112, 214]], [[98, 172], [110, 262], [-30, 246]]],
   };
   const ARMS: [number, string][] = [[0, 'hang'], [A.milo2 - .1, 'shrug'], [Z.milo2 + .1, 'hang'], [A.milo3 - .02, 'shrug'], [Z.milo3, 'hang'], [E.unfreeze - .06, 'think'], [A.grandma1 + .3, 'hang'], [A.milo5 - .18, 'card'], [A.denise3 - .1, 'hang'], [E.reach + .06, 'reach'], [E.freeze2 + .1, 'hang'], [E.ding, 'hug']];
-  const FACES: [number, string][] = [[0, 'tired'], [A.milo1 - .24, 'panic'], [A.milo1, 'fake'], [A.milo2, 'lying'], [Z.milo2 + .06, 'fake'], [E.queue + .5, 'panic'], [A.milo3 - .1, 'lying'], [E.unfreeze - .04, 'confused'], [A.grandma1 + .2, 'fake'], [Z.grandma1 - .1, 'dying'], [A.milo5 - .16, 'proud'], [Z.denise2 - .1, 'fake'], [Z.denise2 + .25, 'dying'], [E.eggs, 'tired'], [E.reach, 'tempted'], [E.ding, 'winning'], [A.denise6 + .4, 'panic']];
+  const FACES: [number, string][] = [[-9, 'fake'], [0, 'panic'], [A.milo1, 'fake'], [A.milo2, 'lying'], [Z.milo2 + .06, 'fake'], [E.queue + .5, 'panic'], [A.milo3 - .1, 'lying'], [E.unfreeze - .04, 'confused'], [A.grandma1 + .2, 'fake'], [Z.grandma1 - .1, 'dying'], [A.milo5 - .16, 'proud'], [Z.denise2 - .1, 'fake'], [Z.denise2 + .25, 'dying'], [E.eggs, 'tired'], [E.reach, 'tempted'], [E.ding, 'winning'], [A.denise6 + .4, 'panic']];
   const BRAIN_UP: [number, number][] = [[E.freeze + .28, E.unfreeze - .02], [A.brain4 - .12, Z.brain4 + .1], [E.freeze2 + .08, 99]];
 
+  const home = store.reader.position.clone();
   return async (f: number) => {
     // The last half second is the moment BEFORE frame 0: time runs up to zero, so the end joins the start exactly.
     const t = f / FPS >= E.tail ? f / FPS - timing.duration : f / FPS, stop = STOPS.find(([a, b]) => t >= a && t < b), tw = stop ? stop[0] : t; // tw = time as the frozen world sees it
@@ -119,13 +123,13 @@ export function createScene(canvas: HTMLCanvasElement) {
     const cold01 = STOPS.reduce((k, [a, b]) => Math.max(k, seg(t, a, a + .18) * (1 - seg(t, b, b + .12))), 0);
     resetIds();
     // ---- Milo
-    const vm = loud('milo', t), jolts = [A.denise6 + .4, A.milo1 - .24, E.queue + .5, E.freeze2 - .02], jolt = jolts.reduce((n, a) => n + (t > a ? Math.exp(-(t - a) * 9) * Math.sin((t - a) * 34) : 0), 0);
+    const vm = loud('milo', t), jolts = [0, A.denise6 + .4, A.milo1 - .24, E.queue + .5, E.freeze2 - .02], jolt = jolts.reduce((n, a) => n + (t > a ? Math.exp(-(t - a) * 9) * Math.sin((t - a) * 34) : 0), 0);
     let e = track(t, FACES);
     e = eyes(e, dart(t, 3, e.pup < 8 ? 9 : 5));
     if (t > A.milo1 && t < E.queue && Math.floor(t * 14) % 6 === 0) e = {...e, lid: e.lid + .2}; // eye twitch
     if (t > A.brain1 - .1 && t < A.milo3 - .1) e = {...e, look: [15, 1]};
     if (t > E.eggs && t < E.reach) e = {...e, look: [6 + 8 * cl((t - E.eggs) / .8), 14]};
-    e = blink(talk('milo', t, e), t, 5, [Z.grandma1 + .24]);
+    e = blink(talk('milo', t, e), t, 5, [Z.grandma1 + .24], speaking('milo', t) || (t > -.6 && t < .8) || (t > A.denise6 && t < E.tail) || (t > E.queue + .4 && t < E.freeze + .5));
     let i = 0; while (i + 1 < ARMS.length && t >= ARMS[i + 1][0]) i++;
     const pose = POSE[ARMS[i][1]], prev = POSE[ARMS[Math.max(0, i - 1)][1]], ak = i ? spring(t, ARMS[i][0], 1.7, 13) : 1, sway = (n: number) => noise(t * 1.3, n) * 5;
     let arms = [L(prev[0], pose[0], ak), L(prev[1], pose[1], ak)];
@@ -146,36 +150,37 @@ export function createScene(canvas: HTMLCanvasElement) {
       brain = brainFront({expr: b, arms: (t > A.brain1 - .1 && t < A.milo3) || (t > A.brain5 - .1 && t < E.ding) ? point : (t > A.brain3 && t < E.unfreeze) || (t > A.brain4 - .1 && t < E.freeze2) || t > A.brain6 - .05 ? both : 'tie', head: noise(t * 1.4, 22) * 4 + vb * 8 * hash(Math.floor(t * 2.6) + 5)} as never);
     }
     const near = camera(t).d;
-    await milo.draw(miloFront({expr: e, arms, brain, rise, head: [hx, hy, tilt], over: hug ? candle(-122 + hx * .6, 122 + hy * .6) : '', front: holdCard ? libraryCard(arms[0][2][0] + 4, arms[0][2][1] - 66, -8 + sway(9) * .5) : ''} as never), t < A.milo1 - .3 ? 1 : near < 1.6 ? 4 : near < 2.6 ? 3 : near < 3.5 ? 2.4 : 1.6);
+    await milo.draw(miloFront({expr: e, arms, brain, rise, head: [hx, hy, tilt], over: hug ? candle(-122 + hx * .6, 122 + hy * .6) : '', front: holdCard ? libraryCard(arms[0][2][0] + 4, arms[0][2][1] - 66, -8 + sway(9) * .5) : ''} as never), near < 1.6 ? 4 : near < 2.6 ? 3 : near < 3.5 ? 2.4 : 1.6);
     const br = noise(t * .8, 16); milo.mesh.scale.set(1 - br * .004, 1 + br * .007 + jolt * .05, 1);
     // ---- Denise: does not care
     const vd = loud('denise', tw), dn = [DENISE.p[0]];
-    let d = track(tw, [[0, 'stare']]); d = blink(talk('denise', tw, {...d, lid: .4, look: [Math.abs(tw - A.denise1 - .4) < .5 ? 0 : 14, 3]}), w, 31);
+    let d = track(tw, [[0, 'stare']]); d = blink(talk('denise', tw, {...d, lid: .4, look: [Math.abs(tw - A.denise1 - .4) < .5 ? 0 : 14, 3]}), w, 31, [], speaking('denise', tw));
     if (tw > Z.denise2 && tw < Z.denise2 + .7) d = {...d, lid: .55};
     await denise.draw(extra('denise', {expr: d, head: [noise(w * .6, 32) * 4 + dn[0] * 0, noise(w * .8, 33) * 2 + vd * 5, -2 + noise(w * .7, 34) * 2.5 + vd * 5 * hash(Math.floor(tw * 2))]} as never), Math.abs(camera(t).p[0] + 1.12) < .7 ? 2.4 : 1.2);
-    // ---- the queue, leaning out one by one
+    // ---- the queue, leaning out one by one. Gone during Brain's close-ups, so nothing clutters behind him.
+    const brainShot = [[A.brain1 - .04, A.milo3 - .05], [A.brain3 - .04, E.unfreeze], [A.brain4 - .02, A.denise3 - .06], [E.freeze2 + .16, E.ding - .02]].some(([a, b]) => t >= a && t < b);
     const wq = Math.floor(w * 15) / 15; // background people move on twos, like hand-drawn animation
     for (const [n, q] of queue.entries()) {
-      const vis = t >= A.milo1 - .3; q.c.pivot.visible = vis; if (!vis) continue; // nobody peeks into the opening shot
+      const vis = t >= A.milo1 - .3 && !brainShot; q.c.pivot.visible = vis; if (!vis) continue; // nobody peeks into the opening shot
       const k = spring(tw, E.queue + .14 + n * .14, 1.9, 9), gran = n === 0;
       let x = track(tw, gran ? [[0, 'stare'], [E.unfreeze + .1, 'sweet']] : [[0, 'stare']]);
       if (!gran || tw < E.unfreeze) x = {...x, brow: [-4, gran ? 14 : -6, n % 2 ? 14 : 0]};
-      x = eyes({...x, look: [-q.dir * 12, 2]}, dart(wq, 50 + n, 3)); x = blink(gran ? talk('grandma', tw, x) : x, wq, 60 + n);
+      const roll = tw > E.queue + .55 && tw < E.freeze + .01 && n !== 0; x = eyes({...x, look: roll ? [-q.dir * 5, -13] : [-q.dir * 12, 2]}, /* eye roll with the sigh */ dart(wq, 50 + n, 3)); x = blink(gran ? talk('grandma', tw, x) : x, wq, 60 + n);
       const vg = gran ? loud('grandma', tw) : 0;
       await q.c.draw(extra(q.who, {expr: x, head: [0, vg * 4, q.dir * 10 * k + noise(wq * .7, 70 + n) * 3 + vg * 5 * hash(Math.floor(tw * 2.2))]} as never), gran && t > E.unfreeze && t < A.milo5 ? 2.6 : 1.5);
       q.c.mesh.rotation.z = -q.dir * (.27 + noise(w * .5, 80 + n) * .02) * k; q.c.mesh.position.x = q.dir * [.3, .26, .92, 1.16][n] * k; q.c.mesh.position.y = -.75 * (1 - k) + [0, -.08, 0, 0][n] * k; // ducked out of sight until the lean
     }
     // ---- props
-    store.screen(t < 0 ? 'bag' : t >= E.ding ? 'yes' : Math.floor(w * 5) % 2 === 0 ? 'on' : 'off'); store.reader.position.x = -.42 + (t >= 0 && t < .22 ? .006 * Math.sin(t * 150) : 0);
-    store.reader.visible = store.stalk.visible = !(t >= A.denise2 - .06 && t < A.denise2 + .62); // it would block the library card
+    store.screen(t < 0 ? 'bag' : t >= E.ding ? 'yes' : Math.floor(w * 5) % 2 === 0 ? 'on' : 'off'); const intro = t < A.denise1 + .3; store.reader.position.set((intro ? .25 : home.x) + (t >= 0 && t < .3 ? .01 * Math.sin(t * 150) : 0), intro ? .66 : home.y, intro ? 1.2 : home.z); // held up in front of him for the opening shot
+    store.stalk.visible = !intro; if (t >= A.denise2 - .06 && t < A.denise2 + .62) store.reader.visible = store.stalk.visible = false; else store.reader.visible = true; // it would block the library card
     const fall = cl((w - E.queue - .55) / .9); store.apple.position.set(1.3 - fall * .28, fall ? .665 + .28 * Math.sin(fall * Math.PI) - fall * .75 : .665, 1.2 + fall * .18); store.apple.rotation.z = fall * 5; store.apple.visible = fall < 1;
     const x0 = {eggs: .1, bread: .86, milk: 1.24}; // put back: each one flies off to Denise's side
     for (const k of ['eggs', 'bread', 'milk'] as const) { const g = store[k], u = cl((t - E[k]) / .3); g.position.x = x0[k] - (2.2 + x0[k]) * u; g.position.y = .6 + Math.sin(u * Math.PI) * .5; g.rotation.z = u * 3; g.visible = u < 1; }
     const slide = seg(t, E.milk + .2, E.reach + .3), cx = lerp(1.62, 1.0, slide), shine = seg(t, E.belt + .4, E.belt + .7) * (1 - seg(t, E.eggs - .12, E.eggs - .1)) + .45 * seg(t, E.reach + .1, E.reach + .4) * (t < E.freeze2 ? 1 : 0);
     store.candle.position.x = cx; store.candle.visible = !hug; store.candle.scale.setScalar(1 + .04 * shine * Math.sin(t * 7)); store.rays.position.set(cx, .8, .78); store.rays.rotation.z = t * .5; store.rays.visible = !hug && shine > .01; (store.rays.material as THREE.MeshBasicMaterial).opacity = cl(shine); store.glow.position.set(cx, 1, 1.3); store.glow.intensity = hug ? 0 : cl(shine) * .45;
     // ---- the freeze: the world goes cold and dim, Milo and Brain stay lit
-    hemi.intensity = lerp(1.7, .5, cold01); sun.intensity = lerp(2.1, .35, cold01); hemi.color.set('#fff4e0').lerp(new THREE.Color('#7f96e0'), cold01); (scene.background as THREE.Color).copy(bg).lerp(cold, cold01); (scene.fog as THREE.Fog).color.copy(scene.background as THREE.Color);
-    const dim = new THREE.Color('#ffffff').lerp(new THREE.Color('#3a4675'), cold01); for (const o of [denise, ...queue.map((q) => q.c)]) o.mat.color.copy(dim);
+    hemi.intensity = lerp(1.7, .95, cold01); sun.intensity = lerp(2.1, .8, cold01); hemi.color.set('#fff4e0').lerp(new THREE.Color('#7f96e0'), cold01); (scene.background as THREE.Color).copy(bg).lerp(cold, cold01); (scene.fog as THREE.Fog).color.copy(scene.background as THREE.Color);
+    const dim = new THREE.Color('#ffffff').lerp(new THREE.Color('#6474ad'), cold01); for (const o of [denise, ...queue.map((q) => q.c)]) o.mat.color.copy(dim);
     // ---- camera, held by a human
     const q = camera(t), shake = STOPS.reduce((n, [a]) => n + (t >= a ? Math.exp(-(t - a) * 10) * .02 : 0), 0), hand = .006 * q.d;
     cam.position.set(q.p[0] + Math.sin(q.yaw) * q.d + noise(t * 1.2, 91) * hand + shake * Math.sin(t * 90), q.p[1] + q.up + noise(t * 1.4, 92) * hand + shake * Math.cos(t * 80), q.p[2] + Math.cos(q.yaw) * q.d); cam.lookAt(q.p[0] + noise(t * .9, 93) * hand, q.p[1] + noise(t, 94) * hand, q.p[2]);

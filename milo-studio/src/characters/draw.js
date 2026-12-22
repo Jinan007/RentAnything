@@ -39,7 +39,7 @@ export const EXPR = {
   confused:{lid: .08, eye: 1.08, look: [9, -13], pup: 11, brow: [-6, -16, 20], mouth: 'o', tuft: 34},
   proud:   {lid: .34, eye: 1, look: [0, -2], pup: 14, brow: [-12, 4, 0], mouth: 'smirk', tuft: -8},
   tempted: {lid: 0, eye: 1.12, look: [17, 10], pup: 18, brow: [-14, -18, 0], mouth: 'wobble', tuft: -6, shine: 1, sweat: 1},
-  sweet:   {lid: .34, eye: .95, look: [-10, 2], pup: 13, brow: [-8, -14, 0], mouth: 'smirk', tuft: 0},
+  sweet:   {lid: .06, eye: 1.08, look: [-10, 2], pup: 17, brow: [-16, -20, 0], mouth: 'smirk', tuft: 0, shine: 1},
   stare:   {lid: .3, eye: .95, look: [0, 0], pup: 12, brow: [0, 0, 0], mouth: 'flat', tuft: 0},
   // Brain
   certain: {lid: .16, eye: 1, look: [0, 0], pup: 14, brow: [-4, 10, 8], mouth: 'smirk'},
@@ -235,5 +235,5 @@ export function extra(who, {expr = 'stare', head = [0, 0, 0], arms = 'hang'} = {
 /* ---------- things Milo holds ---------- */
 export const libraryCard = (x, y, rot) => tf(`translate(${x} ${y}) rotate(${rot})`, shape('M-82,-52 L82,-52 L82,52 L-82,52Z', '#2f8f88', '#1f6b69', {w: 7, sx: 5, sy: -5})
   + `<text y="-18" font-family="Inter, Arial" font-weight="900" font-size="25" text-anchor="middle" fill="#fffaf0">LIBRARY</text>` + p('M-34,0 Q-16,-8 0,2 Q16,-8 34,0 L34,34 Q16,26 0,36 Q-16,26 -34,34Z', '#fffaf0', `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`) + line('M0,2 V34', 4));
-export const candle = (x, y) => tf(`translate(${x} ${y})`, shape('M-66,-68 L66,-68 L66,66 Q0,80 -66,66Z', '#b9a3d6', '#8f78b4', {w: 8, sx: 14, sy: -6})
+export const candle = (x, y) => tf(`translate(${x} ${y})`, shape('M-66,-68 L66,-68 L66,66 Q0,80 -66,66Z', '#f4b6c4', '#d98ea3', {w: 8, sx: 14, sy: -6})
   + p('M-58,-34 H58 V34 H-58Z', '#fffaf0', `stroke="${C.ink}" stroke-width="5"`) + `<g font-family="Inter, Arial" font-weight="900" font-size="18" text-anchor="middle" fill="${C.ink}"><text y="-5">FINANCIAL</text><text y="17">STABILITY</text></g>`);

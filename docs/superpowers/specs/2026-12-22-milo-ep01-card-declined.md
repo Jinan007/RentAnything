@@ -48,11 +48,9 @@ Tightened after the owner asked for a faster, more natural version. Final lines 
 After "Yes, please." Denise says "That's ten cents." Milo panics, the reader shows BAG $0.10, and the card is declined again: that is frame 0.
 The last half second is the opening shot at negative time, and the music is built in whole phrases, so picture and sound both run across the join.
 
-## Review findings, not fixed yet
-- Candle is pink on the belt and purple in Milo's arms.
-- Milo blinks on "How?" and "ten cents"; Denise blinks on "declined".
-- Grandma's line is sweet but her face is bored.
-- One-letter captions flash for about 0.1 s.
-- Confetti is too small and starts out looking like dandruff.
-- Freeze scene (3.8 to 7.6 s) is the darkest and slowest stretch; Brain is small and the queue is messy behind him.
-- Voices are still the free test voices; ElevenLabs waits for the owner's account.
+## ElevenLabs voices and review fixes (v4, 25.6 seconds)
+- **Voices (ElevenLabs v4):** Denise = Caty (Droll, Wry and Dry), Milo = Will, Brain = Eric (pitched up 10%), Grandma = Grandma Oxley. Chosen takes, trims and speeds are in `milo-studio/tools/fit_voices.py`; the finished files are in `milo-studio/audio/ep01/`.
+- **Sound effects (ElevenLabs):** declined buzzer, queue sigh, time freeze, angel choir on the candle, party popper, shop background. The approved ding, grocery thuds, whooshes and music are made in code by `ep01_audio.py`.
+- Rebuild the sound from `milo-studio/`: `python3 tools/ep01_audio.py audio/ep01`.
+- **Licence:** these were made on the free plan, which does not allow commercial use.
+- **Picture:** first frame shows Milo's face and DECLINED together; Milo's "Hmm" is gone; captions show whole phrases; the freeze is brighter; nobody stands behind Brain in his close-ups; the queue rolls its eyes with the sigh; big confetti; candle is one colour; no blinks while speaking; Grandma looks sweet.

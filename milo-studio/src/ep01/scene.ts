@@ -144,7 +144,7 @@ export function createScene(canvas: HTMLCanvasElement) {
     let brain: string | null = null;
     if (rise > .01) {
       let b = track(t, [[0, 'certain'], [A.brain1 - .04, 'selling'], [A.brain2 - .04, 'certain'], [A.brain3 - .04, 'whisper'], [A.brain3 + .4, 'scheming'], [A.brain4 - .1, 'offended'], [E.freeze2, 'scheming'], [A.brain5, 'whisper'], [E.ding, 'selling'], [A.brain6 + .1, 'victory'], [A.denise6 + .4, 'offended']]);
-      const vb = loud('brain', t); b = blink(talk('brain', t, eyes(b, dart(t, 8, 4))), t, 9);
+      const vb = loud('brain', t); b = blink(talk('brain', t, eyes(b, dart(t, 8, 4))), t, 9, [], speaking('brain', t));
       const wag = noise(t * 5, 21) * 12 * (vb > .1 ? 1 : .2) - vb * 14, open: number[][] = [[-70, 168], [-140, 220 + wag * .4], [-196, 168 + wag]], openR = [[70, 168], [140, 220 + wag * .4], [196, 168 + wag]];
       const point = [[[-70, 168], [-138, 236], [-92, 280], 40], [[70, 168], [128, 214], [176, 146 + wag], -62, true]], both = [[...open, 200], [...openR, -20]];
       brain = brainFront({expr: b, arms: (t > A.brain1 - .1 && t < A.milo3) || (t > A.brain5 - .1 && t < E.ding) ? point : (t > A.brain3 && t < E.unfreeze) || (t > A.brain4 - .1 && t < E.freeze2) || t > A.brain6 - .05 ? both : 'tie', head: noise(t * 1.4, 22) * 4 + vb * 8 * hash(Math.floor(t * 2.6) + 5)} as never);
@@ -165,7 +165,7 @@ export function createScene(canvas: HTMLCanvasElement) {
       const k = spring(tw, E.queue + .14 + n * .14, 1.9, 9), gran = n === 0;
       let x = track(tw, gran ? [[0, 'stare'], [E.unfreeze + .1, 'sweet']] : [[0, 'stare']]);
       if (!gran || tw < E.unfreeze) x = {...x, brow: [-4, gran ? 14 : -6, n % 2 ? 14 : 0]};
-      const roll = tw > E.queue + .55 && tw < E.freeze + .01 && n !== 0; x = eyes({...x, look: roll ? [-q.dir * 5, -13] : [-q.dir * 12, 2]}, /* eye roll with the sigh */ dart(wq, 50 + n, 3)); x = blink(gran ? talk('grandma', tw, x) : x, wq, 60 + n);
+      const roll = tw > E.queue + .55 && tw < E.freeze + .01 && n !== 0; x = eyes({...x, look: roll ? [-q.dir * 5, -13] : [-q.dir * 12, 2]}, /* eye roll with the sigh */ dart(wq, 50 + n, 3)); x = blink(gran ? talk('grandma', tw, x) : x, wq, 60 + n, [], gran && speaking('grandma', tw));
       const vg = gran ? loud('grandma', tw) : 0;
       await q.c.draw(extra(q.who, {expr: x, head: [0, vg * 4, q.dir * 10 * k + noise(wq * .7, 70 + n) * 3 + vg * 5 * hash(Math.floor(tw * 2.2))]} as never), gran && t > E.unfreeze && t < A.milo5 ? 2.6 : 1.5);
       q.c.mesh.rotation.z = -q.dir * (.27 + noise(w * .5, 80 + n) * .02) * k; q.c.mesh.position.x = q.dir * [.3, .26, .92, 1.16][n] * k; q.c.mesh.position.y = -.75 * (1 - k) + [0, -.08, 0, 0][n] * k; // ducked out of sight until the lean

@@ -28,7 +28,7 @@ The channel is stuck at 1-2k views and 80 subscribers. The stick-figure advice v
 - Running trait: the tuft of hair droops or springs up with his mood.
 
 ### Brain
-- Milo's own face at about one fifth of the size, in a navy suit and red tie, with neat hair and wide-awake eyes.
+- Milo's own face at about a third of the size, in a navy suit and red tie, with neat hair and wide-awake eyes.
 - Lives in the hood of the hoodie. Only Milo sees or hears him.
 - Voice: a confident salesman. Always certain, always wrong, never sorry.
 

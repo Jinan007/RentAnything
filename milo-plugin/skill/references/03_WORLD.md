@@ -1,0 +1,37 @@
+# World: Meh Mart, light and props
+
+Built in `studio/src/ep01/store.ts`. Metres; Milo is about 1.7 tall. Flat characters stand in a real 3D toy set and turn towards the camera.
+
+## Look
+Warm, slightly wonky, never perfectly straight. Cream, peach, soft teal, coral. Three-step toon shading plus an ink outline on every object. Font: Archivo Black.
+
+Building blocks: `toon(colour)`, `solid(shape, material, position, rotation, ink)`, `paint(w, h, draw)` for signs and labels.
+
+## The set
+Checkered floor, mint back wall with cream stripe, red MEH MART sign, fridges, two wonky shelves, red lamps, coral counter with cream top, dark belt, till showing 47.30, green TILL 3 sign.
+
+## Props returned by `buildStore()`
+| Prop | Notes |
+|---|---|
+| `reader`, `screen('on' / 'off' / 'yes' / 'bag')` | DECLINED :( bright and dim, APPROVED :), BAG $0.10 |
+| `eggs`, `bread`, `milk` | fly off to Denise when put back |
+| `candle` | FINANCIAL STABILITY, pink, treasure light from `rays` and `glow` |
+| `apple` | falls off the belt in the silence |
+
+A prop that is both on the set and in Milo's hands exists twice (3D and drawn). Keep the colours matched **by eye in a frame**, because the 3D light changes them: the candle is `#eaa3b6` in 3D and `#f4b6c4` drawn.
+
+## Positions
+Milo [.32, 0, 0], Denise [-1.12, 0, .05], card reader [-.42, .82, 1.02], queue behind Milo from z = -1.0 to -3.7.
+
+## Light
+| | Normal | Freeze |
+|---|---|---|
+| Sky light | `#fff4e0` / ground `#e9b79a`, 1.7 | `#7f96e0`, .95 |
+| Sun | `#ffe9c4`, 2.1, from [3, 6, 5], soft shadows | .8 |
+| Background and fog | `#f6cfa8`, fog 7 to 16 m | `#26304f` |
+| Other people | full colour | tinted `#6474ad` |
+
+Darker than this in the freeze looks dull on a phone.
+
+## A new set
+Write a new `store.ts` for the episode with the same blocks and the same light. Keep the same palette so every episode looks like the same town.

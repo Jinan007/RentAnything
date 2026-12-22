@@ -1,7 +1,9 @@
 import React from 'react';
 import {Composition, registerRoot} from 'remotion';
 import {Episode, FRAMES} from './ep01/Episode';
+import {Episode as Episode02, FRAMES as FRAMES02} from './ep02/Episode';
 
 registerRoot(() => <>
   <Composition id="Ep01" component={Episode} durationInFrames={FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Ep02" component={Episode02} durationInFrames={FRAMES02} fps={30} width={1080} height={1920} />
 </>);

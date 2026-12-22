@@ -4,12 +4,12 @@
 | Who | Voice | ID | Direction that worked |
 |---|---|---|---|
 | Milo | Will | `bIHbv24MWmeRgasZH58o` | soft, nervous, trailing off |
-| Brain | **the episode 2 voice**, pitched up 10% (see below) | ask the user | confident salesman, whisper for bad advice |
+| Brain | **Eric - Vivid & Natural**, pitched up 10% | `tGjegxe7yxhGMzd3SOmH` | confident salesman, whisper for bad advice |
 | Denise | Caty, Droll, Wry and Dry | `54Cze5LrTSyLgbO6Fhlc` | [bored] [deadpan] |
 | Grandma | Grandma Oxley | `vFLqXa8bgbofGarf6fZh` | [warmly] [elderly voice] |
 | Stranger (`her`) | Jessica was suggested; the user made the recording | `cgSgspJ2msm6clMCkdW9` | [excited] [calling out from far away] |
 
-**Brain's voice is locked to episode 2.** The user heard it and chose to keep it. It is not the episode 1 voice (Eric, `cjVigY5qzO86Huf0OWal`), and its name was never written down. Before the next episode, ask the user which voice they picked: it is in their ElevenLabs history for 22 December 2026. Then write the name here.
+**Brain's voice is locked: Eric - Vivid & Natural.** The user chose it in episode 2. ElevenLabs has many voices called Eric, so always write the full name on the voice sheet. Episode 1 used a different one, "Eric - Smooth, Trustworthy"; don't go back to it. The voice is listed under Spanish: when searching the library, clear the language filter.
 
 Every voice can be heard in `studio/audio/voice_refs/` (Brain before the pitch change). Match new recordings to those files.
 

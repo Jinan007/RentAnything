@@ -29,9 +29,10 @@
 | A stretched hand was cut off at the wrist | Keep hands inside the drawing's edge; check wide poses in close-ups |
 | Milo's tilted head hid Brain mid-line | Straighten Milo before Brain speaks |
 | Text sign stayed on over the next shot | End signs before the cut |
+| "Eric" on the voice sheet gave a different Eric | Write the full voice name, not only the first name |
 | ElevenLabs connection failed | The user records one file with all characters in script order and long pauses; `split_takes.py` cuts it. Check words with speech-to-text and each voice against episode 1 |
 
 ## Still open
 - Approved ding and grocery thuds could be swapped for recorded-style ones.
-- Episode 2: the user listened to Brain and chose to keep that voice. Its name still has to be written down.
+- Episode 2: the user listened to Brain and chose to keep that voice, Eric - Vivid & Natural.
 - No episode is published yet, so nothing here is proven by viewer numbers. After posting, compare viewed against swiped away, average percentage viewed, and subscribers per 1,000 views, and add what they show.

@@ -20,7 +20,7 @@ const logos = {
   coral: `<rect width="800" height="800" fill="#c23a2c"/><circle cx="400" cy="420" r="318" fill="#ee6a4e"/>`,
   night: `<rect width="800" height="800" fill="${NIGHT}"/><circle cx="400" cy="420" r="335" fill="#ffd27a"/>`,
 };
-const logo = (bg) => defs + logos[bg] + `<g filter="url(#sticker)">${at(318, 486, 1.36, pair({...look('fake', 13, -1), eye: 1.12}, 'selling', 'tie', 1.62, 12, -85, -5))}</g>`;
+const logo = (bg) => defs + logos[bg] + `<g filter="url(#sticker)">${at(318, 486, 1.36, pair({...look('fake', 13, -1), eye: 1.12}, 'selling', [[[-70, 168], [-138, 230], [-20, 196], -10], [[62, 168], [70, 232], [40, 300], 90]], 1.62, 12, -85, -5))}</g>`;
 
 const W = 2560, H = 1440;
 const cold = (who, x, y, k, dx, tilt) => at(x, y, k, extra(who, {expr: look('stare', dx, 1), head: [0, 0, tilt]}));

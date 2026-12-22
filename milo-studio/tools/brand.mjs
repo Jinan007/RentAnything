@@ -24,7 +24,7 @@ const logo = (bg) => defs + logos[bg] + `<g filter="url(#sticker)">${at(318, 486
 
 const W = 2560, H = 1440;
 const cold = (who, x, y, k, dx, tilt) => at(x, y, k, extra(who, {expr: look('stare', dx, 1), head: [0, 0, tilt]}));
-const eyes = (x, y, k) => { const dx = Math.max(-11, Math.min(11, (1700 - x) / 60)), dy = Math.max(-9, Math.min(9, (740 - y) / 45)); return at(x, y, k, [-34, 34].map((q) => `<ellipse cx="${q}" rx="26" ry="29" fill="#dfe6ff"/><circle cx="${q + dx}" cy="${dy}" r="10" fill="${NIGHT}"/><rect x="${q - 30}" y="-32" width="60" height="22" fill="#131a33"/>`).join('')); };
+const eyes = (x, y, k) => { const dx = Math.max(-11, Math.min(11, (1700 - x) / 60)), dy = Math.max(-9, Math.min(9, (740 - y) / 45)); return at(x, y, k, [-34, 34].map((q) => `<ellipse cx="${q}" rx="26" ry="29" fill="#dfe6ff"/><circle cx="${q + dx}" cy="${dy}" r="10" fill="${NIGHT}"/><rect x="${q - 30}" y="-32" width="60" height="22" fill="#161e3b"/>`).join('')); };
 /** Lettering that starts calm and loses its nerve. */
 const word = (x, y, size, t, fill, nerve) => { const n = [...t], r = n.map((_, i) => (hash(i * 3.3 + size) * nerve * (i + 1) / n.length).toFixed(1)).join(' '), dy = n.map((_, i) => hash(i * 1.9 + size) * nerve * .9 * (i + 1) / n.length).map((v, i, a) => (v - (a[i - 1] ?? 0)).toFixed(1)).join(' ');
   const T = (more) => `<text x="${x}" y="${y}" font-size="${size}" rotate="${r}" dy="${dy}" letter-spacing="${size * .035}" ${more}>${t}</text>`, ink = `fill="#10162c" stroke="#10162c" stroke-width="${size * .17}" stroke-linejoin="round"`;

@@ -6,15 +6,16 @@ SCRIPT = [  # id, gap after the previous line (negative = talks over it), words
     ('brain1', 1.72, 'Okay, nobody panic.'), ('brain2', .02, 'Just act rich.'), ('milo3', .06, 'Uh, how?'), ('brain3', .02, 'Look really confused.'),
     ('milo4', .38, 'Hmm.'), ('grandma1', .22, 'Take your time, sweetheart.'), ('milo5', .52, 'I have another card!'), ('denise2', .24, "That's a library card."),
     ('brain4', .06, 'Never been declined.'), ('denise3', .16, 'You wanna put something back?'),
-    ('brain5', 2.86, 'Not the candle.'), ('denise4', .42, 'Approved.'), ('brain6', .12, "We're rich!"), ('denise5', .3, 'Need a bag?'), ('milo6', .16, 'Yes, please.')]
+    ('brain5', 2.86, 'Not the candle.'), ('denise4', .42, 'Approved.'), ('brain6', .12, "We're rich!"), ('denise5', .3, 'Need a bag?'), ('milo6', .16, 'Yes, please.'),
+    ('denise6', .14, "That's ten cents.")]  # ten cents he doesn't have: that is why the card is declined again and the story loops
 voice = {}; at = {}; end = {}; t = 0
 for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.wav'); assert r == R
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
 E = dict(queue=end['milo2'] + .14, freeze=end['milo2'] + 1.18, unfreeze=end['brain3'] + .1, belt=at['denise3'] + .5, eggs=end['denise3'] + .62, bread=end['denise3'] + .92, milk=end['denise3'] + 1.22,
-         reach=end['denise3'] + 1.56, freeze2=at['brain5'] - .3, unfreeze2=end['brain5'] + .06, ding=end['brain5'] + .24)
+         reach=end['denise3'] + 1.56, freeze2=at['brain5'] - .3, unfreeze2=end['brain5'] + .06, ding=end['brain5'] + .24, tail=end['denise6'] + .3)  # tail = the opening shot again, just before the beep
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
-DUR = np.ceil((end['milo6'] + .1) * FPS) / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]
+DUR = E['tail'] + 15 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)
 def add(x, at, g=1.0):
     i = int(at * R); x = x[:max(0, N - i)]; mix[i:i + len(x)] += x * g
@@ -24,20 +25,19 @@ def lowpass(x, fc):
 def beep(f, d, g=.3):
     t = np.arange(int(d * R)) / R; e = np.minimum(1, np.minimum(t / .004, (d - t) / .01)); return g * e * (np.sin(2 * np.pi * f * t) + .3 * np.sin(6 * np.pi * f * t))
 # --- supermarket music: soft bossa keys that tape-stop whenever the world freezes
-CH = [[57, 60, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71]]; music = np.zeros(N + R)
-beat = .235; t = 0; i = 0
-while t < DUR:
+CH = [[57, 60, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71]]; rate = np.ones(N); live = np.ones(N)
+for a, b in STOPS:
+    s = (T >= a) & (T < b); rate[s] = np.clip(1 - (T[s] - a) / .4, 0, 1); live[s] = np.exp(-(T[s] - a) / .06)
+M = int(round(rate.sum())); music = np.zeros(M); STEPS = 32 * round(M / R / (32 * .22)); beat = M / R / STEPS  # whole phrases, so the end runs into the start
+for i in range(STEPS):
+    t = i * beat
     ch = CH[(i // 8) % 4]; notes = [ch[0] - 12] if i % 4 == 0 else []
     if i % 8 in (1, 3, 6): notes += ch[1:]
     if i % 16 in (10, 12, 13): notes += [ch[(i * 7) % 4] + 12]
     for m in notes:
         f = 440 * 2 ** ((m - 69) / 12); n = int(.6 * R); tt = np.arange(n) / R
-        x = (np.sin(2 * np.pi * f * tt) + .25 * np.sin(4 * np.pi * f * tt)) * env(n, .008, .22); a = int(t * R); music[a:a + n] += x[:len(music) - a] * .1
-    t += beat; i += 1
-rate = np.ones(N); live = np.ones(N)
-for a, b in STOPS:
-    s = (T >= a) & (T < b); rate[s] = np.clip(1 - (T[s] - a) / .4, 0, 1); live[s] = np.exp(-(T[s] - a) / .06)
-music = np.interp(np.cumsum(rate), np.arange(len(music)), music) * (rate > 0)
+        x = (np.sin(2 * np.pi * f * tt) + .25 * np.sin(4 * np.pi * f * tt)) * env(n, .008, .22); np.add.at(music, (int(t * R) + np.arange(n)) % M, x * .1)  # notes ring over the join
+music = np.interp(np.cumsum(rate) - 1, np.arange(M), music, period=M) * (rate > 0)
 hum = lowpass(rng.standard_normal(N), 500); hum *= .012 / hum.std() * live
 duck = np.ones(N)
 for i in at: duck[int(at[i] * R):int(end[i] * R)] = .6
@@ -57,6 +57,7 @@ for j, m in enumerate((84, 88, 91, 96)): tone(lambda u, m=m: 440 * 2 ** ((m - 69
 for w in (E['reach'] + .35, E['reach'] + .6): tone(lambda u: 55 * u, .2, .006, .06, .5, w)                # heartbeat
 add(np.concatenate([beep(880, .08), beep(1318, .22)]), E['ding'], .75)                                     # approved!
 for j, m in enumerate((72, 76, 79, 84)): tone(lambda u, m=m: 440 * 2 ** ((m - 69) / 12) * u, .7, .005, .25, .1, at['brain6'] - .05 + j * .06)
+add(beep(1150, .06), E['tail'] + .12, .12)                                                                 # he taps the card
 # --- voices
 lines = []
 def shapes(word):

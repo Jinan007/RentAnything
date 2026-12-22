@@ -43,3 +43,16 @@ Tightened after the owner asked for a faster, more natural version. Final lines 
 - 19.6s **Brain:** We're rich!
 - 20.4s **Denise:** Need a bag?
 - 21.2s **Milo:** Yes, please.
+
+## Story loop (v3, 24 seconds)
+After "Yes, please." Denise says "That's ten cents." Milo panics, the reader shows BAG $0.10, and the card is declined again: that is frame 0.
+The last half second is the opening shot at negative time, and the music is built in whole phrases, so picture and sound both run across the join.
+
+## Review findings, not fixed yet
+- Candle is pink on the belt and purple in Milo's arms.
+- Milo blinks on "How?" and "ten cents"; Denise blinks on "declined".
+- Grandma's line is sweet but her face is bored.
+- One-letter captions flash for about 0.1 s.
+- Confetti is too small and starts out looking like dandruff.
+- Freeze scene (3.8 to 7.6 s) is the darkest and slowest stretch; Brain is small and the queue is messy behind him.
+- Voices are still the free test voices; ElevenLabs waits for the owner's account.

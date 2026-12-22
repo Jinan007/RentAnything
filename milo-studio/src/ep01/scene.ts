@@ -86,7 +86,7 @@ const CAMS: [number, number, Cam][] = [
 function camera(t: number): Cam {
   let q = CAMS[0][2];
   for (let i = 1; i < CAMS.length; i++) { const [a, b, n] = CAMS[i]; if (t < a) break; const k = a === b ? 1 : seg(t, a, b); q = {p: [0, 1, 2].map((j) => lerp(q.p[j], n.p[j], k)) as Cam['p'], d: lerp(q.d, n.d, k), yaw: lerp(q.yaw, n.yaw, k), up: lerp(q.up, n.up, k)}; }
-  let i = CAMS.length - 1; while (t < CAMS[i][1]) i--; // never still: creep in while holding
+  let i = CAMS.length - 1; while (i && t < CAMS[i][1]) i--; // never still: creep in while holding
   const nx = CAMS[i + 1], rel = nx && nx[0] < nx[1] ? 1 - seg(t, nx[0], nx[1]) : 1;
   return {...q, d: q.d * (1 - .07 * cl((t - CAMS[i][1]) / 1.6) * rel)};
 }
@@ -109,16 +109,17 @@ export function createScene(canvas: HTMLCanvasElement) {
     reach: [[[-98, 172], [-150, 232], [-136, 300]], [[98, 172], [196, 168], [256, 92]]], hug: [[[-98, 172], [-214, 262], [-112, 214]], [[98, 172], [110, 262], [-30, 246]]],
   };
   const ARMS: [number, string][] = [[0, 'hang'], [A.milo2 - .1, 'shrug'], [Z.milo2 + .1, 'hang'], [A.milo3 - .02, 'shrug'], [Z.milo3, 'hang'], [E.unfreeze - .06, 'think'], [A.grandma1 + .3, 'hang'], [A.milo5 - .18, 'card'], [A.denise3 - .1, 'hang'], [E.reach + .06, 'reach'], [E.freeze2 + .1, 'hang'], [E.ding, 'hug']];
-  const FACES: [number, string][] = [[0, 'tired'], [A.milo1 - .24, 'panic'], [A.milo1, 'fake'], [A.milo2, 'lying'], [Z.milo2 + .06, 'fake'], [E.queue + .5, 'panic'], [A.milo3 - .1, 'lying'], [E.unfreeze - .04, 'confused'], [A.grandma1 + .2, 'fake'], [Z.grandma1 - .1, 'dying'], [A.milo5 - .16, 'proud'], [Z.denise2 - .1, 'fake'], [Z.denise2 + .25, 'dying'], [E.eggs, 'tired'], [E.reach, 'tempted'], [E.ding, 'winning']];
+  const FACES: [number, string][] = [[0, 'tired'], [A.milo1 - .24, 'panic'], [A.milo1, 'fake'], [A.milo2, 'lying'], [Z.milo2 + .06, 'fake'], [E.queue + .5, 'panic'], [A.milo3 - .1, 'lying'], [E.unfreeze - .04, 'confused'], [A.grandma1 + .2, 'fake'], [Z.grandma1 - .1, 'dying'], [A.milo5 - .16, 'proud'], [Z.denise2 - .1, 'fake'], [Z.denise2 + .25, 'dying'], [E.eggs, 'tired'], [E.reach, 'tempted'], [E.ding, 'winning'], [A.denise6 + .4, 'panic']];
   const BRAIN_UP: [number, number][] = [[E.freeze + .28, E.unfreeze - .02], [A.brain4 - .12, Z.brain4 + .1], [E.freeze2 + .08, 99]];
 
   return async (f: number) => {
-    const t = f / FPS, stop = STOPS.find(([a, b]) => t >= a && t < b), tw = stop ? stop[0] : t; // tw = time as the frozen world sees it
+    // The last half second is the moment BEFORE frame 0: time runs up to zero, so the end joins the start exactly.
+    const t = f / FPS >= E.tail ? f / FPS - timing.duration : f / FPS, stop = STOPS.find(([a, b]) => t >= a && t < b), tw = stop ? stop[0] : t; // tw = time as the frozen world sees it
     const w = tw - STOPS.reduce((n, [a, b]) => n + Math.max(0, Math.min(tw, b) - a), 0);           // w = the world's own clock, no jump after a freeze
     const cold01 = STOPS.reduce((k, [a, b]) => Math.max(k, seg(t, a, a + .18) * (1 - seg(t, b, b + .12))), 0);
     resetIds();
     // ---- Milo
-    const vm = loud('milo', t), jolts = [A.milo1 - .24, E.queue + .5, E.freeze2 - .02], jolt = jolts.reduce((n, a) => n + (t > a ? Math.exp(-(t - a) * 9) * Math.sin((t - a) * 34) : 0), 0);
+    const vm = loud('milo', t), jolts = [A.denise6 + .4, A.milo1 - .24, E.queue + .5, E.freeze2 - .02], jolt = jolts.reduce((n, a) => n + (t > a ? Math.exp(-(t - a) * 9) * Math.sin((t - a) * 34) : 0), 0);
     let e = track(t, FACES);
     e = eyes(e, dart(t, 3, e.pup < 8 ? 9 : 5));
     if (t > A.milo1 && t < E.queue && Math.floor(t * 14) % 6 === 0) e = {...e, lid: e.lid + .2}; // eye twitch
@@ -138,7 +139,7 @@ export function createScene(canvas: HTMLCanvasElement) {
     let rise = 0; for (const [a, b] of BRAIN_UP) if (t >= a && t < b + .15) rise = spring(t, a, 2.1, 10) * (1 - seg(t, b, b + .15));
     let brain: string | null = null;
     if (rise > .01) {
-      let b = track(t, [[0, 'certain'], [A.brain1 - .04, 'selling'], [A.brain2 - .04, 'certain'], [A.brain3 - .04, 'whisper'], [A.brain3 + .4, 'scheming'], [A.brain4 - .1, 'offended'], [E.freeze2, 'scheming'], [A.brain5, 'whisper'], [E.ding, 'selling'], [A.brain6 + .1, 'victory']]);
+      let b = track(t, [[0, 'certain'], [A.brain1 - .04, 'selling'], [A.brain2 - .04, 'certain'], [A.brain3 - .04, 'whisper'], [A.brain3 + .4, 'scheming'], [A.brain4 - .1, 'offended'], [E.freeze2, 'scheming'], [A.brain5, 'whisper'], [E.ding, 'selling'], [A.brain6 + .1, 'victory'], [A.denise6 + .4, 'offended']]);
       const vb = loud('brain', t); b = blink(talk('brain', t, eyes(b, dart(t, 8, 4))), t, 9);
       const wag = noise(t * 5, 21) * 12 * (vb > .1 ? 1 : .2) - vb * 14, open: number[][] = [[-70, 168], [-140, 220 + wag * .4], [-196, 168 + wag]], openR = [[70, 168], [140, 220 + wag * .4], [196, 168 + wag]];
       const point = [[[-70, 168], [-138, 236], [-92, 280], 40], [[70, 168], [128, 214], [176, 146 + wag], -62, true]], both = [[...open, 200], [...openR, -20]];
@@ -165,7 +166,7 @@ export function createScene(canvas: HTMLCanvasElement) {
       q.c.mesh.rotation.z = -q.dir * (.27 + noise(w * .5, 80 + n) * .02) * k; q.c.mesh.position.x = q.dir * [.3, .26, .92, 1.16][n] * k; q.c.mesh.position.y = -.75 * (1 - k) + [0, -.08, 0, 0][n] * k; // ducked out of sight until the lean
     }
     // ---- props
-    store.screen(t >= E.ding ? 'yes' : Math.floor(w * 5) % 2 === 0 ? 'on' : 'off'); store.reader.position.x = -.42 + (t < .22 ? .006 * Math.sin(t * 150) : 0);
+    store.screen(t < 0 ? 'bag' : t >= E.ding ? 'yes' : Math.floor(w * 5) % 2 === 0 ? 'on' : 'off'); store.reader.position.x = -.42 + (t >= 0 && t < .22 ? .006 * Math.sin(t * 150) : 0);
     store.reader.visible = store.stalk.visible = !(t >= A.denise2 - .06 && t < A.denise2 + .62); // it would block the library card
     const fall = cl((w - E.queue - .55) / .9); store.apple.position.set(1.3 - fall * .28, fall ? .665 + .28 * Math.sin(fall * Math.PI) - fall * .75 : .665, 1.2 + fall * .18); store.apple.rotation.z = fall * 5; store.apple.visible = fall < 1;
     const x0 = {eggs: .1, bread: .86, milk: 1.24}; // put back: each one flies off to Denise's side

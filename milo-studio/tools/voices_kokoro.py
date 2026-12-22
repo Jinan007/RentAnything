@@ -24,6 +24,7 @@ LINES = [
     ('brain6', "We're rich!", 'am_fenrir', 1.05, 1.07),
     ('denise5', 'Need a bag?', 'af_kore', 1.1, 1),
     ('milo6', 'Yes, please.', 'am_puck', 1.05, 1),
+    ('denise6', "That's ten cents.", 'af_kore', 1.0, 1),
 ]
 for i, text, voice, speed, pitch in LINES:
     a, r = k.create(text, voice=voice, speed=speed, lang='en-us')

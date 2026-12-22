@@ -74,12 +74,12 @@ export function buildStore() {
     g.fillStyle = '#fffaf0'; g.textAlign = 'center'; g.font = `74px ${FONT}`; g.fillText(word, 280, 150); g.font = `96px ${FONT}`; g.fillText(mood, 280, 256);
     for (let i = 0; i < 12; i++) { g.fillStyle = i === 9 ? '#cf3a2f' : i === 11 ? '#3f9a6c' : '#f4ead6'; g.beginPath(); g.roundRect(60 + (i % 3) * 154, 330 + Math.floor(i / 3) * 74, 130, 56, 14); g.fill(); }
   });
-  const on = face('#e2392c'), off = face('#8c2a2c'), yes = face('#2fa765', 'APPROVED', ':)'), screen = new THREE.MeshBasicMaterial({map: on}), body = toon('#3a3340');
+  const on = face('#e2392c'), off = face('#8c2a2c'), yes = face('#2fa765', 'APPROVED', ':)'), bag = face('#35608f', 'BAG $0.10', '...'), screen = new THREE.MeshBasicMaterial({map: on}), body = toon('#3a3340');
   const reader = solid(box(.28, .32, .07), [body, body, body, body, screen, body], [-.42, .82, 1.02], [-.35, .1, .05]);
   const stalk = solid(new THREE.CylinderGeometry(.025, .05, .22, 10), toon('#b8b0a8'), [-.42, .66, .97]); root.add(reader, stalk);
   const apple = solid(new THREE.SphereGeometry(.065, 18, 14), toon('#cf3a2f'), [1.3, .7, 1.25], [0, 0, 0], .01); apple.add(solid(new THREE.CylinderGeometry(.007, .007, .05, 5), toon(INK), [0, .08, 0], [0, 0, .3], 0)); root.add(apple);
   const rays = new THREE.Mesh(new THREE.CircleGeometry(.6, 48), new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, fog: false, map: paint(512, 512, (g) => {
     for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(256, 256); g.arc(256, 256, 256, i / 14 * Math.PI * 2, (i + .5) / 14 * Math.PI * 2); const q = g.createRadialGradient(256, 256, 30, 256, 256, 250); q.addColorStop(0, 'rgba(255,238,150,1)'); q.addColorStop(1, 'rgba(255,238,150,0)'); g.fillStyle = q; g.fill(); } })}));
   root.add(rays); const glow = new THREE.PointLight('#ffd978', 0, 2.5); root.add(glow);
-  return {root, apple, reader, stalk, eggs, bread, milk, candle, rays, glow, screen: (k: 'on' | 'off' | 'yes') => { screen.map = {on, off, yes}[k]; }};
+  return {root, apple, reader, stalk, eggs, bread, milk, candle, rays, glow, screen: (k: 'on' | 'off' | 'yes' | 'bag') => { screen.map = {on, off, yes, bag}[k]; }};
 }

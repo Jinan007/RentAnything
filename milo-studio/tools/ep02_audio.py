@@ -19,7 +19,7 @@ E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 15 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)
 def add(x, at, g=1.0):
-    i = int(at * R); x = x[:max(0, N - i)]; mix[i:i + len(x)] += x * g
+    i = int(at * R); x = x[max(0, -i):]; i = max(0, i); x = x[:max(0, N - i)]; mix[i:i + len(x)] += x * g
 def env(n, a=.004, d=.2): t = np.arange(n) / R; return np.minimum(1, t / a) * np.exp(-t / d)
 def lowpass(x, fc):
     X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / R); return np.fft.irfft(X / (1 + (f / fc) ** 4), len(x))

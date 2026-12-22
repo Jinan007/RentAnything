@@ -3,6 +3,7 @@
 ## The show
 **Name:** *Milo and His Brain* (earlier ideas: Milo Overthinks, Milo's Brain). "Milo" alone is a drinks brand and an existing kids' TV series, so the channel shouldn't be called just "Milo".
 **One line:** Small everyday problems, handled as badly as possible by a man and his own brain.
+**Locked name, niche, look and title rules:** `00_CHANNEL_LOCK.md`.
 **Audience (assumed):** English speakers, about 16-30.
 
 ### Milo
@@ -28,23 +29,12 @@
 - The first line names the problem. In episode 1 it is "It says declined."
 - Lines are 1-5 words. Real people don't make speeches at a till. Cut any line that only fills time.
 - Everyone else stays calm. Denise is bored, Grandma is kind. That makes Milo's panic funnier.
-- Give people one thing to quote or screenshot. In episode 1 it is the candle called FINANCIAL STABILITY.
+- Give people one thing to quote or screenshot. The candle called FINANCIAL STABILITY, the bus to ANYWHERE BUT HERE.
 - **The loop:** the end causes the beginning. "That's ten cents" is ten cents he doesn't have, so the card is declined again, and that is frame 0.
 - Title: the moment as the viewer would say it. "When your card declines and there's a line behind you".
 
-## Episode ideas (1 is made)
-| # | Title | The moment |
-|---|---|---|
-| 1 | Your card has been declined | Four seconds to act normal at the till |
-| 2 | Just say hi back | Waving at someone who wasn't waving at you |
-| 3 | 5 more minutes | Brain negotiates with the alarm like a lawyer |
-| 4 | I'm on my way | Said from bed, in a towel, with no trousers |
-| 5 | You too | The waiter says "enjoy your meal" |
-| 6 | Quick call? | The boss's message with no context |
-| 7 | Same direction | You say goodbye, then walk the same way |
-| 8 | Seen 2:14 PM | The message was read. Nobody replied |
-| 9 | Say your name and a fun fact | Milo forgets every fact, then his name |
-| 10 | It's 3 AM | Brain presents a slideshow of 2014 |
+## Episode ideas
+Episodes 1 and 2 are made. Briefs for 3 to 10, the beat table and the script layout are in `08_NEXT_EPISODES.md`.
 
 Card-decline jokes are already a popular meme. That shows people get it, but it's crowded, so episode 1 depends on Brain and the candle being the joke, not the decline itself.
 

@@ -4,23 +4,55 @@
 | Who | Voice | ID | Direction that worked |
 |---|---|---|---|
 | Milo | Will | `bIHbv24MWmeRgasZH58o` | soft, nervous, trailing off |
-| Brain | Eric, pitched up 10% | `cjVigY5qzO86Huf0OWal` | confident salesman, whisper for bad advice |
+| Brain | **the episode 2 voice**, pitched up 10% (see below) | ask the user | confident salesman, whisper for bad advice |
 | Denise | Caty, Droll, Wry and Dry | `54Cze5LrTSyLgbO6Fhlc` | [bored] [deadpan] |
 | Grandma | Grandma Oxley | `vFLqXa8bgbofGarf6fZh` | [warmly] [elderly voice] |
+| Stranger (`her`) | Jessica was suggested; the user made the recording | `cgSgspJ2msm6clMCkdW9` | [excited] [calling out from far away] |
+
+**Brain's voice is locked to episode 2.** The user heard it and chose to keep it. It is not the episode 1 voice (Eric, `cjVigY5qzO86Huf0OWal`), and its name was never written down. Before the next episode, ask the user which voice they picked: it is in their ElevenLabs history for 22 December 2026. Then write the name here.
+
+Every voice can be heard in `studio/audio/voice_refs/` (Brain before the pitch change). Match new recordings to those files.
+
+**Milo:** Will was suggested for episode 2 as well. His first three lines measured close to episode 1; the other two were too short to tell.
 
 Check that a voice still exists before using it. IDs come from the ElevenLabs voice list, never from a guess.
 
-**How**
-1. One take per character with all their lines, a `[long pause]` between lines. The acting stays consistent and it costs less.
-2. Make 2-3 takes for Milo, whose timing matters most. Repeating a call charges again, so never repeat one just because it is slow.
-3. `python3 tools/split_takes.py <takes> <out>` cuts them into lines.
-4. Fill in `PICK` in the fit script: take, trim start, trim end, speed, and when each word starts. Then run it with the cut folder.
-5. Speed up gently (1.1-1.5 times, by ear) and trim the breath at both ends. Raw takes are too slow for a Short.
-6. If a speech-to-text tool is available, run it over every line **in the finished mix** to be sure the words are clear.
+## Default way of working: the user makes the voices
+**You give the speakers and the script. The user generates them in ElevenLabs and uploads the MP3s here. You build the video from those files.** Do this for every episode without asking. Use an ElevenLabs connection yourself only if the user asks for that in this conversation.
+
+**1. After the script is approved, send a voice sheet.** One block per character, in this layout, ready to copy:
+
+````
+## 1. MILO
+Voice: Will        Model: Eleven v4        Save as: milo_a.mp3, milo_b.mp3, milo_c.mp3
+```
+[nervous] [whispers] Do I KNOW her? [long pause] [awkwardly] [forced cheerful] Heyyyy... YOU! [long pause] [panicked] [whispers] My arm's still up.
+```
+````
+
+Rules for the sheet:
+- Every speaker in the episode gets a block with **name, voice, model, file names and full script**. A new character gets a named voice suggestion from the ElevenLabs library that sounds like nobody else in the cast; say it is a suggestion if you cannot check that it exists.
+- All of one character's lines go in one script, in story order, with `[long pause]` between lines.
+- Acting directions go in [brackets], stressed words in CAPITALS. No line may differ from the approved script.
+- Ask for three takes of Milo and Brain and two of everyone else. One take is enough to build with.
+- Tell them not to change Brain's pitch. It is raised 10% later.
+- Add optional sound-effect prompts at the end, with length and file name (`sfx_bus.mp3`). Code-made sounds are the fallback.
+- Say how to send them: separate files, or one file with all characters in the order of the sheet. Both work.
+
+**2. While you wait,** build the picture with stand-in voices (`tools/draft_voices.py`) if you can run code, and label it clearly as a draft.
+
+**3. When the files arrive:**
+1. `python3 tools/split_takes.py <takes> <out>` cuts them at the silences. The number of pieces must match the lines.
+2. Check the words with speech-to-text if you have it. If a line is missing or wrong, name exactly that line and give the script for it alone. Never ask for everything again.
+3. Compare each voice with `studio/audio/voice_refs/`. If one has changed, say so, build with it anyway and let the user decide.
+4. Fill in `PICK` in the fit script: take, trim start, trim end, speed, and when each word starts. Run it with the cut folder.
+5. Speed up gently (1.1-1.5 times) and trim the breath at both ends. Raw takes are too slow for a Short.
+6. Rebuild the sound, then look at every line again: the timing has moved.
+7. Run speech-to-text over the finished mix if you can.
 
 **Cost:** about 1 credit per letter per take, sound effects 10 credits per second. All of episode 1 took 1,476 credits.
 **Licence:** ElevenLabs' free plan is for non-commercial use only. The voices and effects bundled here were made on the free plan. Tell the user before they publish on a channel that earns money.
-**No account?** `tools/voices_kokoro.py` makes free test voices on the computer. They are flatter. It writes .wav; convert each to .flac and add a `words.json` before building.
+**No account, or voices not ready?** `python3 tools/draft_voices.py <model dir> 03` makes free robot stand-ins for every line in that episode's `SCRIPT`, so the picture can be built first. Real voices run slower: episode 2 grew from 22.6 to 27.3 s and had to be tightened to 25.5. Never deliver stand-ins as the finished episode.
 
 ## Sounds in episode 1
 | ElevenLabs (`audio/ep01/sfx_*.mp3`) | Prompt idea |
@@ -33,6 +65,9 @@ Check that a voice still exists before using it. IDs come from the ElevenLabs vo
 | `store` | quiet supermarket, distant beeps, fridge hum, no music (10 s loop) |
 
 Made in code by `ep01_audio.py`: approved ding, grocery thuds, whooshes, heads popping out, heartbeat, victory chord, bossa shop music.
+
+## Sounds in episode 2
+All made in code by `ep02_audio.py`, except `freeze`: bus arriving and braking, folding doors, one crow, running feet, the hug landing, stretch, engine. If `audio/ep02/` holds `sfx_bus.mp3`, `sfx_door.mp3`, `sfx_crow.mp3` or `sfx_street.mp3`, those are used instead.
 
 ## The mix
 - Every sound hangs off a voice line (`SCRIPT` gaps and `E` events), so changing a line moves picture and sound together.

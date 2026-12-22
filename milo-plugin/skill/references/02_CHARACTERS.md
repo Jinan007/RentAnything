@@ -29,7 +29,7 @@ Origin is the centre of the head, y goes down, feet at about y = 452. Ink is hea
 | `withColours(changes, fn)` | Draw with other colours | |
 | `resetIds()` | Call once per frame | keeps every render identical |
 
-Episode poses for Milo (in `scene.ts`, `POSE`): `hang`, `shrug`, `think`, `card`, `reach`, `hug`.
+Episode poses for Milo (in `scene.ts`, `POSE`): ep. 1 `hang`, `shrug`, `think`, `card`, `reach`, `hug`; ep. 2 `wave`, `stuck`, `stretch`, `bigger`, `point`. Keep hands within about 255 units of the middle, left or right, or the edge of the drawing cuts them off.
 
 ## Expressions
 A face is numbers: `lid` 0 open to 1 shut, `eye` size, `look` [x, y] pupil offset, `pup` pupil size, `brow` [height, inner angle, asymmetry], `mouth`, `tuft` hair angle, `sweat` drops, `shine` big highlight.
@@ -56,7 +56,7 @@ Mouths: `flat fake wobble side sad open smirk grin o talkA talkE`. The last thre
 | **Grandma** | white bun, round glasses, purple cardigan | truly kind, which makes it worse |
 | **Big guy** | bald, big dark beard, coral top, wide | judges silently |
 | **Teen** | blue beanie, red headphones, cream top | bored |
-| **Office worker** | cloud of dark curls, pink top | in a hurry |
+| **Office worker / the stranger** (`office`) | cloud of dark curls, pink top | in a hurry in ep. 1; in ep. 2 she waves, runs and hugs the big guy, and speaks as `her` |
 
 ## A new character
 Add an entry to `CAST`: `pal` (skin, hair colours), `dark`, `top`, `topD`, and any of `glasses` (`cat`, `round`), `beard`, `phones`, `wide`, `back()`, `front`, `body()`. Give each one a **silhouette** you can recognise in black, a colour nobody else has, and never mustard.

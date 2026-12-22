@@ -9,10 +9,10 @@ npm ci
 npm run studio
 ```
 ```bash
-npm run render
+npx remotion render src/index.tsx Ep02 out/ep02.mp4
 ```
 
-`npm run studio` opens a live preview. Rendering is best on the user's own computer; in a cloud session episode 1 takes about 4-6 minutes, so run it in the background.
+`npm run studio` opens a live preview. Rendering is best on the user's own computer; in a cloud session an episode takes about 4-6 minutes, so run it in the background.
 
 ## The pieces
 | File | Holds |
@@ -24,15 +24,17 @@ npm run render
 | `src/ep01/timing.json` | made by the audio script, don't edit |
 | `tools/ep01_audio.py` | script, gaps, events, sounds, mix |
 | `tools/fit_voices.py` | chosen takes, trims, speeds |
+| `src/ep02/`, `tools/ep02_audio.py`, `tools/ep02_fit_voices.py` | the same for episode 2; its set is `street.ts` |
+| `tools/draft_voices.py` | free stand-in voices for any episode |
 
 ## New episode
 ```bash
-bash tools/new_episode.sh 02
+bash tools/new_episode.sh 03 02
 ```
-It copies episode 1 as `Ep02` with its own voices, sound script and set. It plays episode 1 until you change it. Then:
-1. Put the new lines in `SCRIPT` and new moments in `E` in `tools/ep02_audio.py`. Line ids are the speaker plus a number (`milo3`), used for faces, captions and mouths.
-2. Put voices in `audio/ep02/` as `<id>.flac` (48 kHz) with `words.json`, and run `python3 tools/ep02_audio.py audio/ep02`.
-3. Rework `scene.ts` and `Episode.tsx`: names like `A.milo3` (start) and `Z.milo3` (end) must match the new ids. The special first caption (`words.splice`) and the confetti belong to episode 1; remove or replace them.
+The first number is the new episode, the second is the one to copy: `02` for the street and bus, `01` for the shop. It plays the old episode until you change it. **Below, NN is the new number.** Then:
+1. Put the new lines in `SCRIPT` and new moments in `E` in `tools/epNN_audio.py`. Line ids are the speaker plus a number (`milo3`), used for faces, captions and mouths.
+2. Put the voices the user uploaded in `audio/epNN/` as `<id>.flac` (48 kHz) with `words.json`, and run `python3 tools/epNN_audio.py audio/epNN`.
+3. Rework `scene.ts` and `Episode.tsx`: names like `A.milo3` (start) and `Z.milo3` (end) must match the new ids. The special first caption (`words.splice`) and the confetti belong to episode 1; the bus and "ONE BUS RIDE LATER" belong to episode 2. Remove or replace them.
 
 ## Checks, every time
 ```bash

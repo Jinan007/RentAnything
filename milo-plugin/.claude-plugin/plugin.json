@@ -1,5 +1,5 @@
 {
   "name": "milo-overthinks",
-  "version": "1.2.0",
-  "description": "Make episodes of Milo and His Brain: vertical animated comedy Shorts about Milo, a tired man in a mustard hoodie, and Brain, the tiny salesman in his hood. Includes the characters, shop set, animation studio, directing rules, voices, sound effects, channel art, checks and episode 1 as a working example."
+  "version": "2.0.0",
+  "description": "Make episodes of Milo and His Brain: vertical animated comedy Shorts about Milo, a tired man in a mustard hoodie, and Brain, the tiny salesman in his hood. Locks the channel identity, niche, titles and look, and includes the characters, two sets, animation studio, directing rules, voice samples, sounds, channel art, checks, briefs for the next episodes, and episodes 1 and 2 as working examples."
 }

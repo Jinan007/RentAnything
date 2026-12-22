@@ -1,6 +1,6 @@
 ---
 name: milo-overthinks
-description: Plan, write, build, voice, check and render episodes of the YouTube Shorts series Milo and His Brain (formerly Milo Overthinks) (Milo in the mustard hoodie, his Brain in the hood). Use whenever the user mentions Milo, Brain, Denise, Meh Mart, "the next episode", or wants a new Short, script, character, set, voice, title, thumbnail, channel art or fix for this channel.
+description: Plan, write, build, voice, check and render episodes of the YouTube Shorts series Milo and His Brain (formerly Milo Overthinks) (Milo in the mustard hoodie, his Brain in the hood). Use whenever the user mentions Milo, Brain, Denise, Meh Mart, the bus to Anywhere But Here, "the next episode", or wants a new Short, script, character, set, voice, title, thumbnail, channel art or fix for this channel.
 ---
 
 # Milo and His Brain
@@ -9,10 +9,14 @@ Small everyday problems, handled as badly as possible by a man and his own brain
 
 `<skill>` below means the folder that holds this file.
 
+**Read `references/00_CHANNEL_LOCK.md` first, every time.** The name, niche, look, format and title rules are decided. Follow them; don't offer alternatives unless the user asks.
+
 ## Read what the job needs
 | Job | File |
 |---|---|
-| Idea or script | `references/01_SHOW_AND_STORY.md` |
+| Niche, identity, titles, descriptions, tags | `references/00_CHANNEL_LOCK.md` |
+| Pick and script the next episode | `references/08_NEXT_EPISODES.md` |
+| Story rules | `references/01_SHOW_AND_STORY.md` |
 | Draw or change a character | `references/02_CHARACTERS.md`, pictures in `library/` |
 | Set, props, light | `references/03_WORLD.md` |
 | Camera, acting, captions, the freeze, the loop | `references/04_DIRECTING.md` |
@@ -20,18 +24,19 @@ Small everyday problems, handled as badly as possible by a man and his own brain
 | Build, render, check | `references/06_BUILD_AND_CHECK.md` |
 | Before you call anything finished | `references/07_LESSONS.md` |
 | Logo, banner, titles, descriptions, tags | `studio/brand/` |
-| See the finished standard | `example/ep01_preview.mp4`, `example/ep01_story.md` |
+| See the finished standard | `example/`: a small video, a frame sheet and a timed story for episodes 1 and 2 |
+| Hear the voices | `studio/audio/voice_refs/` |
 
-`studio/` is the complete, working project for episode 1. Copy it into the user's own folder before changing it; never edit it inside the plugin.
+`studio/` is the complete, working project for episodes 1 and 2. Copy it into the user's own folder before changing it; never edit it inside the plugin.
 
 ## How to make an episode
-1. **Moment.** One small, familiar, embarrassing problem. Ten are waiting in the story file.
+1. **Moment.** One small, familiar, embarrassing problem. Eight briefs are waiting in `08_NEXT_EPISODES.md`.
 2. **Script.** Show it as lines with speakers. The user approves it before anything is built.
-3. **Voices.** Generate, pick takes, trim. All timing comes from the voice files, so do this before animating.
-4. **Picture.** `bash tools/new_episode.sh 02` makes a working copy of episode 1. Replace script, set, props, camera, faces.
+3. **Voices: the user makes them.** Send a voice sheet: every speaker, which ElevenLabs voice, and a ready-to-paste script. The user uploads the MP3s and you cut and fit them. Layout and steps are in the voice file. All timing comes from these files.
+4. **Picture.** `bash tools/new_episode.sh 03 02` makes a working copy of episode 2 (or `03 01` for the shop). Replace script, set, props, camera, faces.
 5. **Look.** Make a contact sheet of the key moments and really look at it. Fix, repeat.
 6. **Render and check** with `tools/check_video.py`.
-7. **Deliver** the video with a suggested title, and say what you could not verify.
+7. **Deliver** the video with title, description, tags and pinned comment in the locked style, and say what you could not verify.
 
 ## Never
 - Milo gives advice, or a narrator explains the joke.

@@ -1,7 +1,7 @@
 # The show and how to write it
 
 ## The show
-**Name:** *Milo's Brain* (first called Milo Overthinks). "Milo" alone is a drinks brand and an existing kids' TV series, so the channel shouldn't be called just "Milo".
+**Name:** *Milo and His Brain* (earlier ideas: Milo Overthinks, Milo's Brain). "Milo" alone is a drinks brand and an existing kids' TV series, so the channel shouldn't be called just "Milo".
 **One line:** Small everyday problems, handled as badly as possible by a man and his own brain.
 **Audience (assumed):** English speakers, about 16-30.
 

@@ -1,9 +1,9 @@
 ---
 name: milo-overthinks
-description: Plan, write, build, voice, check and render episodes of the YouTube Shorts series Milo's Brain (formerly Milo Overthinks) (Milo in the mustard hoodie, his Brain in the hood). Use whenever the user mentions Milo, Brain, Denise, Meh Mart, "the next episode", or wants a new Short, script, character, set, voice, title, thumbnail, channel art or fix for this channel.
+description: Plan, write, build, voice, check and render episodes of the YouTube Shorts series Milo and His Brain (formerly Milo Overthinks) (Milo in the mustard hoodie, his Brain in the hood). Use whenever the user mentions Milo, Brain, Denise, Meh Mart, "the next episode", or wants a new Short, script, character, set, voice, title, thumbnail, channel art or fix for this channel.
 ---
 
-# Milo's Brain
+# Milo and His Brain
 
 Small everyday problems, handled as badly as possible by a man and his own brain. Vertical 1080x1920, 30 fps, about 20-30 seconds, always looping.
 

@@ -1,8 +1,8 @@
 # Channel
 
-**Name:** Milo's Brain
+**Name:** Milo and His Brain
 
-**Handle, first choice then backups:** @MilosBrain, @MilosBrainShorts, @MiloAndHisBrain
+**Handle, first choice then backups:** @MiloAndHisBrain, @MiloAndHisBrainShorts, @MiloAndBrain
 
 **Description:**
 Milo is doing his best. His brain is not helping.
@@ -14,7 +14,7 @@ Milo just wants to get through one day without being noticed. Brain lives in his
 New Shorts about the moments you wish you could forget. Subscribe if your brain does this too.
 
 **Channel keywords:**
-milo's brain, milos brain, animated comedy, relatable animation, funny animated shorts, overthinking, social anxiety humor, awkward moments, relatable comedy, animated shorts, cartoon comedy, everyday problems, introvert humor
+milo and his brain, milo and brain, animated comedy, relatable animation, funny animated shorts, overthinking, social anxiety humor, awkward moments, relatable comedy, animated shorts, cartoon comedy, everyday problems, introvert humor
 
 # Episode 1
 
@@ -29,12 +29,12 @@ milo's brain, milos brain, animated comedy, relatable animation, funny animated 
 
 What would you have put back?
 
-Milo's Brain: small everyday problems, handled as badly as possible.
+Milo and His Brain: small everyday problems, handled as badly as possible.
 
 #shorts #relatable #animation
 
 **Tags:**
-card declined, when your card declines, card declined in public, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, awkward moments, social anxiety humor, broke humor, grocery store comedy, checkout awkward, cartoon comedy, milo's brain, milos brain
+card declined, when your card declines, card declined in public, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, awkward moments, social anxiety humor, broke humor, grocery store comedy, checkout awkward, cartoon comedy, milo and his brain, milo and brain
 
 **Pinned comment:**
 Eggs, bread, milk, or the candle. What are you putting back?

@@ -16,7 +16,7 @@ The channel is stuck at 1-2k views and 80 subscribers. The stick-figure advice v
 **It has failed if:** Milo gives advice, a narrator explains the joke, the joke makes fun of Milo for being poor, or it looks like a copy of another channel.
 
 ## The show
-**Name:** *Milo's Brain* (first called Milo Overthinks). "Milo" alone is a drinks brand and an existing kids' TV series, so the channel shouldn't be called just "Milo".
+**Name:** *Milo and His Brain* (earlier ideas: Milo Overthinks, Milo's Brain). "Milo" alone is a drinks brand and an existing kids' TV series, so the channel shouldn't be called just "Milo".
 **One line:** Small everyday problems, handled as badly as possible by a man and his own brain.
 **Audience (assumed):** English speakers, about 16-30.
 

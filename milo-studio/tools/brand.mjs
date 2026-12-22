@@ -37,7 +37,7 @@ b += `<g filter="url(#cold)">${cold('office', 60, 700, .84, 15, 7) + cold('grand
 b += `<g filter="url(#sticker)">${at(1690, 768, 1.06, pair({...look('fake', 13, -1), eye: 1.1}, 'selling', 'point', 1.6, 30, -80, -5))}</g>`;
 b += `<rect y="1100" width="${W}" height="350" fill="#222e58"/><rect y="1100" width="${W}" height="46" fill="#3a4a80"/><ellipse cx="1700" cy="1128" rx="560" ry="26" fill="#ffd98a" opacity=".85"/><g filter="url(#sticker)">${at(1330, 1060, .95, candle(0, 0))}</g>`;
 b += `<text x="604" y="912" font-size="37" fill="#9fb2ee" letter-spacing="1.5">It’s fine. It’s fine. It’s fine.</text>`;
-b += word(600, 676, 150, 'MILO’S', '#ffc53d', 3) + word(600, 848, 184, 'BRAIN', CREAM, 8);
+b += word(600, 690, 164, 'MILO', '#ffc53d', 3) + word(1098, 624, 56, 'AND', CREAM, 2) + word(1098, 688, 56, 'HIS', CREAM, 3) + word(600, 852, 176, 'BRAIN', CREAM, 8);
 
 const br = await chromium.launch(), pg = await br.newPage();
 const shot = async (path, w, h, s) => { await pg.setViewportSize({width: w, height: h}); await pg.setContent(`<style>@font-face{font-family:AB;src:url(data:font/woff2;base64,${font})}body{margin:0}</style><svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" font-family="AB">${s}</svg>`); await pg.evaluate(() => document.fonts.load('80px AB').then(() => document.fonts.ready)); await pg.screenshot({path}); };

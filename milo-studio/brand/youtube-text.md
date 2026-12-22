@@ -1,0 +1,40 @@
+# Channel
+
+**Name:** Milo Overthinks
+
+**Handle, first choice then backups:** @MiloOverthinks, @MiloOverthinksIt, @MiloAndBrain
+
+**Description:**
+Milo is doing his best. His brain is not helping.
+
+Short animated comedy about small everyday disasters: declined cards, awkward waves, "you too" to the waiter, and every other moment you still think about at 3 AM.
+
+Milo just wants to get through one day without being noticed. Brain lives in his hood and always has a plan. The plan is always bad.
+
+New Shorts about the moments you wish you could forget. Subscribe if your brain does this too.
+
+**Channel keywords:**
+milo overthinks, animated comedy, relatable animation, funny animated shorts, overthinking, social anxiety humor, awkward moments, relatable comedy, animated shorts, cartoon comedy, everyday problems, introvert humor
+
+# Episode 1
+
+**Title:** When your card declines and there's a line behind you
+
+**Backup titles:**
+- POV: your card declined and everyone is staring
+- My brain when my card gets declined
+
+**Description:**
+"Just act rich." Milo's card gets declined in front of the whole line, and his brain has a plan. It is not a good plan.
+
+What would you have put back?
+
+Milo Overthinks: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+card declined, when your card declines, card declined in public, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, awkward moments, social anxiety humor, broke humor, grocery store comedy, checkout awkward, cartoon comedy, milo overthinks
+
+**Pinned comment:**
+Eggs, bread, milk, or the candle. What are you putting back?

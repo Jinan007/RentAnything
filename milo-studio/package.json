@@ -1,0 +1,8 @@
+{
+  "name": "milo-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Milo Overthinks: characters and tools for the animated Shorts",
+  "scripts": { "sheet": "node tools/sheet.mjs" }
+}

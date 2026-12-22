@@ -16,6 +16,18 @@
 | Card reader hid the library card | Hide props that block a prop shot |
 | Camera left Denise mid-sentence | Camera events start after the line |
 
+# Lessons from episode 2
+
+| Problem | Fix |
+|---|---|
+| Hug hid the second person | Stand them further apart than feels right and pull the camera back |
+| Neighbours' hair filled Brain's close-ups | Hide everyone but Milo and Brain in those shots |
+| Grandma poked into the riding shot | Hide the street cast while the camera follows the bus |
+| "Driving" looked parked | Light stripes slide past inside the windows |
+| Same street, but was it clear? | Hold MILO'S PLACE alone with ONE BUS RIDE LATER on top |
+| Real voices ran 5 s longer than the stand-ins | Refit speed and gaps after every voice change, then look at every line again |
+| ElevenLabs connection failed | The user records one file with all characters in script order and long pauses; `split_takes.py` cuts it. Check words with speech-to-text and each voice against episode 1 |
+
 ## Still open
 - Approved ding and grocery thuds could be swapped for recorded-style ones.
 - The voices have not been judged by a person in the finished mix.

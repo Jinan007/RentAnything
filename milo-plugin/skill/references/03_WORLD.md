@@ -33,5 +33,8 @@ Milo [.32, 0, 0], Denise [-1.12, 0, .05], card reader [-.42, .82, 1.02], queue b
 
 Darker than this in the freeze looks dull on a phone.
 
+## The street (episode 2)
+`src/ep02/street.ts`, `buildStreet()`: houses across the road, MILO'S PLACE with a red door, Grandma's bench, bus stop, and a red bus with wheels, opening doors, a sign and see-through windows. Sky `#bfe3e0`, fog 11 to 30 m, same sun and freeze values as the shop. Milo [.3, 0, 0], bench x -1.42, bus side z -1.75, stranger starts at [-.92, 0, -4.9]. Riding shots: put the actor behind the side panel at .85 size and let the camera follow the bus.
+
 ## A new set
 Write a new `store.ts` for the episode with the same blocks and the same light. Keep the same palette so every episode looks like the same town.

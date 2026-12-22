@@ -2,12 +2,12 @@
 import os, sys, json, subprocess, numpy as np, soundfile as sf
 V = sys.argv[1]; R = 48000; FPS = 30
 SCRIPT = [  # id, gap after the previous line (negative = talks over it), words
-    ('her1', .04, 'Heyyy!'), ('milo1', .16, 'Do I know her?'),
+    ('her1', .04, 'Heyyy!'), ('milo1', .08, 'Do I know her?'),
     ('brain1', .62, 'No idea.'), ('brain2', .04, 'Just say hi back.'), ('milo2', .24, 'Heyyy... you!'), ('her2', .5, 'I missed you!'),
-    ('grandma1', 1.25, "That wasn't for you, dear."), ('milo3', .55, "My arm's still up."), ('brain3', .08, "Don't lower it."), ('brain4', .06, "They'll know."),
+    ('grandma1', 1.25, "That wasn't for you, dear."), ('milo3', .45, "My arm's still up."), ('brain3', .08, "Don't lower it."), ('brain4', .06, "They'll know."),
     ('brain5', .32, 'Stretch.'), ('brain6', .34, 'Bigger.'), ('brain7', .4, 'Now point.'),
-    ('denise1', 1.75, 'You getting on?'), ('milo4', .3, 'Yes.'), ('milo5', .62, 'I live here.'), ('brain8', .16, 'Not anymore.'),
-    ('denise2', 1.95, 'Last stop.'), ('brain9', .42, 'New street.'), ('brain10', .08, 'Fresh start.')]  # and the first thing that happens on the "new" street is frame 0
+    ('denise1', 1.62, 'You getting on?'), ('milo4', .3, 'Yes.'), ('milo5', .62, 'I live here.'), ('brain8', .16, 'Not anymore.'),
+    ('denise2', 1.85, 'Last stop.'), ('brain9', .42, 'New street.'), ('brain10', .08, 'Fresh start.')]  # and the first thing that happens on the "new" street is frame 0
 voice = {}; at = {}; end = {}; t = 0
 for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.flac'); assert r == R

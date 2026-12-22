@@ -38,3 +38,26 @@ card declined, when your card declines, card declined in public, relatable anima
 
 **Pinned comment:**
 Eggs, bread, milk, or the candle. What are you putting back?
+
+# Episode 2
+
+**Title:** When you wave back but they weren't waving at you
+
+**Backup titles:**
+- POV: they weren't waving at you
+- My brain when I wave at the wrong person
+
+**Description:**
+"Just say hi back." A stranger waves. Milo waves too. She was not waving at Milo, and now his arm is stuck in the air.
+
+What do you do with your arm? Be honest.
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+waving back at someone, they weren't waving at you, waving at the wrong person, awkward wave, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, introvert humor, embarrassing moments, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Stretch, fix your hair, or get on the bus. What's your move?

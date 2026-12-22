@@ -64,19 +64,22 @@ export function buildStore() {
   root.add(solid(new THREE.CylinderGeometry(.03, .03, 2.2, 8), toon('#cfae8c'), [-2.0, 1.1, -.35]), solid(box(.62, .42, .1), [0, 1, 2, 3].map(() => toon('#2f8f88')).concat([toon('#ffffff', label('#2f8f88', '#fffaf0', ['TILL 3'], 512, 340, 120)), toon('#2f8f88')]), [-1.72, 2.16, -.3], [0, 0, -.05]));
   // groceries: eggs, bread, milk, and the candle
   const it = (x: number, z: number, ry: number, ...m: THREE.Object3D[]) => { const g = new THREE.Group(); g.position.set(x, .6, z); g.rotation.y = ry; g.add(...m); root.add(g); return g; };
-  it(.1, 1.0, .2, solid(box(.36, .09, .2), toon('#c9b8ae'), [0, .045, 0]), ...[0, 1, 2, 3, 4, 5].map((i) => solid(new THREE.SphereGeometry(.05, 12, 10), toon('#fbeedd'), [-.115 + (i % 3) * .115, .11, i < 3 ? -.05 : .05], [0, 0, 0], .008)));
-  it(.86, .96, -.15, solid(new THREE.CapsuleGeometry(.1, .24, 6, 14), toon('#d3955c'), [0, .1, 0], [0, 0, Math.PI / 2]));
-  it(1.24, .98, .2, solid(box(.17, .3, .17), toon('#fffaf0'), [0, .15, 0]), solid(box(.172, .1, .172), toon('#5b7fb5'), [0, .13, 0], [0, 0, 0], 0), solid(new THREE.CylinderGeometry(.015, .12, .1, 4), toon('#fffaf0'), [0, .35, 0], [0, Math.PI / 4, 0]));
-  it(1.62, .98, -.1, solid(new THREE.CylinderGeometry(.15, .15, .32, 26), toon('#b9a3d6'), [0, .16, 0]), solid(new THREE.CylinderGeometry(.153, .153, .15, 26, 1, true, -.9, 1.8), toon('#ffffff', label('#fffaf0', INK, ['FINANCIAL', 'STABILITY'], 512, 220, 72)), [0, .16, 0], [0, 0, 0], 0), solid(new THREE.CylinderGeometry(.008, .008, .07, 6), toon(INK), [0, .35, 0], [0, 0, 0], 0));
+  const eggs = it(.1, 1.0, .2, solid(box(.36, .09, .2), toon('#c9b8ae'), [0, .045, 0]), ...[0, 1, 2, 3, 4, 5].map((i) => solid(new THREE.SphereGeometry(.05, 12, 10), toon('#fbeedd'), [-.115 + (i % 3) * .115, .11, i < 3 ? -.05 : .05], [0, 0, 0], .008)));
+  const bread = it(.86, .96, -.15, solid(new THREE.CapsuleGeometry(.1, .24, 6, 14), toon('#d3955c'), [0, .1, 0], [0, 0, Math.PI / 2]));
+  const milk = it(1.24, .98, .2, solid(box(.17, .3, .17), toon('#fffaf0'), [0, .15, 0]), solid(box(.172, .1, .172), toon('#5b7fb5'), [0, .13, 0], [0, 0, 0], 0), solid(new THREE.CylinderGeometry(.015, .12, .1, 4), toon('#fffaf0'), [0, .35, 0], [0, Math.PI / 4, 0]));
+  const candle = it(1.62, .98, -.1, solid(new THREE.CylinderGeometry(.15, .15, .32, 26), toon('#b9a3d6'), [0, .16, 0]), solid(new THREE.CylinderGeometry(.153, .153, .15, 26, 1, true, -.9, 1.8), toon('#ffffff', label('#fffaf0', INK, ['FINANCIAL', 'STABILITY'], 512, 220, 72)), [0, .16, 0], [0, 0, 0], 0), solid(new THREE.CylinderGeometry(.008, .008, .07, 6), toon(INK), [0, .35, 0], [0, 0, 0], 0));
   // card reader, the first thing you see
-  const face = (bg: string) => paint(560, 640, (g) => {
+  const face = (bg: string, word = 'DECLINED', mood = ':(') => paint(560, 640, (g) => {
     g.fillStyle = '#3a3340'; g.fillRect(0, 0, 560, 640); g.fillStyle = bg; g.fillRect(44, 44, 472, 250); g.strokeStyle = INK; g.lineWidth = 12; g.strokeRect(44, 44, 472, 250);
-    g.fillStyle = '#fffaf0'; g.textAlign = 'center'; g.font = `74px ${FONT}`; g.fillText('DECLINED', 280, 150); g.font = `96px ${FONT}`; g.fillText(':(', 280, 256);
+    g.fillStyle = '#fffaf0'; g.textAlign = 'center'; g.font = `74px ${FONT}`; g.fillText(word, 280, 150); g.font = `96px ${FONT}`; g.fillText(mood, 280, 256);
     for (let i = 0; i < 12; i++) { g.fillStyle = i === 9 ? '#cf3a2f' : i === 11 ? '#3f9a6c' : '#f4ead6'; g.beginPath(); g.roundRect(60 + (i % 3) * 154, 330 + Math.floor(i / 3) * 74, 130, 56, 14); g.fill(); }
   });
-  const on = face('#e2392c'), off = face('#8c2a2c'), screen = new THREE.MeshBasicMaterial({map: on}), body = toon('#3a3340');
+  const on = face('#e2392c'), off = face('#8c2a2c'), yes = face('#2fa765', 'APPROVED', ':)'), screen = new THREE.MeshBasicMaterial({map: on}), body = toon('#3a3340');
   const reader = solid(box(.28, .32, .07), [body, body, body, body, screen, body], [-.42, .82, 1.02], [-.35, .1, .05]);
-  root.add(reader, solid(new THREE.CylinderGeometry(.025, .05, .22, 10), toon('#b8b0a8'), [-.42, .66, .97]));
+  const stalk = solid(new THREE.CylinderGeometry(.025, .05, .22, 10), toon('#b8b0a8'), [-.42, .66, .97]); root.add(reader, stalk);
   const apple = solid(new THREE.SphereGeometry(.065, 18, 14), toon('#cf3a2f'), [1.3, .7, 1.25], [0, 0, 0], .01); apple.add(solid(new THREE.CylinderGeometry(.007, .007, .05, 5), toon(INK), [0, .08, 0], [0, 0, .3], 0)); root.add(apple);
-  return {root, apple, reader, blink: (red: boolean) => { screen.map = red ? on : off; }};
+  const rays = new THREE.Mesh(new THREE.CircleGeometry(.6, 48), new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, fog: false, map: paint(512, 512, (g) => {
+    for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(256, 256); g.arc(256, 256, 256, i / 14 * Math.PI * 2, (i + .5) / 14 * Math.PI * 2); const q = g.createRadialGradient(256, 256, 30, 256, 256, 250); q.addColorStop(0, 'rgba(255,238,150,1)'); q.addColorStop(1, 'rgba(255,238,150,0)'); g.fillStyle = q; g.fill(); } })}));
+  root.add(rays); const glow = new THREE.PointLight('#ffd978', 0, 2.5); root.add(glow);
+  return {root, apple, reader, stalk, eggs, bread, milk, candle, rays, glow, screen: (k: 'on' | 'off' | 'yes') => { screen.map = {on, off, yes}[k]; }};
 }

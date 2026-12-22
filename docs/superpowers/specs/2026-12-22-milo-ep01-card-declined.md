@@ -21,3 +21,25 @@ About 29 seconds, vertical. Cast: Milo, Brain, Denise (cashier, deadpan, has see
 **Why it should work:** the first line is the problem, everyone knows the feeling, and the candle gives people something to quote. The bag makes the video start again naturally.
 
 **First 10 seconds to build:** up to "Look confused." It tests both characters, both voices, the queue and the freeze.
+
+## As built (v2, 22 seconds)
+Tightened after the owner asked for a faster, more natural version. Final lines and start times:
+
+- 0.2s **Denise:** It says declined.
+- 1.4s **Milo:** Weird.
+- 1.9s **Milo:** That is so weird.
+- 4.3s **Brain:** Okay, nobody panic.
+- 5.2s **Brain:** Just act rich.
+- 6.1s **Milo:** Uh, how?
+- 6.6s **Brain:** Look really confused.
+- 7.9s **Milo:** Hmm.
+- 8.6s **Grandma:** Take your time, sweetheart.
+- 10.5s **Milo:** I have another card!
+- 11.6s **Denise:** That's a library card.
+- 12.7s **Brain:** Never been declined.
+- 13.7s **Denise:** You wanna put something back?
+- 17.7s **Brain:** Not the candle.
+- 18.9s **Denise:** Approved.
+- 19.6s **Brain:** We're rich!
+- 20.4s **Denise:** Need a bag?
+- 21.2s **Milo:** Yes, please.

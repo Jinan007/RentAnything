@@ -4,15 +4,26 @@ from kokoro_onnx import Kokoro
 src, out = sys.argv[1:3]
 os.makedirs(out, exist_ok=True)
 k = Kokoro(f'{src}/model.onnx', f'{src}/voices.bin')
-# id, text, voice, speed, pitch
+# id, text, voice, speed, pitch. Voices are kept close to natural; only Brain is nudged up, because he is small.
 LINES = [
-    ('denise1', 'It says, declined.', 'af_kore', .88, .96),
-    ('milo1', 'Weird.', 'am_echo', 1.0, 1.08),
-    ('milo2', "That's so weird.", 'am_echo', 1.12, 1.14),
-    ('brain1', 'Nobody panic!', 'am_fenrir', 1.0, 1.2),
-    ('brain2', 'Act rich.', 'am_fenrir', .92, 1.2),
-    ('milo3', 'How?', 'am_echo', 1.0, 1.1),
-    ('brain3', 'Look... confused.', 'am_fenrir', .92, 1.2),
+    ('denise1', 'It says declined.', 'af_kore', 1.0, 1),
+    ('milo1', 'Weird.', 'am_puck', 1.0, 1),
+    ('milo2', "That is so weird.", 'am_puck', 1.12, 1),
+    ('brain1', 'Okay, nobody panic.', 'am_fenrir', 1.2, 1.07),
+    ('brain2', 'Just act rich.', 'am_fenrir', 1.1, 1.07),
+    ('milo3', 'Uh, how?', 'am_puck', 1.0, 1),
+    ('brain3', 'Look really confused.', 'am_fenrir', 1.12, 1.07),
+    ('milo4', 'Hmm.', 'am_puck', .9, 1),
+    ('grandma1', 'Take your time, sweetheart.', 'bf_emma', 1.0, 1),
+    ('milo5', 'I have another card!', 'am_puck', 1.2, 1),
+    ('denise2', "That's a library card.", 'af_kore', 1.05, 1),
+    ('brain4', 'Never been declined.', 'am_fenrir', 1.12, 1.07),
+    ('denise3', 'You wanna put something back?', 'af_kore', 1.15, 1),
+    ('brain5', 'Not the candle.', 'am_fenrir', .92, 1.07),
+    ('denise4', 'Approved.', 'af_kore', 1.0, 1),
+    ('brain6', "We're rich!", 'am_fenrir', 1.05, 1.07),
+    ('denise5', 'Need a bag?', 'af_kore', 1.1, 1),
+    ('milo6', 'Yes, please.', 'am_puck', 1.05, 1),
 ]
 for i, text, voice, speed, pitch in LINES:
     a, r = k.create(text, voice=voice, speed=speed, lang='en-us')

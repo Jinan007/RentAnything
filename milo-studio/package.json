@@ -7,7 +7,7 @@
   "scripts": {
     "sheet": "node tools/sheet.mjs",
     "studio": "remotion studio src/index.tsx",
-    "render": "remotion render src/index.tsx Ep01-first10s out/ep01-first10s.mp4",
+    "render": "remotion render src/index.tsx Ep01 out/ep01.mp4",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

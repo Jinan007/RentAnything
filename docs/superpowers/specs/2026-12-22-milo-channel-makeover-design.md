@@ -1,6 +1,6 @@
 # Milo: channel makeover design
 
-Status: approved. Characters approved; first 10 seconds of episode 1 built and waiting for approval.
+Status: approved. Characters approved; episode 1 built in full with test voices, waiting for approval.
 
 ## Why
 The channel is stuck at 1-2k views and 80 subscribers. The stick-figure advice videos give people no reason to come back. The owner asked for a new character, a niche people relate to, a new animation style and a new directing style. They picked Milo.

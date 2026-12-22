@@ -37,6 +37,9 @@ export const EXPR = {
   dying:   {lid: .62, eye: 1, look: [0, 10], pup: 12, brow: [4, -20, 0], mouth: 'sad', tuft: 78},
   winning: {lid: .1, eye: 1.08, look: [0, -3], pup: 17, brow: [-14, -4, 0], mouth: 'open', tuft: -10, shine: 1},
   confused:{lid: .08, eye: 1.08, look: [9, -13], pup: 11, brow: [-6, -16, 20], mouth: 'o', tuft: 34},
+  proud:   {lid: .34, eye: 1, look: [0, -2], pup: 14, brow: [-12, 4, 0], mouth: 'smirk', tuft: -8},
+  tempted: {lid: 0, eye: 1.12, look: [17, 10], pup: 18, brow: [-14, -18, 0], mouth: 'wobble', tuft: -6, shine: 1, sweat: 1},
+  sweet:   {lid: .34, eye: .95, look: [-10, 2], pup: 13, brow: [-8, -14, 0], mouth: 'smirk', tuft: 0},
   stare:   {lid: .3, eye: .95, look: [0, 0], pup: 12, brow: [0, 0, 0], mouth: 'flat', tuft: 0},
   // Brain
   certain: {lid: .16, eye: 1, look: [0, 0], pup: 14, brow: [-4, 10, 8], mouth: 'smirk'},
@@ -135,7 +138,7 @@ const ARMS = {
 const inHood = (s) => `<clipPath id="h${uid}"><rect x="-400" y="-400" width="800" height="710"/></clipPath><g clip-path="url(#h${uid++})">${s}</g>`;
 const risen = (b, k) => { const id = `h${uid++}`; return `<clipPath id="${id}"><rect x="100" y="-400" width="300" height="520"/></clipPath><g clip-path="url(#${id})">${tf(`translate(214 ${6 + (1 - k) * 190}) scale(.36)`, b)}</g>`; };
 /** Milo, front. arms: 'hang' | 'shrug' | [left, right] point lists. front = drawn over the body (e.g. a prop). */
-export function miloFront({expr = 'tired', arms = 'hang', brain = null, rise = 1, head = [0, 0, -3], front = ''} = {}) {
+export function miloFront({expr = 'tired', arms = 'hang', brain = null, rise = 1, head = [0, 0, -3], front = '', over = ''} = {}) {
   const [l, r] = typeof arms === 'string' ? ARMS[arms] : arms;
   let s = shape('M-138,150 C-186,60 -140,20 -96,40 L96,40 C148,14 196,62 138,150Z', C.hoodieD, '#8f5b1c', {sx: 10, sy: -8}); // hood, behind the head
   if (brain) s += risen(brain, rise) + shape('M108,150 C112,96 160,84 208,90 C262,88 288,104 270,142 C250,196 160,206 108,176Z', C.hoodie, C.hoodieD, {sx: 12, sy: -10});
@@ -146,8 +149,8 @@ export function miloFront({expr = 'tired', arms = 'hang', brain = null, rise = 1
       + line('M-66,232 L66,232 L88,296 M-66,232 L-88,296', 6)});
   s += shape('M-112,132 C-104,104 -60,96 0,140 C60,96 104,104 112,132 C104,176 44,196 0,200 C-44,196 -104,176 -112,132Z', C.hoodie, C.hoodieD, {sx: 10, sy: -9});
   s += line('M-30,176 Q-36,206 -30,226', 7, C.shoe) + line('M32,174 Q38,226 30,254', 7, C.shoe);
-  s += sleeve(l) + sleeve(r) + front;
-  return s + tf(`translate(${head[0]} ${head[1]}) rotate(${head[2]} 0 120)`, headFront('milo', expr));
+  s += (over ? '' : sleeve(l)) + sleeve(r) + front;
+  return s + tf(`translate(${head[0]} ${head[1]}) rotate(${head[2]} 0 120)`, headFront('milo', expr)) + (over ? over + sleeve(l) : ''); // over = hugged against his cheek
 }
 
 const hand = (x, y, deg = 0, point = false) => tf(`translate(${x} ${y}) rotate(${deg})`, (point ? limb([[0, 0], [22, 0], [48, -2]], 16, C.skin, C.skinD) : '')
@@ -228,3 +231,9 @@ export function extra(who, {expr = 'stare', head = [0, 0, 0], arms = 'hang'} = {
     return tf(`scale(${w} 1)`, b) + tf(`translate(${head[0]} ${head[1]}) rotate(${head[2]} 0 120)`, h);
   });
 }
+
+/* ---------- things Milo holds ---------- */
+export const libraryCard = (x, y, rot) => tf(`translate(${x} ${y}) rotate(${rot})`, shape('M-82,-52 L82,-52 L82,52 L-82,52Z', '#2f8f88', '#1f6b69', {w: 7, sx: 5, sy: -5})
+  + `<text y="-18" font-family="Inter, Arial" font-weight="900" font-size="25" text-anchor="middle" fill="#fffaf0">LIBRARY</text>` + p('M-34,0 Q-16,-8 0,2 Q16,-8 34,0 L34,34 Q16,26 0,36 Q-16,26 -34,34Z', '#fffaf0', `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`) + line('M0,2 V34', 4));
+export const candle = (x, y) => tf(`translate(${x} ${y})`, shape('M-66,-68 L66,-68 L66,66 Q0,80 -66,66Z', '#b9a3d6', '#8f78b4', {w: 8, sx: 14, sy: -6})
+  + p('M-58,-34 H58 V34 H-58Z', '#fffaf0', `stroke="${C.ink}" stroke-width="5"`) + `<g font-family="Inter, Arial" font-weight="900" font-size="18" text-anchor="middle" fill="${C.ink}"><text y="-5">FINANCIAL</text><text y="17">STABILITY</text></g>`);

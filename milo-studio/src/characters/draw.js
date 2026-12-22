@@ -102,12 +102,13 @@ export function headFront(who, exprName) {
   for (const k of [-1, 1]) s += tf(`translate(${k * 150} 24) scale(${k} 1)`, shape('M-14,-28 C14,-40 34,-20 28,6 C24,28 4,36 -14,26Z', C.skin, C.skinD, {w: 7, sx: 5, sy: -4}) + line('M4,-12 Q18,-6 8,12', 4));
   if (milo) s += tuft(6, -166, e.tuft);
   s += shape(HEAD, C.skin, C.skinD, {sx: 17, sy: -15});
-  s += eye(-54, ey, e, milo) + eye(54, ey, e, milo);
+  s += eye(-54, ey, {...e, ...e.left}, milo) + eye(54, ey, {...e, ...e.right}, milo); // left / right: one eye on its own
   s += line('M-3,58 Q13,66 2,76', 6);
   s += mouth(e.mouth, 0, 100);
   s += milo ? shape(MOP, C.hair, '#351d27', {sx: 12, sy: -9, inside: line('M20,-158 Q74,-152 104,-116 M62,-128 Q92,-112 108,-86', 7, C.hairL)})
             : shape(SLICK, C.hair, '#351d27', {sx: 12, sy: -9, inside: line('M-52,-104 C10,-142 84,-128 126,-78 M-24,-126 C30,-156 84,-146 116,-112', 7, C.hairL)});
   s += brow(-56, -30 + by, 62, ba, -1) + brow(56, -30 + by - asym, 62, ba, 1);
+  if (e.drool) s += p(`M20,106 C32,${112 + 26 * e.drool} 26,${118 + 52 * e.drool} 36,${118 + 52 * e.drool} C48,${118 + 50 * e.drool} 44,${108 + 20 * e.drool} 40,102Z`, '#a9dbe6', `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`);
   if (e.sweat) s += sweat(118, 4, .9);
   if (e.sweat > 1) s += sweat(-124, 34, .75) + sweat(134, 58, .6);
   return s;
@@ -237,3 +238,12 @@ export const libraryCard = (x, y, rot) => tf(`translate(${x} ${y}) rotate(${rot}
   + `<text y="-18" font-family="Inter, Arial" font-weight="900" font-size="25" text-anchor="middle" fill="#fffaf0">LIBRARY</text>` + p('M-34,0 Q-16,-8 0,2 Q16,-8 34,0 L34,34 Q16,26 0,36 Q-16,26 -34,34Z', '#fffaf0', `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`) + line('M0,2 V34', 4));
 export const candle = (x, y) => tf(`translate(${x} ${y})`, shape('M-66,-68 L66,-68 L66,66 Q0,80 -66,66Z', '#f4b6c4', '#d98ea3', {w: 8, sx: 14, sy: -6})
   + p('M-58,-34 H58 V34 H-58Z', '#fffaf0', `stroke="${C.ink}" stroke-width="5"`) + `<g font-family="Inter, Arial" font-weight="900" font-size="18" text-anchor="middle" fill="${C.ink}"><text y="-5">FINANCIAL</text><text y="17">STABILITY</text></g>`);
+
+/* ---------- episode 3: Brain the lawyer ---------- */
+/** Added after brainFront(), in Brain's own space. */
+export const briefcase = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, line('M-24,-44 V-64 H24 V-44', 18) + line('M-24,-44 V-64 H24 V-44', 7, '#8a5a3c') + shape('M-78,-46 L78,-46 L78,50 L-78,50Z', '#a86a44', '#7a4830', {w: 9, sx: 8, sy: -7}) + line('M-76,-6 H76', 6) + `<rect x="-13" y="-16" width="26" height="22" rx="4" fill="#f4ead6" stroke="${C.ink}" stroke-width="6"/>`);
+export const penDraw = (x, y, rot = 0, s = 1) => tf(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p('M-9,0 L0,24 L9,0Z', '#f4ead6', `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`) + shape('M-11,-96 L11,-96 L11,0 L-11,0Z', C.tie, '#962a28', {w: 7, sx: 5, sy: -4}) + line('M12,-88 V-52', 6));
+/** Brain's arm across Milo's face, in Milo's space. k = how far it has reached. */
+export const hush = (k, x = 14, y = 104) => { const ex = mix(176, x + 22, k), ey = mix(90, y + 26, k); return limb([[190, 74], [mix(186, 128, k), 142], [ex, ey]], 17, C.suit, C.suitD) + tf(`translate(${ex} ${ey}) rotate(${mix(-60, -112, k)}) scale(.62)`, limb([[0, 0], [24, 0], [54, -2]], 16, C.skin, C.skinD) + `<circle r="25" fill="${C.skin}" stroke="${C.ink}" stroke-width="9"/>`); };
+export const signingArm = () => penDraw(-6, 54, 24, .9) + sleeve([[250, 400], [150, 250], [26, 96]]);
+export const judgeWig = (x, y) => tf(`translate(${x} ${y})`, [-1, 1].map((q) => dots([[q * 92, 24, 24], [q * 100, 62, 22], [q * 96, 98, 18]], '#fffaf0')).join('') + shape('M-96,34 C-112,-50 112,-50 96,34 Q0,2 -96,34Z', '#fffaf0', '#cfc6cc', {w: 7, sx: 8, sy: -6}) + line('M-60,-2 q14,-14 28,0 t28,0 t28,0 t28,0', 5, '#b9aeb6'));

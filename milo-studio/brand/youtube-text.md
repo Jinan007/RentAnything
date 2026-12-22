@@ -61,3 +61,26 @@ waving back at someone, they weren't waving at you, waving at the wrong person, 
 
 **Pinned comment:**
 Stretch, fix your hair, or get on the bus. What's your move?
+
+# Episode 3
+
+**Title:** When you say "5 more minutes"
+
+**Backup titles:**
+- POV: you try to negotiate with your alarm
+- My brain at 7:00 AM
+
+**Description:**
+"Let me handle this." Milo wants five more minutes. His brain takes the alarm to court, and wins three.
+
+What would you give up for five more minutes?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+5 more minutes, five more minutes, alarm clock, waking up, waking up early, hitting snooze, not a morning person, morning struggles, relatable animation, funny animation, animated shorts, relatable comedy, sleepy, monday mood, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Breakfast, shower, or every Saturday. What are you signing away?

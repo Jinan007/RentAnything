@@ -44,5 +44,13 @@ Darker than this in the freeze looks dull on a phone.
 
 Positions: Milo [.29, 0, 0], phone [-.37, 1.04, .3], blanket top y .67. Keep pillows at least .3 behind Milo or they poke through his face.
 
+## The bed-car, Gus's room and Meh Bistro (episode 4)
+`src/ep04/ride.ts`. Milo's room is still `../ep03/bedroom`.
+- **`buildCar(room)`** turns the bed into a car: a painted cardboard road behind him, a cardboard TREE that slides past, two torches for headlights, a NOT A BED number plate, and Brain's rope. The pillow swells up as the airbag.
+- **`buildGusRoom()`**: green stripes, blue headboard, plaid blanket, NAP CHAMPION poster and the same tree.
+- **`buildBistro()`**: a table for two, two empty chairs, menus, a RESERVED card, a candle with flame and smoke, a MEH BISTRO sign.
+- **Several places in one episode:** each stands 20 m from the next (`GX`, `BX`); only the one in use is visible, and the sun moves with the camera.
+- **Phone calls:** `Screen` has `call` (a still contact photo, with a ring that pulses with the voice) and `video` (the caller, live). `pip` is the small picture of the caller while the camera is on Milo.
+
 ## A new set
 Write a new `store.ts` for the episode with the same blocks and the same light. Keep the same palette so every episode looks like the same town.

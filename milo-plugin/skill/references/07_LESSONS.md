@@ -45,8 +45,22 @@
 | Two extra sounds at the end of the recording | Compare the pieces with the script and leave out what isn't in it |
 | A whole courtroom scene stayed interesting | Give the background its own small reactions: the sock jury looks, then gasps |
 
+# Lessons from episode 4
+
+| Problem | Fix |
+|---|---|
+| "I don't hear traffic" became unclear in the mix | The speed-up did it, not the music or the phone effect. Slow that one line (`PICK`) and take the time from the pause after it |
+| The small picture of Gus hid the TREE sign | Put overlays where nothing important passes |
+| Milo's fake grin was cut off by the freeze | Hold a reaction about a third of a second before the world stops |
+| Hands acting under the blanket | Raise him whenever his hands tell the joke |
+| Caption covered the egg as it was honked | Time the action to land after the caption leaves |
+| The candle blocked Denise's mouth | Props go beside a face, never in front |
+| Engine wobble looked like flicker in close-ups | Make shaking smaller as the camera gets closer |
+| The twist needed to be fair | Hide a clue early: Gus has a headboard and pillow behind him on the call |
+
 ## Still open
 - Approved ding and grocery thuds could be swapped for recorded-style ones.
 - Episode 2: the user listened to Brain and chose to keep that voice, Eric - Vivid & Natural.
 - Episode 3: the user approved it. Its alarm, gavel, briefcase, paper and pen sounds are code-made and can be swapped.
+- Episode 4: the user approved it. Its sounds are code-made and can be swapped.
 - No episode is published yet, so nothing here is proven by viewer numbers. After posting, compare viewed against swiped away, average percentage viewed, and subscribers per 1,000 views, and add what they show.

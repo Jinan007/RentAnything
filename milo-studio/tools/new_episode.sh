@@ -1,8 +1,8 @@
 #!/bin/bash
-# Starts a new episode as a working copy of an earlier one. usage (from the studio folder): bash tools/new_episode.sh 04 [03]
-# The second number is the episode to copy: 01 = the shop (default), 02 = the street and bus, 03 = the bedroom and courtroom.
+# Starts a new episode as a working copy of an earlier one. usage (from the studio folder): bash tools/new_episode.sh 05 [04]
+# The second number is the episode to copy: 01 = the shop (default), 02 = the street and bus, 03 = the bedroom and courtroom, 04 = phone calls, the bed-car and the bistro.
 set -euo pipefail
-N=${1:?usage: new_episode.sh 04 [03]}; B=${2:-01}; for x in "$N" "$B"; do [[ $x =~ ^[0-9]{2}$ ]] || { echo "Use two digits, like 04"; exit 1; }; done
+N=${1:?usage: new_episode.sh 05 [04]}; B=${2:-01}; for x in "$N" "$B"; do [[ $x =~ ^[0-9]{2}$ ]] || { echo "Use two digits, like 05"; exit 1; }; done
 [ -d "src/ep$B" ] || { echo "There is no episode $B to copy"; exit 1; }
 [ -e "src/ep$N" ] && { echo "src/ep$N already exists, nothing changed"; exit 1; }
 F=tools/ep${B}_fit_voices.py; [ -e "$F" ] || F=tools/fit_voices.py

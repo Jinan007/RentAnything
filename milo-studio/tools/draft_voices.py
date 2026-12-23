@@ -1,5 +1,5 @@
 """Free stand-in voices (Kokoro, runs locally) for every line in an episode's SCRIPT, so the picture can be built before the real voices exist.
-usage, from the studio folder: draft_voices.py <dir with model.onnx + voices.bin> 04      needs: pip install kokoro-onnx soundfile
+usage, from the studio folder: draft_voices.py <dir with model.onnx + voices.bin> 05      needs: pip install kokoro-onnx soundfile
 It refuses to overwrite voices that are already there."""
 import sys, os, re, ast, json, subprocess, tempfile
 src, n = sys.argv[1:3]; out = f'audio/ep{n}'; code = open(f'tools/ep{n}_audio.py').read()
@@ -9,7 +9,7 @@ if have: sys.exit(f'{out} already has {", ".join(have)}. Move them away first.')
 import soundfile as sf
 from kokoro_onnx import Kokoro
 k = Kokoro(f'{src}/model.onnx', f'{src}/voices.bin'); os.makedirs(out, exist_ok=True); words = {}
-WHO = dict(milo=('am_puck', 1), brain=('am_fenrir', 1.07), denise=('af_kore', 1), grandma=('bf_emma', 1), her=('af_bella', 1.05))
+WHO = dict(milo=('am_puck', 1), brain=('am_fenrir', 1.07), denise=('af_kore', 1), grandma=('bf_emma', 1), her=('af_bella', 1.05), gus=('am_michael', .94))
 trim = 'silenceremove=start_periods=1:start_threshold=-42dB,areverse,' * 2
 for i, _, text in script:
     voice, pitch = WHO.get(i.rstrip('0123456789'), ('am_michael', 1)); say = re.sub(r'([a-z])\1{2,}', r'\1', text)

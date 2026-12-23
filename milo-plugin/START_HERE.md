@@ -1,6 +1,6 @@
 # Milo and His Brain: start here
 
-Everything needed to keep making this channel's Shorts: locked identity, rules, characters, sets, voices, sounds, code, and three finished episodes.
+Everything needed to keep making this channel's Shorts: locked identity, rules, characters, sets, voices, sounds, code, and four finished episodes.
 
 | You have | Do this |
 |---|---|

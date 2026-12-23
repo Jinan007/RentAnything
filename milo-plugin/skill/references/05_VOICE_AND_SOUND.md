@@ -7,13 +7,14 @@
 | Brain | **Eric - Vivid & Natural**, pitched up 10% | `tGjegxe7yxhGMzd3SOmH` | confident salesman, whisper for bad advice |
 | Denise | Caty - Droll, Wry and Dry (also listed as Cat - Droll and Dry) | `54Cze5LrTSyLgbO6Fhlc` | [bored] [deadpan] |
 | Grandma | Grandma Oxley | `vFLqXa8bgbofGarf6fZh` | [warmly] [elderly voice] |
+| Gus (`gus`) | Tom - Australian Bloke for Conversations and Books (suggested; the user made the recording) | `DYkrAHD8iwork3YSUBbs` | [casually] [suspicious] [flat], warm underneath |
 | Stranger (`her`) | Jessica was suggested; the user made the recording | `cgSgspJ2msm6clMCkdW9` | [excited] [calling out from far away] |
 
 **Brain's voice is locked: Eric - Vivid & Natural.** The user chose it in episode 2. ElevenLabs has many voices called Eric, so always write the full name on the voice sheet. Episode 1 used a different one, "Eric - Smooth, Trustworthy"; don't go back to it. The voice is listed under Spanish: when searching the library, clear the language filter.
 
 Every voice can be heard in `studio/audio/voice_refs/` (Brain before the pitch change). Match new recordings to those files.
 
-**Episode 3** used one take of each voice. Milo, Brain and Denise all measured closest to their own samples.
+**Episodes 3 and 4** used one take of each voice. Milo, Brain and Denise all measured closest to their own samples.
 
 Check that a voice still exists before using it. IDs come from the ElevenLabs voice list, never from a guess.
 
@@ -52,7 +53,7 @@ Rules for the sheet:
 
 **Cost:** about 1 credit per letter per take, sound effects 10 credits per second. All of episode 1 took 1,476 credits.
 **Licence:** ElevenLabs' free plan is for non-commercial use only. The voices and effects bundled here were made on the free plan. Tell the user before they publish on a channel that earns money.
-**No account, or voices not ready?** `python3 tools/draft_voices.py <model dir> 04` makes free robot stand-ins for every line in that episode's `SCRIPT`, so the picture can be built first. Real voices run slower: episode 2 grew from 22.6 to 27.3 s and had to be tightened to 25.5. Never deliver stand-ins as the finished episode.
+**No account, or voices not ready?** `python3 tools/draft_voices.py <model dir> 05` makes free robot stand-ins for every line in that episode's `SCRIPT`, so the picture can be built first. Real voices run slower: episode 2 grew from 22.6 to 27.3 s and had to be tightened to 25.5. Never deliver stand-ins as the finished episode.
 
 ## Sounds in episode 1
 | ElevenLabs (`audio/ep01/sfx_*.mp3`) | Prompt idea |
@@ -71,6 +72,10 @@ All made in code by `ep02_audio.py`, except `freeze`: bus arriving and braking, 
 
 ## Sounds in episode 3
 All made in code by `ep03_audio.py`, except `freeze`: phone buzz, courtroom bass, briefcase slam, gavel with echo, paper unrolling, pen, ta-da. If `audio/ep03/` holds `sfx_alarm.mp3`, `sfx_gavel.mp3`, `sfx_paper.mp3` or `sfx_room.mp3`, those are used instead.
+
+## Sounds in episode 4
+All made in code by `ep04_audio.py`, except `freeze`: phone ring, driving gloves, sunglasses ting, a weak engine, cardboard sliding, airbag, egg honk, candle, a sad little tune. If `audio/ep04/` holds `sfx_ring.mp3`, `sfx_honk.mp3`, `sfx_cardboard.mp3`, `sfx_candle.mp3` or `sfx_restaurant.mp3`, those are used instead.
+Gus sounds like a phone call (`phone()`) until we see him in person. Keep that effect light.
 
 ## The mix
 - Every sound hangs off a voice line (`SCRIPT` gaps and `E` events), so changing a line moves picture and sound together.

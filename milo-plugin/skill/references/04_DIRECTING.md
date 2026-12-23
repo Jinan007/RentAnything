@@ -27,7 +27,7 @@ When panic hits, the world stops, dims and goes silent; the music slows down lik
 - They must not cover words in the picture. Look at every caption over a sign, screen or label.
 
 ## Silence
-Leave a real gap before the biggest joke. In episode 1 that is the hand over the candle; in episode 2 it is the arm still in the air and one crow; in episode 3 it is Milo reading the contract.
+Leave a real gap before the biggest joke. In episode 1 that is the hand over the candle; in episode 2 it is the arm still in the air and one crow; in episode 3 it is Milo reading the contract; in episode 4 it is the same cardboard tree passing twice while Gus watches and only the music stops (`HUSH`).
 
 ## The loop
 The last half second is the opening shot at **negative time**: time runs up to 0 and the video starts again. Use the same camera and pose, and keep everything a pure function of time. The join must be invisible in picture and sound.

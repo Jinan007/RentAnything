@@ -1,4 +1,4 @@
-# World: Meh Mart, light and props
+# World: sets, light and props
 
 Built in `studio/src/ep01/store.ts`. Metres; Milo is about 1.7 tall. Flat characters stand in a real 3D toy set and turn towards the camera.
 
@@ -35,6 +35,14 @@ Darker than this in the freeze looks dull on a phone.
 
 ## The street (episode 2)
 `src/ep02/street.ts`, `buildStreet()`: houses across the road, MILO'S PLACE with a red door, Grandma's bench, bus stop, and a red bus with wheels, opening doors, a sign and see-through windows. Sky `#bfe3e0`, fog 11 to 30 m, same sun and freeze values as the shop. Milo [.3, 0, 0], bench x -1.42, bus side z -1.75, stranger starts at [-.92, 0, -4.9]. Riding shots: put the actor behind the side panel at .85 size and let the camera follow the bus.
+
+## The bedroom and the courtroom (episode 3)
+`src/ep03/bedroom.ts`, `buildBedroom()`. The bed faces the camera: Milo is propped on the pillow, the blanket slopes towards us. Striped peach wall, morning window, MAYBE TOMORROW poster, patchwork blanket, bedside table.
+- **Phone:** stands on the table. Its screen is a drawing made by `Screen` in `scene.ts`: `ring`, `judge` or `snooze`. Any character can appear on it, so it works for calls and messages too.
+- **Courtroom:** the freeze version of the same room. A MILO vs. 7:00 sign drops in, a judge's bench rises, five odd socks (`jury`) watch from behind the headboard, and there is a gavel.
+- **Contract:** `unroll(k)` rolls it out, `write(k)` signs it. Its text is in `write`.
+
+Positions: Milo [.29, 0, 0], phone [-.37, 1.04, .3], blanket top y .67. Keep pillows at least .3 behind Milo or they poke through his face.
 
 ## A new set
 Write a new `store.ts` for the episode with the same blocks and the same light. Keep the same palette so every episode looks like the same town.

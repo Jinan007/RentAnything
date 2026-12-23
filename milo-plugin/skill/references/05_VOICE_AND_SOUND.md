@@ -3,9 +3,9 @@
 ## Voices (ElevenLabs, model `eleven_v4`)
 | Who | Voice | ID | Direction that worked |
 |---|---|---|---|
-| Milo | Will | `bIHbv24MWmeRgasZH58o` | soft, nervous, trailing off |
+| Milo | Will - Relaxed Optimist | `bIHbv24MWmeRgasZH58o` | soft, nervous, trailing off |
 | Brain | **Eric - Vivid & Natural**, pitched up 10% | `tGjegxe7yxhGMzd3SOmH` | confident salesman, whisper for bad advice |
-| Denise | Caty, Droll, Wry and Dry | `54Cze5LrTSyLgbO6Fhlc` | [bored] [deadpan] |
+| Denise | Caty - Droll, Wry and Dry (also listed as Cat - Droll and Dry) | `54Cze5LrTSyLgbO6Fhlc` | [bored] [deadpan] |
 | Grandma | Grandma Oxley | `vFLqXa8bgbofGarf6fZh` | [warmly] [elderly voice] |
 | Stranger (`her`) | Jessica was suggested; the user made the recording | `cgSgspJ2msm6clMCkdW9` | [excited] [calling out from far away] |
 
@@ -13,7 +13,7 @@
 
 Every voice can be heard in `studio/audio/voice_refs/` (Brain before the pitch change). Match new recordings to those files.
 
-**Milo:** Will was suggested for episode 2 as well. His first three lines measured close to episode 1; the other two were too short to tell.
+**Episode 3** used one take of each voice. Milo, Brain and Denise all measured closest to their own samples.
 
 Check that a voice still exists before using it. IDs come from the ElevenLabs voice list, never from a guess.
 
@@ -24,7 +24,7 @@ Check that a voice still exists before using it. IDs come from the ElevenLabs vo
 
 ````
 ## 1. MILO
-Voice: Will        Model: Eleven v4        Save as: milo_a.mp3, milo_b.mp3, milo_c.mp3
+Voice: Will - Relaxed Optimist        Model: Eleven v4        Save as: milo_a.mp3, milo_b.mp3, milo_c.mp3
 ```
 [nervous] [whispers] Do I KNOW her? [long pause] [awkwardly] [forced cheerful] Heyyyy... YOU! [long pause] [panicked] [whispers] My arm's still up.
 ```
@@ -52,7 +52,7 @@ Rules for the sheet:
 
 **Cost:** about 1 credit per letter per take, sound effects 10 credits per second. All of episode 1 took 1,476 credits.
 **Licence:** ElevenLabs' free plan is for non-commercial use only. The voices and effects bundled here were made on the free plan. Tell the user before they publish on a channel that earns money.
-**No account, or voices not ready?** `python3 tools/draft_voices.py <model dir> 03` makes free robot stand-ins for every line in that episode's `SCRIPT`, so the picture can be built first. Real voices run slower: episode 2 grew from 22.6 to 27.3 s and had to be tightened to 25.5. Never deliver stand-ins as the finished episode.
+**No account, or voices not ready?** `python3 tools/draft_voices.py <model dir> 04` makes free robot stand-ins for every line in that episode's `SCRIPT`, so the picture can be built first. Real voices run slower: episode 2 grew from 22.6 to 27.3 s and had to be tightened to 25.5. Never deliver stand-ins as the finished episode.
 
 ## Sounds in episode 1
 | ElevenLabs (`audio/ep01/sfx_*.mp3`) | Prompt idea |
@@ -68,6 +68,9 @@ Made in code by `ep01_audio.py`: approved ding, grocery thuds, whooshes, heads p
 
 ## Sounds in episode 2
 All made in code by `ep02_audio.py`, except `freeze`: bus arriving and braking, folding doors, one crow, running feet, the hug landing, stretch, engine. If `audio/ep02/` holds `sfx_bus.mp3`, `sfx_door.mp3`, `sfx_crow.mp3` or `sfx_street.mp3`, those are used instead.
+
+## Sounds in episode 3
+All made in code by `ep03_audio.py`, except `freeze`: phone buzz, courtroom bass, briefcase slam, gavel with echo, paper unrolling, pen, ta-da. If `audio/ep03/` holds `sfx_alarm.mp3`, `sfx_gavel.mp3`, `sfx_paper.mp3` or `sfx_room.mp3`, those are used instead.
 
 ## The mix
 - Every sound hangs off a voice line (`SCRIPT` gaps and `E` events), so changing a line moves picture and sound together.

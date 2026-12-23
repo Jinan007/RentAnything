@@ -21,8 +21,8 @@ Not the niche: true facts, stories told by a narrator, advice, motivation, news,
 | | Locked |
 |---|---|
 | Shape | Vertical 1080x1920, 30 fps, YouTube Shorts |
-| Length | 22-30 seconds. Episodes 1 and 2 are both about 25.5 |
-| Lines | About 18-20, each 1-5 words |
+| Length | 22-30 seconds. Episodes 1 and 2 are about 25.5, episode 3 is 23 |
+| Lines | About 16-20, each 1-5 words |
 | Opening | Frame 0 shows Milo's face **and** the problem. First words within 0.1 s. No greeting, logo, title card or intro |
 | Loop | The ending causes the beginning. The last half second is the opening shot |
 | Signature | One or two **freezes**: the world stops in cold blue, only Milo and Brain move |
@@ -41,7 +41,7 @@ Not the niche: true facts, stories told by a narrator, advice, motivation, news,
 
 ## Titles
 Say the moment the way a viewer would say it. Use one of these three shapes:
-1. **When [the embarrassing thing happens]** (first choice): "When your card declines and there's a line behind you", "When you wave back but they weren't waving at you"
+1. **When [the embarrassing thing happens]** (first choice): "When your card declines and there's a line behind you", "When you wave back but they weren't waving at you", "When you say '5 more minutes'"
 2. **POV: [the moment]**: "POV: they weren't waving at you"
 3. **My brain when [the moment]**: "My brain when my card gets declined"
 
@@ -75,11 +75,11 @@ All must be yes before building:
 - [ ] Does Brain's advice make it worse, and is he completely sure of it?
 - [ ] Does Milo stay kind and polite?
 - [ ] Is everyone else calmer than Milo?
-- [ ] Is there one thing to quote or screenshot? (Ep. 1: the FINANCIAL STABILITY candle. Ep. 2: the ANYWHERE BUT HERE bus.)
+- [ ] Is there one thing to quote or screenshot? (Ep. 1: the FINANCIAL STABILITY candle. Ep. 2: the ANYWHERE BUT HERE bus. Ep. 3: the contract with EVERY SATURDAY.)
 - [ ] Does the last line lead straight back into the first?
 
 ## What should change every episode
-The moment, the place, the props, one new side character at most, Brain's plan, and **Denise's job**. She works everywhere, with no explanation: cashier in episode 1, bus driver in episode 2. Grandma also turns up often and is always kind.
+The moment, the place, the props, one new side character at most, Brain's plan, and **Denise's job**. She works everywhere, with no explanation: cashier in episode 1, bus driver in episode 2, the alarm clock (and judge) in episode 3. Grandma also turns up often and is always kind.
 
 ## Being honest
-As of episode 2 nothing has been proven by viewer numbers. Never promise views. Once there are numbers, let them decide which kinds of moment to repeat.
+As of episode 3 nothing has been proven by viewer numbers. Never promise views. Once there are numbers, let them decide which kinds of moment to repeat.

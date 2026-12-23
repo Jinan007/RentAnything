@@ -32,7 +32,21 @@
 | "Eric" on the voice sheet gave a different Eric | Write the full voice name, not only the first name |
 | ElevenLabs connection failed | The user records one file with all characters in script order and long pauses; `split_takes.py` cuts it. Check words with speech-to-text and each voice against episode 1 |
 
+# Lessons from episode 3
+
+| Problem | Fix |
+|---|---|
+| Pillow poked through Milo's face | Puffy shapes go well behind the flat characters |
+| Caption covered EVERY SATURDAY, the picture people share | Lay out the text so it ends above the caption line, then move the camera down |
+| "FINE. FIVE" / "MINUTES." | New caption after every sentence; long sentences split into equal halves |
+| Phone cut off in the first frame | Pull back until both halves of the problem fit |
+| Blanket hid his mouth during his last line | Cover him only after he has finished speaking |
+| Signature read "Mils", then "Mile" | Read every drawn word in a large frame |
+| Two extra sounds at the end of the recording | Compare the pieces with the script and leave out what isn't in it |
+| A whole courtroom scene stayed interesting | Give the background its own small reactions: the sock jury looks, then gasps |
+
 ## Still open
 - Approved ding and grocery thuds could be swapped for recorded-style ones.
 - Episode 2: the user listened to Brain and chose to keep that voice, Eric - Vivid & Natural.
+- Episode 3: the user approved it. Its alarm, gavel, briefcase, paper and pen sounds are code-made and can be swapped.
 - No episode is published yet, so nothing here is proven by viewer numbers. After posting, compare viewed against swiped away, average percentage viewed, and subscribers per 1,000 views, and add what they show.

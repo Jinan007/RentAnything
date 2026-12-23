@@ -19,15 +19,15 @@ Useful distances: face 1.9-2.5, Brain 1.3-1.75, the whole queue 5.5, a prop .9-1
 - Background people move at 15 drawings a second, and lean out one by one.
 
 ## The freeze (signature)
-When panic hits, the world stops, dims and goes silent; the music slows down like a tape. Only Milo and Brain move. Brain rises from the hood. `STOPS` holds the start and end times. Use it once or twice an episode. Hide the queue in Brain's close-ups so nothing sits behind him.
+When panic hits, the world stops, dims and goes silent; the music slows down like a tape. Only Milo and Brain move. Brain rises from the hood. `STOPS` holds the start and end times. Use it once or twice an episode. It can also hold a whole imagined place: in episode 3 the bedroom becomes a courtroom for 15 seconds, others may talk inside it because it is all in Milo's head, and a sneaky plucked bass replaces the music. Hide the queue in Brain's close-ups so nothing sits behind him.
 
 ## Captions
-- Short phrases, up to about 15 letters, in time with the voice. Never a lone "a" or "I".
+- Short phrases, up to 19 letters, a new one after every sentence, in time with the voice. Never a lone "a" or "I".
 - White with a dark outline, 73.5% down the frame. **Brain's are yellow (`#ffd23f`).**
 - They must not cover words in the picture. Look at every caption over a sign, screen or label.
 
 ## Silence
-Leave a real gap before the biggest joke. In episode 1 that is the hand over the candle; in episode 2 it is the arm still in the air and one crow.
+Leave a real gap before the biggest joke. In episode 1 that is the hand over the candle; in episode 2 it is the arm still in the air and one crow; in episode 3 it is Milo reading the contract.
 
 ## The loop
 The last half second is the opening shot at **negative time**: time runs up to 0 and the video starts again. Use the same camera and pose, and keep everything a pure function of time. The join must be invisible in picture and sound.

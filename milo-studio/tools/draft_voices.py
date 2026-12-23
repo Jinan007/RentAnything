@@ -1,5 +1,5 @@
 """Free stand-in voices (Kokoro, runs locally) for every line in an episode's SCRIPT, so the picture can be built before the real voices exist.
-usage, from the studio folder: draft_voices.py <dir with model.onnx + voices.bin> 03      needs: pip install kokoro-onnx soundfile
+usage, from the studio folder: draft_voices.py <dir with model.onnx + voices.bin> 04      needs: pip install kokoro-onnx soundfile
 It refuses to overwrite voices that are already there."""
 import sys, os, re, ast, json, subprocess, tempfile
 src, n = sys.argv[1:3]; out = f'audio/ep{n}'; code = open(f'tools/ep{n}_audio.py').read()

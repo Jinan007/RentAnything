@@ -34,7 +34,7 @@
 - Title: the moment as the viewer would say it. "When your card declines and there's a line behind you".
 
 ## Episode ideas
-Episodes 1 and 2 are made. Briefs for 3 to 10, the beat table and the script layout are in `08_NEXT_EPISODES.md`.
+Episodes 1 to 3 are made. Briefs for 4 to 10, the beat table and the script layout are in `08_NEXT_EPISODES.md`.
 
 Card-decline jokes are already a popular meme. That shows people get it, but it's crowded, so episode 1 depends on Brain and the candle being the joke, not the decline itself.
 

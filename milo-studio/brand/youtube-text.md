@@ -107,3 +107,26 @@ on my way, i'm on my way, on my way but still in bed, always late, running late,
 
 **Pinned comment:**
 Are you Milo, are you Gus, or are you Denise, the one who actually showed up?
+
+# Episode 5
+
+**Title:** When the waiter says "enjoy your meal" and you say "you too"
+
+**Backup titles:**
+- POV: you said "you too" to the waiter
+- My brain after I say "you too" to the waitress
+
+**Description:**
+"She's not eating." "Then make it true." Milo says "you too" to the waitress, and his brain decides to fix it.
+
+Who else have you said "you too" to?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+you too, enjoy your meal, enjoy your meal you too, saying you too to the waiter, waiter, waitress, restaurant, awkward moments, awkward things we all say, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Look at the wall in the very first second. How many times has this happened?

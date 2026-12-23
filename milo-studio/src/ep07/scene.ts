@@ -4,6 +4,7 @@ import {INK, toon} from '../ep01/store';
 import {buildStreet, house} from '../ep02/street';
 import {miloFront, brainFront, extra, blend, EXPR, resetIds, leaf, bush, twig, pot, looseShoe, bird, vest, broom, courierCap} from '../characters/draw.js';
 import timing from './timing.json';
+import type {View} from '../trailer/view';
 
 export const FPS = 30, W = 1080, H = 1920, E = timing.events;
 const A = Object.fromEntries(timing.lines.map((l) => [l.id, l.start])), Z = Object.fromEntries(timing.lines.map((l) => [l.id, l.end]));
@@ -79,8 +80,8 @@ function camera(t: number): Cam {
   return {...q, p: [q.p[0], q.p[1], q.p[2] + Math.min(0, t - E.freeze) * SPEED], d: q.d * (1 - .07 * cl((t - CAMS[i][1]) / 1.8) * rel)};
 }
 
-export function createScene(canvas: HTMLCanvasElement) {
-  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+export function createScene(canvas: HTMLCanvasElement, view: View = {w: W, h: H}) { // view = another frame shape and framing (the trailer)
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.setSize(view.w, view.h, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(), bg = new THREE.Color('#bfe3e0'), cold = new THREE.Color('#26304f'); scene.background = bg.clone(); scene.fog = new THREE.Fog('#bfe3e0', 13, 32);
   const hemi = new THREE.HemisphereLight('#fff4e0', '#e9b79a', 1.7), sun = new THREE.DirectionalLight('#ffe9c4', 2.1); sun.position.set(3, 7, 6); sun.target.position.set(0, 0, -3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .02;
   Object.assign(sun.shadow.camera, {left: -7, right: 7, top: 7, bottom: -7, near: .5, far: 24}); scene.add(hemi, sun, sun.target);
@@ -92,7 +93,7 @@ export function createScene(canvas: HTMLCanvasElement) {
   const milo = new CutOut(U, at(MX)), gus = new CutOut(.0026, at(GX)), denise = new CutOut(U, at(PX - .76)), clue = new CutOut(U * .8, at(.3, 0, -1.43), .3), empty = new CutOut(U, at(PX - .1, 0, SZ + .12), .34), birdy = new CutOut(U, at(PX), .01), shoes = [0, 1].map(() => new CutOut(U, at(PX), .01)), oneLeaf = new CutOut(U, at(0), .01);
   const cast = [milo, gus, denise, clue, empty, birdy, ...shoes]; scene.add(...cast.map((q) => q.pivot));
   const leaves = Array.from({length: 26}, () => { const m = oneLeaf.mesh.clone(); scene.add(m); return m; });
-  const cam = new THREE.PerspectiveCamera(40, W / H, .05, 60);
+  const cam = new THREE.PerspectiveCamera(40, view.w / view.h, .05, 60);
 
   const L = (a: number[][], b: number[][], k: number) => a.map((p, i) => p.map((v, j) => Math.round(lerp(v, b[i][j], k) * 10) / 10));
   const R0 = [[98, 172], [150, 232], [136, 300]], L0 = [[-98, 172], [-150, 232], [-136, 300]];
@@ -171,7 +172,7 @@ export function createScene(canvas: HTMLCanvasElement) {
     // ---- camera, held by a human
     const shake = [E.freeze, E.plant + .1, E.freeze2, E.hug + .1].reduce((n, a) => n + (t >= a ? Math.exp(-(t - a) * 10) * .02 : 0), 0), hand = .006 * q.d;
     cam.position.set(q.p[0] + Math.sin(q.yaw) * q.d + noise(t * 1.2, 91) * hand + shake * Math.sin(t * 90), q.p[1] + q.up + noise(t * 1.4, 92) * hand + shake * Math.cos(t * 80), q.p[2] + Math.cos(q.yaw) * q.d); cam.lookAt(q.p[0] + noise(t * .9, 93) * hand, q.p[1] + noise(t, 94) * hand, q.p[2]);
-    cam.rotation.z += noise(t * .6, 95) * .006;
+    cam.rotation.z += noise(t * .6, 95) * .006; view.lens?.(cam);
     for (const o of cast) o.pivot.rotation.y = Math.atan2(cam.position.x - o.pos[0], cam.position.z - o.pos[2]) * .8;
     renderer.render(scene, cam);
   };

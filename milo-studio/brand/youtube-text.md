@@ -199,3 +199,16 @@ left on seen, left on read, seen and no reply, when they don't text back, textin
 
 **Pinned comment:**
 Look at the wall behind Milo in the very first second. This is not his first investigation.
+
+# Channel trailer
+
+**Title (16:9 trailer):** Milo is doing his best. His brain is not helping.
+
+**Title (Shorts version):** When your brain has a plan for everything
+
+**Description:**
+Meet Milo. He just wants to get through one day without being noticed. His Brain lives in his hood and always has a plan. The plan is always bad.
+
+Short animated comedy about small everyday disasters.
+
+**Pinned comment:** Which plan would you have tried?

@@ -6,6 +6,7 @@ import {buildGusRoom} from '../ep04/ride';
 import {buildCase, buildDoor, buildLeftovers, buildNoWorries, Chat} from './case';
 import {miloFront, brainFront, extra, blend, EXPR, resetIds, withColours, TAN, detectiveCoat, detectiveHat, magnifier, marker, courierCap, stringBox, tangleBody, tangleHead, pyjamas, sleepMask} from '../characters/draw.js';
 import timing from './timing.json';
+import type {View} from '../trailer/view';
 
 export const FPS = 30, W = 1080, H = 1920, E = timing.events;
 const A = Object.fromEntries(timing.lines.map((l) => [l.id, l.start])), Z = Object.fromEntries(timing.lines.map((l) => [l.id, l.end]));
@@ -82,8 +83,8 @@ function camera(t: number): Cam {
   return {...q, d: q.d * (1 - .08 * cl((t - CAMS[i][1]) / 1.8) * rel)};
 }
 
-export function createScene(canvas: HTMLCanvasElement) {
-  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+export function createScene(canvas: HTMLCanvasElement, view: View = {w: W, h: H}) { // view = another frame shape and framing (the trailer)
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.setSize(view.w, view.h, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#f6cfa8');
   const hemi = new THREE.HemisphereLight('#fff4e0', '#e9b79a', 1.7), sun = new THREE.DirectionalLight('#ffe9c4', 2.1); sun.position.set(-3, 5, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .02;
   Object.assign(sun.shadow.camera, {left: -3, right: 3, top: 4, bottom: -3, near: .5, far: 16}); scene.add(hemi, sun);
@@ -94,7 +95,7 @@ export function createScene(canvas: HTMLCanvasElement) {
   const chat = new Chat('GUS'), chat2 = new Chat('MILO'); room.glass.map = chat.tex; side.glass.map = chat2.tex; chat2.draw('seen');
   const left = buildLeftovers(), board = buildCase('milo'), board2 = buildCase('gus'); room.root.add(left, board.root); den.root.add(board2.root); board2.root.position.set(.03, 2.1, -.78); board2.circle(1); const window = room.root.children[2];
   const milo = new CutOut(U, [MX, 0, 0], .01), gus = new CutOut(.0026, [.16, .16, 0], .01), denise = new CutOut(U * .92, [0, 0, -1.612], .01); room.root.add(milo.pivot); den.root.add(gus.pivot); scene.add(denise.pivot);
-  const cam = new THREE.PerspectiveCamera(40, W / H, .05, 60); scene.add(cam);
+  const cam = new THREE.PerspectiveCamera(40, view.w / view.h, .05, 60); scene.add(cam);
   const make = buildNoWorries(), flood = Array.from({length: 14}, (_, n) => { const m = make(); m.renderOrder = 30 + n; cam.add(m); return m; }), FLOOD = flood.map((_, k) => E.flood + 1.0 * (k / 13) ** .72); // the same times as the pops in ep08_audio.py
   const SLOT = [5, 9, 2, 11, 7, 0, 12, 4, 10, 1, 6, 13, 3, 8]; // where each one lands, top to bottom
 
@@ -175,7 +176,7 @@ export function createScene(canvas: HTMLCanvasElement) {
     // ---- camera, held by a human
     const shake = [E.freeze, E.flood, E.wall + .16, E.freeze2, E.flip + .16].reduce((n, a) => n + (t >= a ? Math.exp(-(t - a) * 10) * .02 : 0), 0), hand = .006 * q.d;
     cam.position.set(q.p[0] + Math.sin(q.yaw) * q.d + noise(t * 1.2, 91) * hand + shake * Math.sin(t * 90), q.p[1] + q.up + noise(t * 1.4, 92) * hand + shake * Math.cos(t * 80), q.p[2] + Math.cos(q.yaw) * q.d); cam.lookAt(q.p[0] + noise(t * .9, 93) * hand, q.p[1] + noise(t, 94) * hand, q.p[2]);
-    cam.rotation.z += noise(t * .6, 95) * .006;
+    cam.rotation.z += noise(t * .6, 95) * .006; view.lens?.(cam);
     renderer.render(scene, cam);
   };
 }

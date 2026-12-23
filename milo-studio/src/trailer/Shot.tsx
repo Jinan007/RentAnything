@@ -13,7 +13,9 @@ export const Shot: React.FC<{ep: Ep; frame: number; w: number; h: number; zoom?:
   useEffect(() => {
     const h0 = delayRender(`${ep} ${frame}`, {timeoutInMilliseconds: 120000});
     draw.current ??= document.fonts.load('80px "Archivo Black"').then(() => EPS[ep].createScene(ref.current!, {w, h, lens: (cam) => framing(w, h, lens.current.zoom, lens.current.x, lens.current.y)(cam)}));
-    queue.current = queue.current.then(async () => { const d = await draw.current!; lens.current = {zoom, x, y}; await d(frame); }).then(() => { continueRender(h0); continueRender(handle); }, (e) => cancelRender(e));
+    queue.current = queue.current.then(async () => { const d = await draw.current!; lens.current = {zoom, x, y}; await d(frame);
+      await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))); }) // let the page finish painting, or a caption can miss the first frame of a shot
+     .then(() => { continueRender(h0); continueRender(handle); }, (e) => cancelRender(e));
   }, [ep, frame, zoom, x, y, w, h, handle]);
   const t = frame / 30, up = (a: number, d: number) => Math.min(1, Math.max(0, (t - a) / d));
   const k = Math.max(...EPS[ep].STOPS.map(([a, b]) => up(a, .18) * (1 - up(b, .12)))); // the freeze goes dark at the edges, as in the episodes

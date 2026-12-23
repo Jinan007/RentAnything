@@ -19,7 +19,8 @@ const cl = (x: number) => Math.min(1, Math.max(0, x)), snap = (u: number, d = .1
 const captions = timing.lines.flatMap((l) => {
   type W = (typeof l.words)[number]; const parts: W[][] = [[]]; for (const w of l.words) { parts[parts.length - 1].push(w); if (/[.!?]$/.test(w.t) && !w.t.endsWith('...')) parts.push([]); }
   return parts.filter((p) => p.length).map((p) => ({t: p.map((w) => w.t).join(' ').toUpperCase(), s: p[0].s, who: l.who, e: l.end + .14}));
-}).map((c, i, all) => ({...c, s: i ? c.s : 0, e: Math.min(c.e, all[i + 1]?.s ?? Infinity, c.s < K.brand ? K.brand : 99)}));
+}).map((c, i, all) => ({...c, s: i ? c.s : 0, e: Math.min(c.e, all[i + 1]?.s ?? Infinity, c.s < K.brand ? K.brand : 99)}))
+  .map((c) => { const cut = timing.shots.map((s) => Math.round(s.at * FPS) / FPS).find((a) => a > c.s + .3 && a < c.e && c.e - a < .25); return cut ? {...c, e: cut - .001} : c; }); // never left hanging over the next shot
 const shotAt = (t: number) => timing.shots.findIndex((s) => t >= s.at && t < s.end);
 const Caption: React.FC<{t: number}> = ({t}) => {
   const {width: w, height: h} = useVideoConfig(), tall = h > w, c = captions.find((x) => t >= x.s && t < x.e); if (!c) return null;

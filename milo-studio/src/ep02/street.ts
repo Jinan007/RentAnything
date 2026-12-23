@@ -4,22 +4,22 @@ import {INK, paint, solid, toon} from '../ep01/store';
 
 const FONT = '"Archivo Black", Arial';
 const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
-const sign = (bg: string, fg: string, lines: string[], w: number, h: number, size: number, edge = 14) => paint(w, h, (g) => {
+export const sign = (bg: string, fg: string, lines: string[], w: number, h: number, size: number, edge = 14) => paint(w, h, (g) => {
   g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = INK; g.lineWidth = edge; if (edge) g.strokeRect(0, 0, w, h);
   g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `${size}px ${FONT}`; lines.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.05));
 });
 /** A box whose front shows a picture. */
-const poster = (w: number, h: number, d: number, side: string, map: THREE.Texture, glow = false) => [box(w, h, d), [0, 1, 2, 3].map((): THREE.Material => toon(side)).concat([glow ? new THREE.MeshBasicMaterial({map}) : toon('#ffffff', map), toon(side)])] as const;
+export const poster = (w: number, h: number, d: number, side: string, map: THREE.Texture, glow = false) => [box(w, h, d), [0, 1, 2, 3].map((): THREE.Material => toon(side)).concat([glow ? new THREE.MeshBasicMaterial({map}) : toon('#ffffff', map), toon(side)])] as const;
 export const ROAD = -2.9, BUS_FACE = -1.75; // where the side of the bus is
 
-function house(x: number, wall: string, roof: string, door: string, h: number) {
+export function house(x: number, wall: string, roof: string, door: string, h: number) {
   const g = new THREE.Group(); g.position.set(x, 0, -8.2);
   g.add(solid(box(2.7, h, 1.6), toon(wall), [0, h / 2, 0]), solid(new THREE.CylinderGeometry(.01, 2.05, 1.15, 4), toon(roof), [0, h + .56, 0], [0, Math.PI / 4, 0], .02), solid(box(.34, .8, .34), toon('#b4705c'), [.8, h + .75, .1]));
   g.add(solid(box(.74, 1.5, .08), toon(door), [0, .75, .84]), solid(new THREE.SphereGeometry(.045, 10, 8), toon('#f3c355'), [.25, .75, .92], [0, 0, 0], .008), solid(box(1, .12, .5), toon('#cfae8c'), [0, .06, 1.05]));
   for (const q of [-1, 1]) g.add(solid(box(.62, .72, .06), toon('#fffaf0'), [q * .86, 1.35, .82]), solid(box(.48, .58, .04), toon('#8fc7d3'), [q * .86, 1.35, .86], [0, 0, 0], 0), solid(box(.04, .58, .05), toon('#fffaf0'), [q * .86, 1.35, .88], [0, 0, 0], 0));
   return g;
 }
-const tree = (x: number, z: number, s: number, c: string) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); g.add(solid(new THREE.CylinderGeometry(.09, .13, 1.1, 8), toon('#a8735a'), [0, .55, 0]), solid(new THREE.IcosahedronGeometry(.72, 2), toon(c), [0, 1.6, 0]), solid(new THREE.IcosahedronGeometry(.45, 2), toon(c), [.42, 1.25, .2])); return g; };
+export const tree = (x: number, z: number, s: number, c: string) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); g.add(solid(new THREE.CylinderGeometry(.09, .13, 1.1, 8), toon('#a8735a'), [0, .55, 0]), solid(new THREE.IcosahedronGeometry(.72, 2), toon(c), [0, 1.6, 0]), solid(new THREE.IcosahedronGeometry(.45, 2), toon(c), [.42, 1.25, .2])); return g; };
 
 /** The bus faces right. Its side is one sheet with real holes, so people can sit behind the windows. */
 function buildBus() {

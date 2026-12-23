@@ -154,6 +154,29 @@ quick call, boss text, boss says quick call, when your boss texts you, am i gett
 **Pinned comment:**
 Check his desk in the very first second. How many quick calls has he had?
 
+# Episode 7
+
+**Title:** When you say bye and then walk the same way
+
+**Backup titles:**
+- POV: you said bye and you're both going the same way
+- My brain after we already said goodbye
+
+**Description:**
+"He's following us." Milo and Gus said bye. Then they both turned left. Brain has a plan, and the plan is a plant.
+
+What do you do: slow down, cross the road, or fake a phone call?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+saying bye and walking the same way, walking the same way after goodbye, awkward goodbye, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, introvert humor, avoiding people, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Look behind them in the very first second. This was not the first time.
+
 # Episode 8
 
 **Title:** When they saw your message and didn't reply

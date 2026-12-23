@@ -130,6 +130,7 @@ function shoe(x, y, dir, lace) {
   return tf(`translate(${x} ${y}) scale(${dir} 1)`, shape('M-26,-22 L20,-22 Q28,-8 52,-2 Q62,4 60,20 L-28,20 Q-33,0 -26,-22Z', C.shoe, C.shoeD, {w: 7, sx: 5, sy: -6, inside: `<rect x="-40" y="11" width="110" height="12" fill="${C.tie}"/>`})
     + line('M10,-14 L24,-20 M20,-8 L32,-14', 5) + (lace ? line('M28,-12 q18,-14 20,4 M28,-12 q30,6 26,28', 4) : ''));
 }
+const sock = (x, y, dir) => tf(`translate(${x} ${y}) scale(${dir} 1)`, shape('M-24,-34 L20,-34 Q20,-10 50,-4 Q64,4 58,22 L-22,24 Q-32,0 -24,-34Z', '#fffaf0', '#d9cfc4', {w: 7, sx: 5, sy: -5, inside: line('M-30,-22 H26 M-30,-8 H26', 7, '#d8604c')}) + `<circle cx="48" cy="8" r="7" fill="${C.skin}" stroke="${C.ink}" stroke-width="4"/>`);
 const TORSO = 'M-84,112 C-128,142 -134,250 -126,322 C-64,342 64,342 126,322 C134,250 128,142 84,112Z';
 const ARMS = {
   hang: [[[-98, 172], [-150, 232], [-136, 300]], [[98, 172], [150, 232], [136, 300]]],
@@ -139,19 +140,22 @@ const ARMS = {
 const inHood = (s) => `<clipPath id="h${uid}"><rect x="-400" y="-400" width="800" height="710"/></clipPath><g clip-path="url(#h${uid++})">${s}</g>`;
 const risen = (b, k) => { const id = `h${uid++}`; return `<clipPath id="${id}"><rect x="100" y="-400" width="300" height="520"/></clipPath><g clip-path="url(#${id})">${tf(`translate(214 ${6 + (1 - k) * 190}) scale(.36)`, b)}</g>`; };
 /** Milo, front. arms: 'hang' | 'shrug' | [left, right] point lists. front = drawn over the body (e.g. a prop). */
-export function miloFront({expr = 'tired', arms = 'hang', brain = null, rise = 1, head = [0, 0, -3], front = '', over = '', under = '', on = ''} = {}) {
-  const [l, r] = typeof arms === 'string' ? ARMS[arms] : arms;
+export function miloFront({expr = 'tired', arms = 'hang', brain = null, rise = 1, head = [0, 0, -3], front = '', over = '', under = '', on = '', back = '', crouch = 0, step = [0, 0], socks = false} = {}) { // back = behind everything, crouch = units down, step = how far each foot is lifted
+  const [l, r] = typeof arms === 'string' ? ARMS[arms] : arms, low = (q) => (crouch ? tf(`translate(0 ${crouch})`, q) : q);
   let s = shape('M-138,150 C-186,60 -140,20 -96,40 L96,40 C148,14 196,62 138,150Z', C.hoodieD, '#8f5b1c', {sx: 10, sy: -8}); // hood, behind the head
   if (brain) s += risen(brain, rise) + shape('M108,150 C112,96 160,84 208,90 C262,88 288,104 270,142 C250,196 160,206 108,176Z', C.hoodie, C.hoodieD, {sx: 12, sy: -10});
-  s += limb([[-52, 320], [-54, 370], [-54, 408]], 56, C.jeans, C.jeansD) + limb([[52, 320], [54, 370], [54, 408]], 56, C.jeans, C.jeansD);
-  s += shoe(-60, 432, -1, false) + shoe(60, 432, 1, true);
+  const feetOn = socks ? sock(-58, 428 - step[0], -1) + sock(58, 428 - step[1], 1) : shoe(-60, 432 - step[0], -1, false) + shoe(60, 432 - step[1], 1, true);
+  const feet = [-1, 1].map((q, i) => [[q * 52, 320 + crouch], [q * (54 + crouch * .9), 370 + crouch * .5 - step[i] * .4], [q * 54, 408 - step[i]]]);
+  s = back + low(s) + limb(feet[0], 56, C.jeans, C.jeansD) + limb(feet[1], 56, C.jeans, C.jeansD) + (crouch ? '' : feetOn);
+  const legs = s; s = '';
   s += shape(TORSO, C.hoodie, C.hoodieD, {inside:
       p('M-140,298 C-60,318 60,318 140,298 L140,350 L-140,350Z', C.hoodieD) + line('M-90,314 V332 M-54,320 V336 M-18,322 V338 M18,322 V338 M54,320 V336 M90,314 V332', 4, '#96611b')
       + line('M-66,232 L66,232 L88,296 M-66,232 L-88,296', 6)});
   s += shape('M-112,132 C-104,104 -60,96 0,140 C60,96 104,104 112,132 C104,176 44,196 0,200 C-44,196 -104,176 -112,132Z', C.hoodie, C.hoodieD, {sx: 10, sy: -9});
   s += line('M-30,176 Q-36,206 -30,226', 7, C.shoe) + line('M32,174 Q38,226 30,254', 7, C.shoe);
+  if (crouch) s += tf(`translate(0 ${-crouch})`, limb([feet[0][1], feet[0][2]], 56, C.jeans, C.jeansD) + limb([feet[1][1], feet[1][2]], 56, C.jeans, C.jeansD) + feetOn); // knees and shoes in front of him
   s += under + (over ? '' : sleeve(l)) + sleeve(r) + front; // under = behind the hands (a steering wheel)
-  return s + tf(`translate(${head[0]} ${head[1]}) rotate(${head[2]} 0 120)`, headFront('milo', expr) + on) + (over ? over + sleeve(l) : ''); // over = hugged against his cheek
+  return legs + low(s + tf(`translate(${head[0]} ${head[1]}) rotate(${head[2]} 0 120)`, headFront('milo', expr) + on) + (over ? over + sleeve(l) : '')); // over = hugged against his cheek
 }
 
 const hand = (x, y, deg = 0, point = false) => tf(`translate(${x} ${y}) rotate(${deg})`, (point ? limb([[0, 0], [22, 0], [48, -2]], 16, C.skin, C.skinD) : '')
@@ -212,11 +216,11 @@ const CAST = {
     back: () => dots([[-130, -60, 62], [130, -60, 62], [-150, 20, 50], [150, 20, 50], [-80, -140, 62], [80, -140, 62], [0, -165, 62]], C.hair),
     front: 'M-150,-2 C-168,-100 -100,-168 0,-168 C100,-168 168,-100 150,-2 Q120,-70 60,-88 Q0,-66 -60,-88 Q-120,-70 -150,-2Z'},
 };
-export function extra(who, {expr = 'stare', head = [0, 0, 0], arms = 'hang', under = '', on = '', over = ''} = {}) { // on = worn on the head, over = in front of everything
+export function extra(who, {expr = 'stare', head = [0, 0, 0], arms = 'hang', under = '', on = '', over = '', step = [0, 0]} = {}) { // on = worn on the head, over = in front of everything
   const k = CAST[who], e = typeof expr === 'string' ? EXPR[expr] : expr, [by, ba, asym] = e.brow;
   return withColours(k.pal, () => {
     const [l, r] = typeof arms === 'string' ? ARMS[arms] : arms, w = k.wide ?? 1;
-    let b = limb([[-46, 320], [-48, 370], [-48, 410]], 54, C.jeans, C.jeansD) + limb([[46, 320], [48, 370], [48, 410]], 54, C.jeans, C.jeansD) + shoe(-54, 432, -1) + shoe(54, 432, 1);
+    let b = limb([[-46, 320], [-48, 370 - step[0] * .4], [-48, 410 - step[0]]], 54, C.jeans, C.jeansD) + limb([[46, 320], [48, 370 - step[1] * .4], [48, 410 - step[1]]], 54, C.jeans, C.jeansD) + shoe(-54, 432 - step[0], -1) + shoe(54, 432 - step[1], 1);
     b += shape(TORSO, k.top, k.topD, {inside: k.body ? k.body() : ''}) + under;
     for (const a of [l, r]) b += limb(a, 46, k.top, k.topD) + hand(a[2][0], a[2][1], 90);
     let h = k.back ? k.back() : '';
@@ -326,3 +330,21 @@ export const stringBox = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${ro
 /** He helped. `front` goes round his body, `on` round his head. */
 export const tangleBody = () => yarn('M-150,168 C-80,214 60,150 152,206') + yarn('M-146,250 C-60,206 70,300 150,244') + yarn('M-138,204 C-40,290 40,190 146,292') + yarn('M-30,226 C-60,280 20,320 40,262 C52,220 -14,214 -10,262');
 export const tangleHead = () => yarn('M-160,-62 C-70,-128 70,-40 158,-88') + yarn('M-152,-24 C-120,-70 -40,-86 0,-94 C60,-104 120,-60 154,-8') + yarn('M60,-176 C100,-196 130,-150 96,-134 C64,-124 48,-168 84,-190');
+
+/* ---------- the plant ---------- */
+const LEAF = ['#5f9e6e', '#7fb58a', '#4c8a63'];
+export const leaf = (x, y, rot = 0, s = 1, n = 0) => tf(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, shape('M0,8 C-46,-24 -40,-92 0,-136 C40,-92 46,-24 0,8Z', LEAF[n % 3], ['#437a54', '#5c9168', '#356a4a'][n % 3], {w: 7, sx: 9, sy: -6, inside: line('M0,4 V-104 M0,-34 L-20,-56 M0,-34 L20,-56 M0,-64 L-14,-82 M0,-64 L14,-82', 4, '#3c6f4c')}));
+/** Big leaves behind his head. wob = degrees of rustle. */
+export const bush = (wob = 0, open = 1) => [-100, 100, -76, 76, -52, 52, -28, 28, 0].map((a, i) => { const q = a * open + wob * (i % 2 ? 1 : -1), z = q * Math.PI / 180; return leaf(Math.sin(z) * 128, 10 - Math.cos(z) * 128, q, 1.08 - (i % 3) * .08, i); }).join('');
+/** A leafy twig to hold; x, y = the hand. */
+export const twig = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, line('M0,60 V-96', 14) + line('M0,60 V-96', 6, '#8a5a3c') + leaf(-4, -8, -58, .62, 1) + leaf(4, -30, 56, .62, 0) + leaf(-2, -56, -34, .6, 2) + leaf(0, -84, 14, .66, 1));
+/** The pot he stands in. text = true hangs up the sign. */
+export const pot = (sign = 0, dy = 0) => tf(`translate(0 ${dy})`, shape('M-138,270 L138,270 L106,414 Q0,424 -106,414Z', '#c9754f', '#a35638', {w: 9, sx: 12, sy: -6}) + shape('M-156,226 L156,226 L150,280 L-150,280Z', '#d98a62', '#b3654a', {w: 9, sx: 10, sy: -8})
+  + (sign ? tf(`translate(0 306) rotate(${-3 + (1 - sign) * 24}) scale(${sign})`, line('M-80,-44 L0,-84 L80,-44', 5) + p('M-112,-46 H112 V74 H-112Z', '#fffaf0', `stroke="${C.ink}" stroke-width="8" stroke-linejoin="round"`) + ['JUST', 'A PLANT'].map((q, i) => `<text y="${2 + i * 50}" font-family="Archivo Black, Arial Black, Arial" font-weight="900" font-size="${i ? 45 : 48}" text-anchor="middle" fill="${C.tie}">${q}</text>`).join('')) : ''));
+/** One shoe on its own; x, y = the sole. */
+export const looseShoe = (x, y, rot = 0, dir = 1) => tf(`translate(${x} ${y}) rotate(${rot})`, shoe(-12, 0, dir, true));
+export const bird = (x, y, flap = 0, look = 1) => tf(`translate(${x} ${y}) scale(${look} 1)`, line('M-8,30 V46 M10,30 V46', 6) + shape('M-46,-6 C-50,-44 4,-60 30,-36 C52,-16 44,30 2,34 C-26,36 -44,20 -72,24 C-66,8 -52,8 -46,-6Z', '#5fa3bf', '#437f9a', {w: 7, sx: 7, sy: -6})
+  + p('M42,-22 L70,-12 L42,-4Z', '#f2a04a', `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`) + `<circle cx="20" cy="-22" r="6" fill="${C.ink}"/>` + tf(`translate(-14 0) rotate(${-flap * 80})`, shape('M-14,-10 C10,-16 20,8 -6,20 C-26,18 -34,8 -40,10 C-34,-4 -26,-8 -14,-10Z', '#7dbdd6', '#437f9a', {w: 6, sx: 4, sy: -4})));
+/** Denise cleans the street. */
+export const vest = () => shape('M-84,114 C-122,142 -128,240 -122,304 L-20,308 L-30,140 L30,140 L20,308 L122,304 C128,240 122,142 84,114 L40,118 L0,160 L-40,118Z', '#e8743b', '#b9532a', {w: 7, sx: 8, sy: -7, inside: line('M-130,262 L-16,268 M16,268 L130,262', 20, '#fffaf0')});
+export const broom = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, line('M0,-236 V0', 22) + line('M0,-236 V0', 11, '#b98556') + shape('M-52,-6 L52,-6 L74,74 Q0,92 -74,74Z', '#d9c08a', '#ad9058', {w: 8, sx: 8, sy: -6, inside: line('M-34,10 L-46,76 M-12,10 L-16,80 M12,10 L16,80 M34,10 L46,76', 5, '#8f7443')}) + shape('M-56,-22 L56,-22 L58,6 L-58,6Z', '#4d6584', '#384b68', {w: 7, sx: 5, sy: -4}));

@@ -87,7 +87,7 @@ const CAMS: [number, number, Cam][] = [
   [A.milo1 - .1, A.milo1 + .22, c(.2, 1.06, 0, 2.2, .04, .03)],
   cut(E.freeze, c(.03, 1.14, 0, 3.5, 0, .02)), cut(A.milo2 - .1, c(.4, 1.06, 0, 1.95, -.03, .02)),
   cut(A.brain1 - .06, LAW), cut(A.gus2 - .12, CALL),
-  cut(A.brain2 - .12, c(.62, 1.05, 0, 1.75, -.1, .02)), cut(A.milo3 - .22, c(.27, 1.0, 0, 1.85, .02, .02)),
+  cut(A.brain2 - .12, c(.62, 1.05, 0, 1.75, -.1, .02)), cut(A.milo3 - .22, c(.27, 1.06, 0, 2.0, .02, .02)),
   cut(A.gus3 - .08, CALL), cut(E.freeze2, c(.29, 1.12, 0, 1.4, 0, 0)), cut(A.brain3 - .2, c(.82, 1.08, 0, 1.25, -.12, .02)),
   cut(E.drive, CAR), cut(A.gus4 - .06, c(PHONE[0] + .03, .92, .3, 1.84, .08, .02)),
   cut(A.milo4 - .22, c(.36, 1.36, 0, 2.75, 0, .02)), cut(E.tree - .06, CAR),
@@ -130,7 +130,7 @@ export function createScene(canvas: HTMLCanvasElement) {
     const world = STOPS.reduce((w, [a, b]) => (t >= a && t < b ? a : w), t); // the clock for everything that stops in a freeze
     const place = t < E.twist ? 0 : t < E.bistro ? GX : BX, driving = t >= E.drive; room.root.visible = place === 0; den.root.visible = place === GX; bistro.root.visible = place === BX;
     resetIds();
-    const bump = driving ? .008 * Math.sin(t * 37) + .012 * Math.max(0, Math.sin(t * 6.1)) ** 6 : 0, steer = 11 * Math.sin(t * 3.1) + 5 * noise(t * 2, 71), honk = t >= E.honk ? Math.max(0, Math.sin((t - E.honk) * 15)) * (t < E.honk + .42 ? 1 : 0) : 0;
+    const bump = driving ? (near < 3 ? .003 : .007) * Math.sin(t * 37) + (near < 3 ? .006 : .012) * Math.max(0, Math.sin(t * 6.1)) ** 6 : 0, steer = 11 * Math.sin(t * 3.1) + 5 * noise(t * 2, 71), honk = t >= E.honk ? Math.max(0, Math.sin((t - E.honk) * 15)) * (t < E.honk + .42 ? 1 : 0) : 0;
     if (place === 0) {
       // ---- Milo
       const vm = loud('milo', t), jolts = [.02, E.freeze, E.freeze2, E.drive, E.puff, E.honk, E.honk + .2], jolt = jolts.reduce((n, a) => n + (t > a ? Math.exp(-(t - a) * 9) * Math.sin((t - a) * 34) : 0), 0);
@@ -159,7 +159,7 @@ export function createScene(canvas: HTMLCanvasElement) {
       }
       const press = Math.max(honk, 0), reach = seg(t, E.honk - .16, E.honk - .02) * (1 - seg(t, E.honk + .44, E.honk + .6));
       await milo.draw(miloFront({expr: e, arms, brain, rise, head: [hx, hy, tilt], under: driving ? tieBelt() + plateWheel(px, py, steer, press) : '', over: reach > .02 ? reachHorn(reach, px + 16, py - 6 + press * 8) : ''} as never), near < 1.7 ? 4 : near < 2.6 ? 3 : 2.4);
-      const sit = -.03 + .07 * spring(t, A.milo1 - .1, 1.6, 9) + .34 * spring(t, E.drive - .02, 1.6, 9), br = noise(t * .8, 16); milo.pos[1] = sit; milo.pivot.position.set(MX, sit + bump, 0); milo.mesh.scale.set(1 - br * .004, 1 + br * .007 + jolt * .035, 1);
+      const sit = -.03 + .07 * spring(t, A.milo1 - .1, 1.6, 9) + .15 * spring(t, A.milo3 - .26, 1.6, 9) * (1 - seg(t, A.gus3, A.gus3 + .3)) + .34 * spring(t, E.drive - .02, 1.6, 9), br = noise(t * .8, 16); milo.pos[1] = sit; milo.pivot.position.set(MX, sit + bump, 0); milo.mesh.scale.set(1 - br * .004, 1 + br * .007 + jolt * .035, 1);
       room.bed.position.y = TOP + bump + .07 * (1 - seg(t, A.milo1 - .1, A.milo1 + .15)); room.sheet.position.y = -.02 + .01 * noise(world, 18);
       const puff = .34 * spring(t, E.puff, 2.2, 6) * (t < A.brain4 ? 1 : .6); room.pillow.scale.set(1 + puff, 1 + puff, 1 + puff * .5); room.pillow.position.y = 1.08 + (driving ? .26 : 0) + bump; room.cushion.visible = !driving;
       // ---- Gus, on the phone

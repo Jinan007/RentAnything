@@ -3,16 +3,16 @@ import os, sys, json, subprocess, numpy as np, soundfile as sf
 V = sys.argv[1]; R = 48000; FPS = 30
 SCRIPT = [  # id, gap after the previous line (negative = talks over it), words
     ('gus1', .1, 'Where are you?'), ('milo1', .14, 'On my way!'),
-    ('milo2', .62, "I'm still in bed."), ('brain1', .14, "He doesn't know that."),
+    ('milo2', .88, "I'm still in bed."), ('brain1', .14, "He doesn't know that."),
     ('gus2', .34, "I don't hear traffic."), ('brain2', .2, 'Be the traffic.'), ('milo3', .4, 'Vroom. Beep beep.'), ('gus3', .34, 'Turn your camera on.'),
     ('brain3', .86, 'Drive the bed.'), ('gus4', 1.3, 'Is that a pillow?'), ('milo4', .34, 'Airbag.'), ('gus5', 2.25, 'Okay. Drive safe.'),
-    ('brain4', .24, 'He bought it!'), ('milo5', .5, 'Wait. Where are you?'), ('gus6', .36, 'On my way!'), ('denise1', .62, "Nobody's coming.")]  # then Gus calls again, which is frame 0
+    ('brain4', .24, 'He bought it!'), ('milo5', .66, 'Wait. Where are you?'), ('gus6', .36, 'On my way!'), ('denise1', .62, "Nobody's coming.")]  # then Gus calls again, which is frame 0
 voice = {}; at = {}; end = {}; t = 0
 for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.flac'); assert r == R
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
-E = dict(freeze=end['milo1'] + .1, unfreeze=end['brain1'] + .1, freeze2=end['gus3'] + .06, shades=at['brain3'] + .42, drive=end['brain3'] + .1, puff=at['milo4'] + .04, tree=end['milo4'] + .3, tree2=end['milo4'] + 1.2,
-         honk=end['brain4'] + .02, twist=at['gus6'] - .1, bistro=at['denise1'] - .1, blow=end['denise1'] + .16, tail=end['denise1'] + .86)  # tail = the phone rings again, just before "Where are you?"
+E = dict(freeze=end['milo1'] + .36, unfreeze=end['brain1'] + .1, freeze2=end['gus3'] + .06, shades=at['brain3'] + .42, drive=end['brain3'] + .1, puff=at['milo4'] + .04, tree=end['milo4'] + .3, tree2=end['milo4'] + 1.2,
+         honk=end['brain4'] + .2, twist=at['gus6'] - .1, bistro=at['denise1'] - .1, blow=end['denise1'] + .16, tail=end['denise1'] + .86)  # tail = the phone rings again, just before "Where are you?"
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 21 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['drive'])]; HUSH = (end['milo4'] + .06, at['gus5'] - .05)  # HUSH: only the music stops
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)

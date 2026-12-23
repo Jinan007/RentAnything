@@ -130,3 +130,26 @@ you too, enjoy your meal, enjoy your meal you too, saying you too to the waiter,
 
 **Pinned comment:**
 Look at the wall in the very first second. How many times has this happened?
+
+# Episode 6
+
+**Title:** When your boss texts "quick call?"
+
+**Backup titles:**
+- POV: your boss texts "quick call?" and nothing else
+- My brain when my boss says "quick call?"
+
+**Description:**
+"It says quick." "Firing is quick." One text from his boss, and Milo's brain has already planned the goodbye party.
+
+What was your worst "quick call?" really about?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+quick call, boss text, boss says quick call, when your boss texts you, am i getting fired, work anxiety, office humor, work memes, corporate humor, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Check his desk in the very first second. How many quick calls has he had?

@@ -52,5 +52,17 @@ Positions: Milo [.29, 0, 0], phone [-.37, 1.04, .3], blanket top y .67. Keep pil
 - **Several places in one episode:** each stands 20 m from the next (`GX`, `BX`); only the one in use is visible, and the sun moves with the camera.
 - **Phone calls:** `Screen` has `call` (a still contact photo, with a ring that pulses with the voice) and `video` (the caller, live). `pip` is the small picture of the caller while the camera is on Milo.
 
+## The long table at Meh Bistro (episode 5)
+`src/ep05/bistro.ts`, `buildBistro5({name, chairs, glasses})`: coral stripes over teal panels, red lamps, one long checked table. The table hides everybody's legs, so people can sit, stand and swap places freely.
+- **`buildDinner('spaghetti' | 'burger')`**: a real 3D plate of food. Returns `g` and `food`, so the food can disappear and leave the plate.
+- **`buildPhoto()`**: the EMPLOYEE OF THE MONTH frame. `draw(svg)` puts any character in it. It is on the wall from frame 0: that is the hidden clue.
+
+## The office, Meh & Co. (episode 6)
+`src/ep06/office.ts`, `buildOffice({name, desk, chair, door, clock})`: soft green-blue stripes, a wooden desk, a MEH & CO. / WE ARE A FAMILY sign.
+- **`buildPhone('Quick call?')`**: the message, big enough to read in frame 0. It prints exactly two words, one per line.
+- **`things`**: the mug and plant he sweeps into the box.
+- **`buildSlice()`, `buildBalloon()`**: a SORRY slice and a BYE balloon left over from the last goodbye. They are the hidden clue.
+- **Denise's doorway:** pass `door` to get a frame and a door hinged on the left (`door.rotation`) with a DENISE / BOSS plate. The low wall between desks disappears then, because it hid her.
+
 ## A new set
 Write a new `store.ts` for the episode with the same blocks and the same light. Keep the same palette so every episode looks like the same town.

@@ -30,11 +30,12 @@
 - Lines are 1-5 words. Real people don't make speeches at a till. Cut any line that only fills time.
 - Everyone else stays calm. Denise is bored, Grandma is kind. That makes Milo's panic funnier.
 - Give people one thing to quote or screenshot. The candle called FINANCIAL STABILITY, the bus to ANYWHERE BUT HERE.
+- **The hidden clue** (since episode 5): something in the first frame shows this has happened before, such as the EMPLOYEE OF THE MONTH photo of Milo on the wall, or an old SORRY cake slice and a BYE balloon. It only makes sense the second time round, so it gives people a reason to watch again.
 - **The loop:** the end causes the beginning. "That's ten cents" is ten cents he doesn't have, so the card is declined again, and that is frame 0.
 - Title: the moment as the viewer would say it. "When your card declines and there's a line behind you".
 
 ## Episode ideas
-Episodes 1 to 4 are made. Briefs for 5 to 10, the beat table and the script layout are in `08_NEXT_EPISODES.md`.
+Episodes 1 to 6 are made. Briefs for 7 to 10, the beat table and the script layout are in `08_NEXT_EPISODES.md`.
 
 Card-decline jokes are already a popular meme. That shows people get it, but it's crowded, so episode 1 depends on Brain and the candle being the joke, not the decline itself.
 

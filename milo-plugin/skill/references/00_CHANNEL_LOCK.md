@@ -21,8 +21,8 @@ Not the niche: true facts, stories told by a narrator, advice, motivation, news,
 | | Locked |
 |---|---|
 | Shape | Vertical 1080x1920, 30 fps, YouTube Shorts |
-| Length | 22-30 seconds. Episodes 1, 2 and 4 are about 25.5 to 26, episode 3 is 23 |
-| Lines | About 16-20, each 1-5 words |
+| Length | 22-30 seconds. Episodes 1, 2 and 4 are about 25.5 to 26, episode 3 is 23, episodes 5 and 6 are about 27 |
+| Lines | About 15-20, each 1-5 words |
 | Opening | Frame 0 shows Milo's face **and** the problem. First words within 0.1 s. No greeting, logo, title card or intro |
 | Loop | The ending causes the beginning. The last half second is the opening shot |
 | Signature | One or two **freezes**: the world stops in cold blue, only Milo and Brain move |
@@ -41,7 +41,7 @@ Not the niche: true facts, stories told by a narrator, advice, motivation, news,
 
 ## Titles
 Say the moment the way a viewer would say it. Use one of these three shapes:
-1. **When [the embarrassing thing happens]** (first choice): "When your card declines and there's a line behind you", "When you wave back but they weren't waving at you", "When you say '5 more minutes'"
+1. **When [the embarrassing thing happens]** (first choice): "When your card declines and there's a line behind you", "When you wave back but they weren't waving at you", "When you say '5 more minutes'", "When your boss texts 'quick call?'"
 2. **POV: [the moment]**: "POV: they weren't waving at you"
 3. **My brain when [the moment]**: "My brain when my card gets declined"
 
@@ -65,7 +65,7 @@ awkward moments, relatable animation, funny animation, animated shorts, relatabl
 ```
 
 ## Pinned comment
-Offer two or three choices from the episode so replying is easy: "Eggs, bread, milk, or the candle. What are you putting back?"
+Offer two or three choices from the episode so replying is easy: "Eggs, bread, milk, or the candle. What are you putting back?" Or send people back to a clue hidden in the first frame (episodes 5 and 6): "Check his desk in the very first second. How many quick calls has he had?"
 
 ## Is it a Milo episode?
 All must be yes before building:
@@ -75,11 +75,11 @@ All must be yes before building:
 - [ ] Does Brain's advice make it worse, and is he completely sure of it?
 - [ ] Does Milo stay kind and polite?
 - [ ] Is everyone else calmer than Milo?
-- [ ] Is there one thing to quote or screenshot? (Ep. 1: the FINANCIAL STABILITY candle. Ep. 2: the ANYWHERE BUT HERE bus. Ep. 3: the contract with EVERY SATURDAY. Ep. 4: Milo driving his bed, NOT A BED.)
+- [ ] Is there one thing to quote or screenshot? (Ep. 1: the FINANCIAL STABILITY candle. Ep. 2: the ANYWHERE BUT HERE bus. Ep. 3: the contract with EVERY SATURDAY. Ep. 4: Milo driving his bed, NOT A BED. Ep. 5: the I ONLY CAME TO EAT apron. Ep. 6: the SORRY FOR WHATEVER IT WAS cake.)
 - [ ] Does the last line lead straight back into the first?
 
 ## What should change every episode
-The moment, the place, the props, one new side character at most, Brain's plan, and **Denise's job**. She works everywhere, with no explanation: cashier in episode 1, bus driver in episode 2, the alarm clock (and judge) in episode 3, waitress in episode 4. Grandma also turns up often and is always kind.
+The moment, the place, the props, one new side character at most, Brain's plan, and **Denise's job**. She works everywhere, with no explanation: cashier in episode 1, bus driver in episode 2, the alarm clock (and judge) in episode 3, waitress in episodes 4 and 5, the boss in episode 6. Grandma also turns up often and is always kind.
 
 ## Being honest
-As of episode 4 nothing has been proven by viewer numbers. Never promise views. Once there are numbers, let them decide which kinds of moment to repeat.
+As of episode 6 nothing has been proven by viewer numbers. Never promise views. Once there are numbers, let them decide which kinds of moment to repeat.

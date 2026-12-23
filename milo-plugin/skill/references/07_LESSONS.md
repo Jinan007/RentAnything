@@ -58,9 +58,35 @@
 | Engine wobble looked like flicker in close-ups | Make shaking smaller as the camera gets closer |
 | The twist needed to be fair | Hide a clue early: Gus has a headboard and pillow behind him on the call |
 
+# Lessons from episode 5
+
+| Problem | Fix |
+|---|---|
+| ElevenLabs' word times were later than the real speech, and some lines opened with breath | Measure the real start of each line and cut the breath |
+| First timing came to 27.9 s | Shorten the pauses between and inside lines before animating |
+| Milo's arm went through Denise's face on "Finally" | Lower the reaching arm and swap the pose before she speaks |
+| Raised hands of the customers were out of frame | Pull back and raise the arms until every hand shows |
+| The burger covered Gus's mouth, a plate swung across Milo's eyes | Check moving props at the middle of the move, not only at the ends |
+| Caption covered TO EAT on the apron | Aim the camera lower |
+| A noodle was left on Denise's chin | Remove a prop a moment before its move ends |
+| Freeze blue spilled into the last shot | End the freeze earlier than the next line |
+| Room sound could click at the loop | Crossfade it, and measure the join |
+
+# Lessons from episode 6
+
+| Problem | Fix |
+|---|---|
+| The SORRY slice, the hidden clue, was out of frame at the start | Check the clue in frame 0 first |
+| A low wall hid Denise in her doorway | Drop furniture that crosses a doorway shot |
+| The plant blocked Brain, the hugged chair could barely be seen | Move props out to the side, and make a hugged prop big |
+| Captions covered the cake, MY LIFE and Gus's mouth | Aim the camera so they land on plain colour, and raise the lettering on the prop |
+| Three of those only showed in the finished file | Look through the whole video before delivering, then render again |
+| Falling back into the chair hid the cake | He drops in at the desk instead, so the cake is in view for "Whose cake is that?" Tell the user about any change to the approved script |
+
 ## Still open
 - Approved ding and grocery thuds could be swapped for recorded-style ones.
 - Episode 2: the user listened to Brain and chose to keep that voice, Eric - Vivid & Natural.
 - Episode 3: the user approved it. Its alarm, gavel, briefcase, paper and pen sounds are code-made and can be swapped.
 - Episode 4: the user approved it. Its sounds are code-made and can be swapped.
-- No episode is published yet, so nothing here is proven by viewer numbers. After posting, compare viewed against swiped away, average percentage viewed, and subscribers per 1,000 views, and add what they show.
+- Episodes 5 and 6: the user approved both. Most of the sounds in 6 are code-made and can be swapped.
+- As far as we know no episode is published yet, so nothing here is proven by viewer numbers. After posting, compare viewed against swiped away, average percentage viewed, and subscribers per 1,000 views, and add what they show.

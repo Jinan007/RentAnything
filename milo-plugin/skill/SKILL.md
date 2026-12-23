@@ -1,6 +1,6 @@
 ---
 name: milo-overthinks
-description: Plan, write, build, voice, check and render episodes of the YouTube Shorts series Milo and His Brain (formerly Milo Overthinks) (Milo in the mustard hoodie, his Brain in the hood). Use whenever the user mentions Milo, Brain, Denise, Meh Mart, the bus to Anywhere But Here, the alarm courtroom, Gus, the bed-car, Meh Bistro, "the next episode", or wants a new Short, script, character, set, voice, title, thumbnail, channel art or fix for this channel.
+description: Plan, write, build, voice, check and render episodes of the YouTube Shorts series Milo and His Brain (formerly Milo Overthinks) (Milo in the mustard hoodie, his Brain in the hood). Use whenever the user mentions Milo, Brain, Denise, Meh Mart, the bus to Anywhere But Here, the alarm courtroom, Gus, the bed-car, Meh Bistro, the "you too" waiter, the "quick call?" office, "the next episode", or wants a new Short, script, character, set, voice, title, thumbnail, channel art or fix for this channel.
 ---
 
 # Milo and His Brain
@@ -24,16 +24,16 @@ Small everyday problems, handled as badly as possible by a man and his own brain
 | Build, render, check | `references/06_BUILD_AND_CHECK.md` |
 | Before you call anything finished | `references/07_LESSONS.md` |
 | Logo, banner, titles, descriptions, tags | `studio/brand/` |
-| See the finished standard | `example/`: a small video, a frame sheet and a timed story for episodes 1 to 4 |
+| See the finished standard | `example/`: a small video, a frame sheet and a timed story for episodes 1 to 6 |
 | Hear the voices | `studio/audio/voice_refs/` |
 
-`studio/` is the complete, working project for episodes 1 to 4. Copy it into the user's own folder before changing it; never edit it inside the plugin.
+`studio/` is the complete, working project for episodes 1 to 6. Copy it into the user's own folder before changing it; never edit it inside the plugin.
 
 ## How to make an episode
-1. **Moment.** One small, familiar, embarrassing problem. Six briefs are waiting in `08_NEXT_EPISODES.md`.
+1. **Moment.** One small, familiar, embarrassing problem. Four briefs are waiting in `08_NEXT_EPISODES.md`.
 2. **Script.** Show it as lines with speakers. The user approves it before anything is built.
-3. **Voices: the user makes them.** Send a voice sheet: every speaker, which ElevenLabs voice, and a ready-to-paste script. The user uploads the MP3s and you cut and fit them. Layout and steps are in the voice file. All timing comes from these files.
-4. **Picture.** `bash tools/new_episode.sh 05 04` makes a working copy of episode 4, phone calls and three places (or `05 03` for the bedroom courtroom, `05 02` for the street, `05 01` for the shop). Replace script, set, props, camera, faces.
+3. **Voices: the user makes them.** Send a voice sheet: every speaker, which ElevenLabs voice, and a ready-to-paste script. The user uploads the MP3s and you cut and fit them. Layout and steps are in the voice file. If the user asks you to make the voices and an ElevenLabs connection works, use that instead (same file). All timing comes from these files.
+4. **Picture.** `bash tools/new_episode.sh 07 06` makes a working copy of episode 6, the office and party (or `07 05` for the bistro and its customers, `07 04` for phone calls and the bed-car, `07 03` for the bedroom courtroom, `07 02` for the street, `07 01` for the shop). Replace script, set, props, camera, faces.
 5. **Look.** Make a contact sheet of the key moments and really look at it. Fix, repeat.
 6. **Render and check** with `tools/check_video.py`.
 7. **Deliver** the video with title, description, tags and pinned comment in the locked style, and say what you could not verify.

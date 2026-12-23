@@ -163,7 +163,7 @@ Check his desk in the very first second. How many quick calls has he had?
 - My brain after we already said goodbye
 
 **Description:**
-"He's following us." Milo and Gus said bye. Then they both turned left. Brain has a plan, and the plan is a plant.
+"He's following us." Milo and Gus said bye. Then they both walked the same way. Brain has a plan, and the plan is a plant.
 
 What do you do: slow down, cross the road, or fake a phone call?
 

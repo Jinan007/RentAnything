@@ -66,7 +66,7 @@ const CAMS: [number, number, Cam][] = [
   cut(E.freeze, c(.1, .88, 4.3)), cut(A.brain2 - .08, LAW(MX)), cut(A.milo2 - .08, c(MX + .1, 1.02, 2.15, .02)), cut(A.brain3 - .08, LAW(MX)),
   cut(E.unfreeze, c(.1, .74, 4.2)), cut(A.milo3 - .1, c(MX + .16, .78, 2.1)), cut(A.brain4 - .08, LAW(MX, -.26)),
   cut(E.plant, c(.05, .72, 4.6)), [A.milo4 - .1, A.milo4 + .5, c(-.62, .68, 4.1)],
-  cut(E.sweep, c(-1.54, .64, 4.2)), cut(A.brain5 - .08, LAW(PX)), cut(E.shoes, c(PX + .1, .78, 3.9)),
+  cut(E.sweep, c(-1.54, .64, 4.2)), cut(A.brain5 - .08, LAW(PX)), cut(E.shoes, c(PX + .1, .6, 4.1)),
   cut(E.pic, c(PX + .1, .86, 3.7)), cut(E.sit, c(-1.64, .7, 4.35)),
   cut(E.freeze2, c(-1.64, .74, 4.3)), cut(A.milo5 - .08, c(PX + .06, 1.02, 2.2)), cut(A.brain6 - .08, LAW(PX)),
   cut(E.unfreeze2, c(-1.5, .84, 4.6)), cut(E.hug, c(-1.42, .84, 3.8)), cut(E.tail, OPEN),
@@ -89,7 +89,7 @@ export function createScene(canvas: HTMLCanvasElement) {
   street.root.add(house(-5.95, '#f0dca8', '#5a6d9a', '#d8604c', 2.6));
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(22, 5), toon('#ecd0b0')); floor.rotation.x = -Math.PI / 2; floor.position.set(0, -.002, 6.2); floor.receiveShadow = true; scene.add(floor);
   const at = (x: number, y = 0, z = SZ): [number, number, number] => [x, y, z];
-  const milo = new CutOut(U, at(MX)), gus = new CutOut(.0026, at(GX)), denise = new CutOut(U, at(PX - .76)), clue = new CutOut(U * .8, at(.3, 0, -1.28), .3), empty = new CutOut(U, at(PX - .1, 0, SZ + .12), .34), birdy = new CutOut(U, at(PX), .01), shoes = [0, 1].map(() => new CutOut(U, at(PX), .01)), oneLeaf = new CutOut(U, at(0), .01);
+  const milo = new CutOut(U, at(MX)), gus = new CutOut(.0026, at(GX)), denise = new CutOut(U, at(PX - .76)), clue = new CutOut(U * .8, at(.3, 0, -1.43), .3), empty = new CutOut(U, at(PX - .1, 0, SZ + .12), .34), birdy = new CutOut(U, at(PX), .01), shoes = [0, 1].map(() => new CutOut(U, at(PX), .01)), oneLeaf = new CutOut(U, at(0), .01);
   const cast = [milo, gus, denise, clue, empty, birdy, ...shoes]; scene.add(...cast.map((q) => q.pivot));
   const leaves = Array.from({length: 26}, () => { const m = oneLeaf.mesh.clone(); scene.add(m); return m; });
   const cam = new THREE.PerspectiveCamera(40, W / H, .05, 60);

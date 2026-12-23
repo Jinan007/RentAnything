@@ -8,15 +8,15 @@ export const BED = .42, TOP = .67, SLOPE = -.3, FLOOR = -1.75, PHONE: [number, n
 const PW = 1100, PH = 2600, PAPER = .98; // the contract, in pixels and metres
 export const PAPER_LEN = PAPER * PH / PW;
 
-const rounded = (w: number, h: number, r: number, d: number) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); const g = new THREE.ExtrudeGeometry(s, {depth: d, bevelEnabled: false, curveSegments: 8}); g.translate(0, 0, -d / 2); return g; };
+export const rounded = (w: number, h: number, r: number, d: number) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); const g = new THREE.ExtrudeGeometry(s, {depth: d, bevelEnabled: false, curveSegments: 8}); g.translate(0, 0, -d / 2); return g; };
 /** A soft box: puffed in the middle, rounded at the edges. */
-function puffy(w: number, h: number, d: number, bump: (x: number, y: number) => number) {
+export function puffy(w: number, h: number, d: number, bump: (x: number, y: number) => number) {
   const g = new THREE.BoxGeometry(w, h, d, 44, 44, 6), p = g.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) { const u = p.getX(i) / w * 2, v = p.getY(i) / h * 2, e = Math.sqrt(Math.max(0, 1 - Math.abs(u) ** 5)) * Math.sqrt(Math.max(0, 1 - Math.abs(v) ** 7)); p.setZ(i, p.getZ(i) * (.25 + .75 * e) + (p.getZ(i) > 0 ? bump(u, v) * e : 0)); p.setX(i, p.getX(i) * (1 - .04 * v * v)); }
   g.computeVertexNormals(); return g;
 }
-const sign = (w: number, h: number, bg: string, fg: string, lines: [string, number][]) => paint(w, h, (g) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = INK; g.lineWidth = 16; g.strokeRect(0, 0, w, h); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; const all = lines.reduce((n, l) => n + l[1] * 1.08, 0); let y = h / 2 - all / 2; for (const [t, s] of lines) { g.font = `${s}px ${FONT}`; g.fillText(t, w / 2, y + s * .56); y += s * 1.08; } });
-const board = (w: number, h: number, side: string, map: THREE.Texture) => solid(box(w, h, .05), [0, 1, 2, 3].map((): THREE.Material => toon(side)).concat([toon('#ffffff', map), toon(side)]), [0, 0, 0], [0, 0, 0], .016);
+export const sign = (w: number, h: number, bg: string, fg: string, lines: [string, number][]) => paint(w, h, (g) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = INK; g.lineWidth = 16; g.strokeRect(0, 0, w, h); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; const all = lines.reduce((n, l) => n + l[1] * 1.08, 0); let y = h / 2 - all / 2; for (const [t, s] of lines) { g.font = `${s}px ${FONT}`; g.fillText(t, w / 2, y + s * .56); y += s * 1.08; } });
+export const board = (w: number, h: number, side: string, map: THREE.Texture) => solid(box(w, h, .05), [0, 1, 2, 3].map((): THREE.Material => toon(side)).concat([toon('#ffffff', map), toon(side)]), [0, 0, 0], [0, 0, 0], .016);
 
 /** One juror: a sock with eyes. None of them match. */
 function juror(c: string, stripe: string) {
@@ -39,7 +39,7 @@ export function buildBedroom() {
   const poster = board(.62, .42, '#2f8f88', sign(900, 610, '#2f8f88', '#fffaf0', [['MAYBE', 190], ['TOMORROW', 122]])); poster.position.set(.36, 2.04, -.84); poster.rotation.z = -.05; add(poster);
   // the bed
   const head = solid(rounded(1.6, 1.5, .3, .12), toon('#b4705c'), [BED, .86, -.72], [0, 0, 0], .018); add(head, solid(rounded(1.3, .5, .16, .04), toon('#c98a72'), [BED, 1.22, -.65], [0, 0, 0], .008));
-  add(solid(puffy(1.3, .74, .34, () => .03), toon('#fbeedd'), [BED, 1.08, -.46], [-.08, 0, .02], .012), solid(puffy(.95, .6, .22, () => .02), toon('#9ccfc6'), [BED - .09, 1.1, -.3], [-.06, 0, -.06], .012));
+  const pillow = solid(puffy(1.3, .74, .34, () => .03), toon('#fbeedd'), [BED, 1.08, -.46], [-.08, 0, .02], .012), cushion = solid(puffy(.95, .6, .22, () => .02), toon('#9ccfc6'), [BED - .09, 1.1, -.3], [-.06, 0, -.06], .012); add(pillow, cushion);
   const bed = new THREE.Group(); bed.position.set(BED, TOP, .1); bed.rotation.x = SLOPE; add(bed);
   const quilt = paint(1024, 1024, (g) => { const c = ['#2f8f88', '#3a9d95', '#d8604c', '#f4ead6', '#5b7fb5', '#e58f8a']; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { const k = (i * 3 + j * 5) % 11; g.fillStyle = k === 2 ? c[2] : k === 5 ? c[3] : k === 8 ? c[4] : k === 9 ? c[5] : c[(i + j) % 2]; g.fillRect(i * 171, j * 171, 172, 172); } g.strokeStyle = 'rgba(43,26,42,.35)'; g.lineWidth = 6; g.setLineDash([18, 14]); for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(i * 171, 0); g.lineTo(i * 171, 1024); g.moveTo(0, i * 171); g.lineTo(1024, i * 171); g.stroke(); } });
   const blanket = solid(puffy(1.5, 2.6, .26, (u, v) => .09 * Math.exp(-((u - .1) ** 2) * 5) * (1 - v * .4) + .02 * Math.sin(u * 9 + v * 4)), toon('#ffffff', quilt), [0, -1.31, 0], [0, 0, 0], .012); bed.add(blanket);
@@ -81,5 +81,5 @@ export function buildBedroom() {
   }
   function unroll(k: number) { deal.visible = k > .001; if (!deal.visible) return; page.scale.y = back.scale.y = PAPER_LEN * k; const uv = sheetGeo.attributes.uv as THREE.BufferAttribute; uv.setY(2, 1 - k); uv.setY(3, 1 - k); uv.needsUpdate = true; const r = .03 + .075 * Math.sqrt(1 - k); roll.scale.set(r, 1, r); roll.position.set(0, -PAPER_LEN * k, r * .8); }
   const bits = Array.from({length: 40}, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.05, .035), new THREE.MeshBasicMaterial({color: ['#d8604c', '#2f8f88', '#f4ead6', '#e58f8a', '#5b7fb5'][i % 5], side: THREE.DoubleSide})); add(m); return m; });
-  return {root, poster, phone, glass, waves, bed, sheet, court, banner, bench, jury, beams, gavel: arm, gavelBox: [gavel, block], deal, write, unroll, bits, table};
+  return {root, pillow, cushion, poster, phone, glass, waves, bed, sheet, court, banner, bench, jury, beams, gavel: arm, gavelBox: [gavel, block], deal, write, unroll, bits, table};
 }

@@ -84,3 +84,26 @@ Milo and His Brain: small everyday problems, handled as badly as possible.
 
 **Pinned comment:**
 Breakfast, shower, or every Saturday. What are you signing away?
+
+# Episode 4
+
+**Title:** When you say "I'm on my way" but you're still in bed
+
+**Backup titles:**
+- POV: you said "on my way" and you're still in bed
+- My brain when my friend asks "where are you?"
+
+**Description:**
+"Drive the bed." Milo says he's on his way. He is not on his way. Then his friend asks him to turn the camera on.
+
+What's the worst "on my way" you've ever sent?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+on my way, i'm on my way, on my way but still in bed, always late, running late, late friend, friends who are always late, where are you, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Are you Milo, are you Gus, or are you Denise, the one who actually showed up?

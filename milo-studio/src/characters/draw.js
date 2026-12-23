@@ -139,7 +139,7 @@ const ARMS = {
 const inHood = (s) => `<clipPath id="h${uid}"><rect x="-400" y="-400" width="800" height="710"/></clipPath><g clip-path="url(#h${uid++})">${s}</g>`;
 const risen = (b, k) => { const id = `h${uid++}`; return `<clipPath id="${id}"><rect x="100" y="-400" width="300" height="520"/></clipPath><g clip-path="url(#${id})">${tf(`translate(214 ${6 + (1 - k) * 190}) scale(.36)`, b)}</g>`; };
 /** Milo, front. arms: 'hang' | 'shrug' | [left, right] point lists. front = drawn over the body (e.g. a prop). */
-export function miloFront({expr = 'tired', arms = 'hang', brain = null, rise = 1, head = [0, 0, -3], front = '', over = ''} = {}) {
+export function miloFront({expr = 'tired', arms = 'hang', brain = null, rise = 1, head = [0, 0, -3], front = '', over = '', under = ''} = {}) {
   const [l, r] = typeof arms === 'string' ? ARMS[arms] : arms;
   let s = shape('M-138,150 C-186,60 -140,20 -96,40 L96,40 C148,14 196,62 138,150Z', C.hoodieD, '#8f5b1c', {sx: 10, sy: -8}); // hood, behind the head
   if (brain) s += risen(brain, rise) + shape('M108,150 C112,96 160,84 208,90 C262,88 288,104 270,142 C250,196 160,206 108,176Z', C.hoodie, C.hoodieD, {sx: 12, sy: -10});
@@ -150,7 +150,7 @@ export function miloFront({expr = 'tired', arms = 'hang', brain = null, rise = 1
       + line('M-66,232 L66,232 L88,296 M-66,232 L-88,296', 6)});
   s += shape('M-112,132 C-104,104 -60,96 0,140 C60,96 104,104 112,132 C104,176 44,196 0,200 C-44,196 -104,176 -112,132Z', C.hoodie, C.hoodieD, {sx: 10, sy: -9});
   s += line('M-30,176 Q-36,206 -30,226', 7, C.shoe) + line('M32,174 Q38,226 30,254', 7, C.shoe);
-  s += (over ? '' : sleeve(l)) + sleeve(r) + front;
+  s += under + (over ? '' : sleeve(l)) + sleeve(r) + front; // under = behind the hands (a steering wheel)
   return s + tf(`translate(${head[0]} ${head[1]}) rotate(${head[2]} 0 120)`, headFront('milo', expr)) + (over ? over + sleeve(l) : ''); // over = hugged against his cheek
 }
 
@@ -162,7 +162,7 @@ const BARMS = {
   open: [[[-70, 168], [-140, 220], [-196, 168], 200], [[70, 168], [140, 220], [196, 168], -20]],
 };
 /** Brain: Milo's head, awake and combed, on a small navy suit. */
-export function brainFront({expr = 'certain', arms = 'tie', head = 0} = {}) {
+export function brainFront({expr = 'certain', arms = 'tie', head = 0, gloves = '', on = ''} = {}) { // gloves = a colour, on = worn on his face
   const [l, r] = typeof arms === 'string' ? BARMS[arms] : arms;
   let s = limb([[-34, 310], [-36, 360], [-36, 400]], 42, C.suit, C.suitD) + limb([[34, 310], [36, 360], [36, 400]], 42, C.suit, C.suitD);
   for (const k of [-1, 1]) s += tf(`translate(${k * 42} 418) scale(${k} 1)`, shape('M-24,-16 L12,-16 Q44,-8 48,14 L-26,14Z', '#5a2f2a', '#3d1d1e', {w: 7, sx: 6, sy: -5}));
@@ -170,8 +170,9 @@ export function brainFront({expr = 'certain', arms = 'tie', head = 0} = {}) {
       p('M-38,110 L0,256 L38,110Z', C.shirt, `stroke="${C.ink}" stroke-width="6"`) + line('M0,256 V330', 6) + `<circle cx="16" cy="276" r="5" fill="${C.ink}"/>`
       + p('M-78,112 L-40,112 L0,256 L-46,206 L-32,188 L-62,176Z M78,112 L40,112 L0,256 L46,206 L32,188 L62,176Z', '#3a4c89', `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`)});
   s += p('M-15,142 L15,142 L9,162 L20,222 L0,246 L-20,222 L-9,162Z', C.tie, `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`);
-  s += limb(r.slice(0, 3), 38, C.suit, C.suitD) + hand(...r[2], r[3], r[4]) + limb(l.slice(0, 3), 38, C.suit, C.suitD) + hand(...l[2], l[3], l[4]);
-  return s + tf(`rotate(${head} 0 120)`, headFront('brain', expr));
+  const H = (q) => limb(q.slice(0, 3), 38, C.suit, C.suitD) + withColours(gloves ? {skin: gloves, skinD: gloves} : {}, () => hand(...q[2], q[3], q[4]));
+  s += H(r) + H(l);
+  return s + tf(`rotate(${head} 0 120)`, headFront('brain', expr) + on);
 }
 
 /** Milo from the side, facing right. The hood hangs at the back: that's where Brain lives. */
@@ -211,12 +212,12 @@ const CAST = {
     back: () => dots([[-130, -60, 62], [130, -60, 62], [-150, 20, 50], [150, 20, 50], [-80, -140, 62], [80, -140, 62], [0, -165, 62]], C.hair),
     front: 'M-150,-2 C-168,-100 -100,-168 0,-168 C100,-168 168,-100 150,-2 Q120,-70 60,-88 Q0,-66 -60,-88 Q-120,-70 -150,-2Z'},
 };
-export function extra(who, {expr = 'stare', head = [0, 0, 0], arms = 'hang'} = {}) {
+export function extra(who, {expr = 'stare', head = [0, 0, 0], arms = 'hang', under = ''} = {}) {
   const k = CAST[who], e = typeof expr === 'string' ? EXPR[expr] : expr, [by, ba, asym] = e.brow;
   return withColours(k.pal, () => {
     const [l, r] = typeof arms === 'string' ? ARMS[arms] : arms, w = k.wide ?? 1;
     let b = limb([[-46, 320], [-48, 370], [-48, 410]], 54, C.jeans, C.jeansD) + limb([[46, 320], [48, 370], [48, 410]], 54, C.jeans, C.jeansD) + shoe(-54, 432, -1) + shoe(54, 432, 1);
-    b += shape(TORSO, k.top, k.topD, {inside: k.body ? k.body() : ''});
+    b += shape(TORSO, k.top, k.topD, {inside: k.body ? k.body() : ''}) + under;
     for (const a of [l, r]) b += limb(a, 46, k.top, k.topD) + hand(a[2][0], a[2][1], 90);
     let h = k.back ? k.back() : '';
     for (const q of [-1, 1]) h += tf(`translate(${q * 150} 24) scale(${q} 1)`, shape('M-14,-28 C14,-40 34,-20 28,6 C24,28 4,36 -14,26Z', C.skin, C.skinD, {w: 7, sx: 5, sy: -4}));
@@ -247,3 +248,15 @@ export const penDraw = (x, y, rot = 0, s = 1) => tf(`translate(${x} ${y}) rotate
 export const hush = (k, x = 14, y = 104) => { const ex = mix(176, x + 22, k), ey = mix(90, y + 26, k); return limb([[190, 74], [mix(186, 128, k), 142], [ex, ey]], 17, C.suit, C.suitD) + tf(`translate(${ex} ${ey}) rotate(${mix(-60, -112, k)}) scale(.62)`, limb([[0, 0], [24, 0], [54, -2]], 16, C.skin, C.skinD) + `<circle r="25" fill="${C.skin}" stroke="${C.ink}" stroke-width="9"/>`); };
 export const signingArm = () => penDraw(-6, 54, 24, .9) + sleeve([[250, 400], [150, 250], [26, 96]]);
 export const judgeWig = (x, y) => tf(`translate(${x} ${y})`, [-1, 1].map((q) => dots([[q * 92, 24, 24], [q * 100, 62, 22], [q * 96, 98, 18]], '#fffaf0')).join('') + shape('M-96,34 C-112,-50 112,-50 96,34 Q0,2 -96,34Z', '#fffaf0', '#cfc6cc', {w: 7, sx: 8, sy: -6}) + line('M-60,-2 q14,-14 28,0 t28,0 t28,0 t28,0', 5, '#b9aeb6'));
+
+/* ---------- episode 4: driving a bed ---------- */
+export const GLOVE = '#8a5a3c';
+export const sunglasses = (dy = 0) => tf(`translate(0 ${dy})`, line('M-150,10 L-96,8 M150,10 L96,8 M-14,14 Q0,4 14,14', 12) + [-1, 1].map((q) => tf(`translate(${q * 56} 28) scale(${q} 1)`, shape('M-46,-34 L48,-38 Q58,-10 44,22 Q24,42 -10,38 Q-44,30 -46,-34Z', '#3b3150', '#241b33', {w: 8, sx: 8, sy: -8}))).join('') + line('M-86,8 L-64,40 M26,8 L48,40', 7, '#8f87b0'));
+const egg = (press, s = 1) => tf(`scale(${s})`, p('M-54,-6 C-60,-46 -18,-44 0,-52 C28,-60 60,-34 52,-4 C66,26 30,50 2,44 C-26,58 -62,30 -54,-6Z', C.white, `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`)) + `<circle r="${24 + press * 6}" cy="${press * 3}" fill="#ffb02e" stroke="${C.ink}" stroke-width="6"/><circle cx="-8" cy="-9" r="6" fill="#fff0b8"/>`;
+/** A dinner plate for a steering wheel. The egg is the horn. */
+export const plateWheel = (x, y, rot = 0, press = 0) => tf(`translate(${x} ${y}) rotate(${rot}) scale(${1 + press * .05} ${1 - press * .06})`, `<circle r="112" cx="-3" cy="4" fill="${C.ink}"/><circle r="110" fill="#f4ead6" stroke="${C.ink}" stroke-width="8"/><circle r="94" fill="none" stroke="#5b7fb5" stroke-width="10" stroke-dasharray="26 12"/><circle r="76" fill="#fffaf0" stroke="#cdbda6" stroke-width="5"/>` + egg(press));
+export const panWheel = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, line('M70,70 L176,150', 40) + line('M70,70 L176,150', 26, '#8a5a3c') + `<circle r="108" cx="-3" cy="4" fill="${C.ink}"/><circle r="106" fill="#4a4458" stroke="${C.ink}" stroke-width="8"/><circle r="84" fill="#332d42" stroke="#6b6488" stroke-width="5"/>` + egg(0, .95));
+/** A necktie worn as a seat belt. */
+export const tieBelt = () => { const d = 'M-104,128 L-62,112 L112,296 L82,330Z'; return shape(d, C.tie, '#962a28', {w: 7, sx: 5, sy: -5, inside: line('M-84,154 L-40,132 M-40,200 L4,178 M4,246 L48,224 M48,292 L92,270', 9, '#f4ead6')}); };
+/** Brain's gloved hand, reaching across to the horn. In Milo's space. */
+export const reachHorn = (k, x, y) => { const ex = mix(190, x, k), ey = mix(150, y, k); return limb([[204, 128], [mix(196, 120, k), mix(170, 150, k)], [ex, ey]], 17, C.suit, C.suitD) + `<circle cx="${ex}" cy="${ey}" r="15" fill="${GLOVE}" stroke="${C.ink}" stroke-width="6"/>`; };

@@ -65,10 +65,10 @@ const CAMS: [number, number, Cam][] = [
   [0, 0, OPEN], // the message and his face, from the very first frame
   [Z.milo1 - .3, Z.milo1 + .1, c(.12, 1.34, 0, 3.0, .02, .06)],
   cut(E.freeze, c(.2, 1.42, 0, 3.9, 0, .06)), cut(A.brain1 - .08, LAW(SEAT, SIT, 0)), cut(A.milo2 - .08, c(SEAT + .2, 1.38, 0, 2.3, -.03, .03)), cut(A.brain2 - .06, LAW(SEAT, SIT, 0)),
-  cut(E.unfreeze, c(.12, 1.5, 0, 3.8, 0, .1)), cut(A.grandma1 - .1, c(GX, 1.38, 0, 3.3, 0, .06)), cut(A.milo3 - .1, c(SEAT, 1.6, 0, 2.9, 0, .08)),
-  cut(E.party, c(HX, 1.42, 0, 4.2, 0, .08)), cut(E.chair, c(SEAT - .16, 1.38, 0, 2.8, 0, .06)), cut(A.gus2 - .1, c(HX - .02, 1.4, 0, 2.5, 0, .05)),
+  cut(E.unfreeze, c(.12, 1.5, 0, 3.8, 0, .1)), cut(A.grandma1 - .1, c(GX, 1.38, 0, 3.3, 0, .06)), cut(A.milo3 - .1, c(SEAT, 1.36, 0, 2.9, 0, .06)),
+  cut(E.party, c(HX, 1.42, 0, 4.2, 0, .08)), cut(E.chair, c(SEAT - .16, 1.38, 0, 2.8, 0, .06)), cut(A.gus2 - .1, c(HX - .02, 1.09, 0, 2.5, 0, .05)),
   cut(E.pic, c(HX, 1.04, PIC[1], 3.55, 0, .3)), cut(E.door, c(DX + .02, 1.12, -1.6, 3.0, 0, .05)), cut(E.freeze2, c(PIC[0] + .14, 1.06, PIC[1], 2.5, 0, .05)), cut(A.brain4 - .1, LAW(PIC[0], -.04, PIC[1])),
-  cut(A.milo5 - .1, c(PIC[0] + .06, 1.1, PIC[1], 2.25, .02, .03)), cut(A.denise2 - .14, c(DX + .02, 1.08, -1.6, 2.7, 0, .05)), cut(E.pop, c(PIC[0] + .18, 1.12, PIC[1], 2.5, -.03, .03)),
+  cut(A.milo5 - .1, c(PIC[0] + .06, 1.1, PIC[1], 2.25, .02, .03)), cut(A.denise2 - .14, c(DX + .02, 1.08, -1.6, 2.7, 0, .05)), cut(E.pop, c(PIC[0] + .18, 1.18, PIC[1], 2.5, -.03, .03)),
   cut(E.sit, c(.04, 1.4, 0, 3.9, 0, .08)), cut(E.crack, c(DX + .12, 1.05, -1.6, 2.5, .05, .04)), cut(E.tail, OPEN),
 ];
 function camera(t: number): Cam {
@@ -91,7 +91,7 @@ export function createScene(canvas: HTMLCanvasElement) {
   scene.add(milo.pivot, gus.pivot, grandma.pivot, teen.pivot, office.pivot); boss.root.add(denise.pivot); main.root.add(cake.pivot);
   // confetti: every piece has its own path, so any frame can be drawn on its own
   const bits = Array.from({length: 90}, (_, n) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.034, .055), new THREE.MeshBasicMaterial({color: ['#ffd23f', '#f28aa5', '#4fa6b8', '#cf3a2f', '#fffaf0'][n % 5], side: THREE.DoubleSide})); scene.add(m); return m; });
-  const confetti = (from: number, t: number, x: number, z: number) => bits.forEach((m, n) => { const u = t - from; m.visible = u > 0 && u < 6; if (!m.visible) return; const r = (k: number) => hash(n * 7.3 + k), out = 1 - Math.exp(-u * 3.2); m.position.set(x + r(1) * 1.15 * out + .05 * Math.sin(u * 3 + n), 1.2 + (1.5 + .75 * r(2)) * out - (.34 + .12 * r(3)) * u * u * .5 - .16 * u, z + r(4) * .7 * out - .1); m.rotation.set(u * (4 + 3 * r(5)), u * (3 + 3 * r(6)), n); if (m.position.y < .01) m.visible = false; });
+  const confetti = (from: number, t: number, x: number, z: number) => bits.forEach((m, n) => { const u = t - from; m.visible = u > 0 && u < 6; if (!m.visible) return; const r = (k: number) => hash(n * 7.3 + k), out = 1 - Math.exp(-u * 3.2); m.position.set(x + r(1) * 1.15 * out + .05 * Math.sin(u * 3 + n), 1.2 + (1.5 + .75 * r(2)) * out - (.34 + .12 * r(3)) * u * u * .5 - .16 * u, z + r(4) * .5 * out - .1); m.rotation.set(u * (4 + 3 * r(5)), u * (3 + 3 * r(6)), n); if (m.position.y < .01) m.visible = false; });
   const cam = new THREE.PerspectiveCamera(40, W / H, .05, 60);
 
   const L = (a: number[][], b: number[][], k: number) => a.map((p, i) => p.map((v, j) => Math.round(lerp(v, b[i][j], k) * 10) / 10));
@@ -170,7 +170,7 @@ export function createScene(canvas: HTMLCanvasElement) {
       await teen.draw(extra('teen', {expr: blink(mood([12, 0]), w, 41), arms: HANDS(2), on: wet(2), head: [noise(w, 72) * 3, 0, 4]} as never), 2.4); teen.pivot.position.set(HX + (back ? -.98 : -.62), .04 + cheer(2), -.6);
       await office.draw(extra('office', {expr: blink(mood([-6, 4]), w, 43), arms: HANDS(3), on: wet(6), head: [noise(w, 73) * 3, 0, -3]} as never), 2.4); office.pivot.position.set(HX + (back ? .98 : .1), back ? .06 : .34 + cheer(3), -.95);
     }
-    confetti(t >= E.pop ? E.pop : E.party, world, place === HX ? HX : -99, onStage ? PIC[1] - .75 : 0);
+    confetti(t >= E.pop ? E.pop : E.party, world, place === HX ? HX : -99, onStage ? PIC[1] - .75 : t >= E.chair ? -.6 : 0);
     if (place === DX) { // ---- the boss and her door
       const vd = loud('denise', t), late = t >= E.crack, open = late ? 1.02 * Math.min(1.05, spring(t, E.crack, .9, 7)) : t >= E.slam ? 1.85 * (1 - cl((t - E.slam) / .1) ** 2) : t < E.freeze2 ? lerp(.9, 1.85, seg(t, E.door - .1, E.door + .3)) : 1.85;
       boss.door.rotation.y = -Math.max(0, open);

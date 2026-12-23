@@ -162,7 +162,7 @@ const BARMS = {
   open: [[[-70, 168], [-140, 220], [-196, 168], 200], [[70, 168], [140, 220], [196, 168], -20]],
 };
 /** Brain: Milo's head, awake and combed, on a small navy suit. */
-export function brainFront({expr = 'certain', arms = 'tie', head = 0, gloves = '', on = ''} = {}) { // gloves = a colour, on = worn on his face
+export function brainFront({expr = 'certain', arms = 'tie', head = 0, gloves = '', on = '', coat = '', over = ''} = {}) { // gloves = a colour, on = worn on his face, coat = over the suit, over = in front of his hands
   const [l, r] = typeof arms === 'string' ? BARMS[arms] : arms;
   let s = limb([[-34, 310], [-36, 360], [-36, 400]], 42, C.suit, C.suitD) + limb([[34, 310], [36, 360], [36, 400]], 42, C.suit, C.suitD);
   for (const k of [-1, 1]) s += tf(`translate(${k * 42} 418) scale(${k} 1)`, shape('M-24,-16 L12,-16 Q44,-8 48,14 L-26,14Z', '#5a2f2a', '#3d1d1e', {w: 7, sx: 6, sy: -5}));
@@ -171,8 +171,8 @@ export function brainFront({expr = 'certain', arms = 'tie', head = 0, gloves = '
       + p('M-78,112 L-40,112 L0,256 L-46,206 L-32,188 L-62,176Z M78,112 L40,112 L0,256 L46,206 L32,188 L62,176Z', '#3a4c89', `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`)});
   s += p('M-15,142 L15,142 L9,162 L20,222 L0,246 L-20,222 L-9,162Z', C.tie, `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`);
   const H = (q) => limb(q.slice(0, 3), 38, C.suit, C.suitD) + withColours(gloves ? {skin: gloves, skinD: gloves} : {}, () => hand(...q[2], q[3], q[4]));
-  s += H(r) + H(l);
-  return s + tf(`rotate(${head} 0 120)`, headFront('brain', expr) + on);
+  s += coat + H(r) + H(l);
+  return s + tf(`rotate(${head} 0 120)`, headFront('brain', expr) + on) + over;
 }
 
 /** Milo from the side, facing right. The hood hangs at the back: that's where Brain lives. */
@@ -304,3 +304,25 @@ export const sorryCake = (x, y, rot = 0, s = 1) => tf(`translate(${x} ${y}) rota
   + [-120, 0, 120].map((q) => line(`M${q},-214 V-262`, 15) + line(`M${q},-214 V-262`, 7, '#4fa6b8') + p(`M${q},-300 Q${q + 16},-276 ${q},-266 Q${q - 16},-276 ${q},-300Z`, '#ffd23f', `stroke="${C.ink}" stroke-width="5"`)).join(''));
 /** The chair he will miss. */
 export const chairBack = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, line('M0,120 V230', 34) + line('M0,120 V230', 20, '#8f87b0') + shape('M-92,-104 Q0,-130 92,-104 L84,124 Q0,144 -84,124Z', '#4f86c6', '#38639a', {w: 9, sx: 11, sy: -8, inside: line('M-44,-64 Q0,-76 44,-64 M-42,-24 Q0,-36 42,-24', 7, '#38639a')}));
+
+/* ---------- episode 8: the investigation ---------- */
+export const TAN = {suit: '#c49a62', suitD: '#94703f'}; // draw Brain inside withColours(TAN, ...) so the sleeves match the coat
+/** Goes in `coat`: a detective's coat, buttoned all the way, collar up. */
+export const detectiveCoat = () => shape('M-74,114 C-102,136 -98,250 -96,330 Q0,344 96,330 C98,250 102,136 74,114Z', '#c49a62', '#94703f', {inside: line('M4,190 V340', 6) + p('M-110,252 H110 V282 H-110Z', '#8a5a3c', `stroke="${C.ink}" stroke-width="6"`) + [-34, 40].map((x) => [214, 312].map((y) => `<circle cx="${x}" cy="${y}" r="7" fill="${C.ink}"/>`).join('')).join('')})
+  + `<rect x="-20" y="246" width="44" height="42" rx="6" fill="none" stroke="${C.ink}" stroke-width="16"/><rect x="-20" y="246" width="44" height="42" rx="6" fill="none" stroke="#ffd23f" stroke-width="7"/>`
+  + p('M-34,118 L4,196 L38,118Z', C.shirt, `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`) + p('M-9,136 L15,136 L10,172 L3,186 L-4,172Z', C.tie, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`)
+  + p('M-104,96 L-34,122 L4,204 L-52,212 L-40,184 L-86,166Z M104,96 L38,122 L4,204 L58,212 L44,184 L86,166Z', '#d9b47c', `stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"`);
+export const detectiveHat = () => shape('M-128,-86 C-130,-214 130,-214 128,-86 Q0,-124 -128,-86Z', '#c49a62', '#94703f', {w: 9, sx: 11, sy: -8, inside: line('M-70,-210 V-60 M-10,-220 V-60 M52,-214 V-60 M-140,-140 H140', 6, '#a37c49')})
+  + shape('M-132,-92 Q-196,-78 -186,-50 Q-90,-92 0,-94 Q90,-92 186,-50 Q196,-78 132,-92 Q0,-136 -132,-92Z', '#b58a52', '#8a6636', {w: 9, sx: 5, sy: -5}) + line('M-22,-190 Q0,-212 22,-190', 16, '#8a5a3c');
+/** (x, y) = the middle of the lens. */
+export const magnifier = (x, y, rot = 0, s = 1) => tf(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, line('M0,76 V158', 30) + line('M0,84 V156', 17, '#8a5a3c') + `<circle r="66" fill="#dff4fa" fill-opacity=".28" stroke="${C.ink}" stroke-width="24"/><circle r="66" fill="none" stroke="#ffd23f" stroke-width="11"/>` + line('M-40,-22 Q-30,-42 -10,-48', 8, '#fffaf0'));
+export const marker = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, shape('M-15,-70 L15,-70 L15,36 L-15,36Z', C.tie, '#962a28', {w: 7, sx: 5, sy: -4}) + p('M-9,-70 L-5,-96 L5,-96 L9,-70Z', '#7a1f1c', `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`));
+const yarn = (d, w = 9) => line(d, w + 8) + line(d, w, '#e23b2e');
+export const courierCap = () => shape('M-134,-70 C-140,-218 140,-218 134,-70 Q0,-112 -134,-70Z', '#4d6584', '#384b68', {w: 9, sx: 10, sy: -7}) + shape('M-138,-74 Q0,-122 138,-74 Q150,-42 112,-46 Q0,-82 -112,-46 Q-150,-42 -138,-74Z', '#384b68', '#26344a', {w: 9, sx: 5, sy: -4}) + `<circle cx="0" cy="-138" r="27" fill="#ffd23f" stroke="${C.ink}" stroke-width="7"/>` + line('M-12,-146 q12,-12 22,0 q-6,14 -20,10 q-6,12 14,10', 6, '#cf3a2f');
+/** Denise's delivery, held in front of her. (x, y) = middle of the front. */
+export const stringBox = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, [[-76, -84, 44], [66, -86, 46], [-6, -104, 50]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#e23b2e" stroke="${C.ink}" stroke-width="8"/>` + line(`M${a - r * .7},${b - r * .3} Q${a},${b - r * .9} ${a + r * .8},${b} M${a - r * .8},${b + r * .2} Q${a},${b - r * .4} ${a + r * .7},${b + r * .4} M${a - r * .2},${b - r * .9} Q${a + r * .4},${b} ${a},${b + r * .8}`, 5, '#a02219')).join('')
+  + yarn('M96,-70 C150,-60 120,10 158,20 C186,30 160,70 176,92') + shape('M-138,-74 L138,-74 L126,84 L-126,84Z', '#d9a865', '#b07e44', {w: 9, sx: 10, sy: -8}) + p('M-104,-46 H104 V50 H-104Z', '#fffaf0', `stroke="${C.ink}" stroke-width="6"`) + `<text y="24" font-family="Archivo Black, Arial Black, Arial" font-weight="900" font-size="50" text-anchor="middle" fill="${C.tie}">STRING</text>`
+  + [-1, 1].map((q) => `<circle cx="${q * 134}" cy="26" r="25" fill="${C.skin}" stroke="${C.ink}" stroke-width="7"/>`).join(''));
+/** He helped. `front` goes round his body, `on` round his head. */
+export const tangleBody = () => yarn('M-150,168 C-80,214 60,150 152,206') + yarn('M-146,250 C-60,206 70,300 150,244') + yarn('M-138,204 C-40,290 40,190 146,292') + yarn('M-30,226 C-60,280 20,320 40,262 C52,220 -14,214 -10,262');
+export const tangleHead = () => yarn('M-160,-62 C-70,-128 70,-40 158,-88') + yarn('M-152,-24 C-120,-70 -40,-86 0,-94 C60,-104 120,-60 154,-8') + yarn('M60,-176 C100,-196 130,-150 96,-134 C64,-124 48,-168 84,-190');

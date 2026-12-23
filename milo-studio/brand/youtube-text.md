@@ -153,3 +153,26 @@ quick call, boss text, boss says quick call, when your boss texts you, am i gett
 
 **Pinned comment:**
 Check his desk in the very first second. How many quick calls has he had?
+
+# Episode 8
+
+**Title:** When they saw your message and didn't reply
+
+**Backup titles:**
+- POV: they left you on seen for one minute
+- My brain when someone replies "Hey." with a period
+
+**Description:**
+"He hates us." "It's been one minute." Milo's friend saw the message and said nothing, so Milo's brain has opened an investigation.
+
+What is the longest you have waited before panicking?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+left on seen, left on read, seen and no reply, when they don't text back, texting anxiety, overthinking a text, replying with a period, waiting for a reply, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, awkward moments, texting humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Look at the wall behind Milo in the very first second. This is not his first investigation.

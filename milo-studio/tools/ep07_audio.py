@@ -3,10 +3,10 @@ import os, sys, json, subprocess, numpy as np, soundfile as sf
 V = sys.argv[1]; R = 48000; FPS = 30
 SCRIPT = [  # id, gap after the previous line (negative = talks over it), words
     ('brain1', .08, "He's following us."), ('milo1', .12, 'We just said bye.'),
-    ('brain2', .62, "So we can't be here."), ('milo2', .14, 'What do I do?'), ('brain3', .12, 'Tie your shoe. Forever.'),
-    ('gus1', .62, 'Take your time.'), ('milo3', .3, "He's waiting!"), ('brain4', .14, 'Be a plant.'),
-    ('milo4', .86, "It's working."), ('denise1', .66, "Plants don't wear shoes."), ('brain5', .2, 'Lose the shoes.'),
-    ('gus2', 2.5, 'I think Milo hates me.'), ('milo5', .62, "He's sad!"), ('brain6', .12, "Plants don't care."),
+    ('brain2', .5, "So we can't be here."), ('milo2', .14, 'What do I do?'), ('brain3', .12, 'Tie your shoe. Forever.'),
+    ('gus1', .46, 'Take your time.'), ('milo3', .22, "He's waiting!"), ('brain4', .14, 'Be a plant.'),
+    ('milo4', .72, "It's working."), ('denise1', .56, "Plants don't wear shoes."), ('brain5', .2, 'Lose the shoes.'),
+    ('gus2', 2.35, 'I think Milo hates me.'), ('milo5', .5, "He's sad!"), ('brain6', .12, "Plants don't care."),
     ('milo6', .5, 'Gus! Hi!'), ('gus3', .18, 'Milo! Okay, bye!'), ('milo7', .1, 'Bye!')]  # then they both turn the same way, which is frame 0
 voice = {}; at = {}; end = {}; t = 0
 for i, gap, _ in SCRIPT:
@@ -18,7 +18,7 @@ E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 18 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]; HUSH = (E['pic'], E['sit'])  # HUSH: only the music stops
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)
 def add(x, at, g=1.0):
-    i = int(at * R); x = x[max(0, -i):]; i = max(0, i); x = x[:max(0, N - i)]; mix[i:i + len(x)] += x * g
+    i = int(at * R); x = x[max(0, -i):]; i = max(0, i); over = x[max(0, N - i):][:R]; x = x[:max(0, N - i)]; mix[i:i + len(x)] += x * g; mix[:len(over)] += over * g  # what runs past the end rings on at the start: the video loops
 def env(n, a=.004, d=.2): t = np.arange(n) / R; return np.minimum(1, t / a) * np.exp(-t / d)
 def lowpass(x, fc):
     X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / R); return np.fft.irfft(X / (1 + (f / fc) ** 4), len(x))

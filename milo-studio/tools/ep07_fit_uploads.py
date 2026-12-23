@@ -8,18 +8,19 @@ def join(name, parts, gap=.07):  # one line that was recorded in pieces: [(take,
     for t, a, b in parts:
         x, r = sf.read(f'{D}/{t}.wav'); x = x[int(a * r):int(b * r)].copy(); n = int(.006 * r); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); out += [x, np.zeros(int(gap * r))]
     sf.write(f'{D}/{name}.wav', np.concatenate(out[:-1]), r)
-join('vroom', [('t3', 0, .59), ('t4', 0, .58)], .1); join('wait', [('t6', 0, .55), ('t7', 0, 1.04)], .08); join('okay', [('t17', 0, .43), ('t18', 0, .64)], .12)
+join('tie', [('t10', 0, .94), ('t11', .1, 1.0)], .2); join('okay', [('t18', 0, 1.02), ('t19', 0, 1.28)], .06)
 PICK = {  # one recording holds everyone, in the order Milo, Brain, Denise, Gus: t1 .. t19
- 'gus1': ('t13', 0, .67, 1.0, [.02, .22, .38]), 'milo1': ('t1', 0, 1.04, 1.0, [.16, .36, .5]),
- 'milo2': ('t2', 0, 1.19, 1.0, [.02, .22, .5, .62]), 'brain1': ('t8', 0, 1.28, 1.0, [.12, .26, .54, .76]),
- 'gus2': ('t14', 0, 1.13, .85, [.02, .12, .28, .46]), 'brain2': ('t9', 0, 1.16, 1.0, [.04, .26, .44]), 'milo3': ('vroom', 0, 1.27, .95, [.08, .71, .87]), 'gus3': ('t15', 0, 1.05, 1.0, [.04, .22, .32, .66]),
- 'brain3': ('t10', 0, 1.23, .92, [.06, .46, .62]), 'gus4': ('t16', 0, 1.09, 1.0, [.04, .24, .36, .44]), 'milo4': ('t5', 0, .73, .9, [.04]), 'gus5': ('okay', 0, 1.19, 1.0, [.02, .59, .77]),
- 'brain4': ('t11', 0, 1.1, 1.0, [.08, .36, .64]), 'milo5': ('wait', 0, 1.67, 1.05, [.1, .73, 1.05, 1.17]), 'gus6': ('t19', 0, 1.1, 1.0, [.2, .42, .58]), 'denise1': ('t12', 0, 1.96, 1.05, [.8, 1.32])}
+ 'brain1': ('t8', 0, 1.3, 1.0, [.16, .42, .86]), 'milo1': ('t1', .3, 1.6, 1.0, [.36, .56, .76, .98]),
+ 'brain2': ('t9', 0, 1.45, 1.0, [.18, .38, .48, .78, 1.0]), 'milo2': ('t2', 0, 1.6, 1.05, [.14, .48, .78, .94]), 'brain3': ('tie', 0, 2.04, .88, [.1, .3, .42, 1.26]),
+ 'gus1': ('t16', 0, .9, .92, [.1, .34, .46]), 'milo3': ('t3', 0, 1.2, 1.0, [.12, .44]), 'brain4': ('t12', 0, 1.2, 1.0, [.22, .44, .52]),
+ 'milo4': ('t4', .1, 1.4, 1.0, [.14, .72]), 'denise1': ('t15', 0, 1.55, .95, [.1, .46, .7, .92]), 'brain5': ('t13', 0, 1.3, 1.0, [.22, .5, .62]),
+ 'gus2': ('t17', 0, 2.2, 1.0, [.12, .86, 1.08, 1.4, 1.76]), 'milo5': ('t5', 0, 1.2, 1.0, [.18, .44]), 'brain6': ('t14', 0, 1.45, 1.0, [.08, .48, .78]),
+ 'milo6': ('t6', 0, 1.6, 1.05, [.3, .98]), 'gus3': ('okay', 0, 2.36, 1.05, [.26, 1.16, 1.84]), 'milo7': ('t7', .5, 1.3, 1.0, [.6])}
 words = {}
 for i, (take, a, b, tempo, ws) in PICK.items():
     x, r = sf.read(f'{D}/{take}.wav'); h = r // 100; x = x[int(a * r):int(b * r)]  # cut the breathy silence at both ends
     e = np.array([np.sqrt((x[k:k + h] ** 2).mean()) for k in range(0, len(x), h)]); on = np.nonzero(e > e.max() * .07)[0]
-    b = min(b, a + on[-1] / 100 + .05); a = max(a, a + on[0] / 100 - .02); tempo *= 1.18
+    b = min(b, a + on[-1] / 100 + .05); a = max(a, a + on[0] / 100 - .02); tempo *= 1.24
     p = 1.1 if i.startswith('brain') else 1  # Brain is small, so his voice sits a little higher
     d = (b - a) / tempo
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{D}/{take}.wav', '-af', f'atrim={a}:{b},asetpts=PTS-STARTPTS,asetrate={48000 * p},aresample=48000,atempo={tempo / p},afade=t=out:st={d - .05:.3f}:d=0.05', '-ac', '1', f'audio/ep07/{i}.flac'], check=True)

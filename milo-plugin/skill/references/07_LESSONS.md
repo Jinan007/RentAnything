@@ -1,4 +1,6 @@
-# Lessons from episode 1
+# Lessons
+
+Every one of these went wrong once. Read them before you call anything finished.
 
 | Problem | Fix |
 |---|---|
@@ -15,11 +17,6 @@
 | Freeze boom came late | Place build-ups by their end |
 | Card reader hid the library card | Hide props that block a prop shot |
 | Camera left Denise mid-sentence | Camera events start after the line |
-
-# Lessons from episode 2
-
-| Problem | Fix |
-|---|---|
 | Hug hid the second person | Stand them further apart than feels right and pull the camera back |
 | Neighbours' hair filled Brain's close-ups | Hide everyone but Milo and Brain in those shots |
 | Grandma poked into the riding shot | Hide the street cast while the camera follows the bus |
@@ -30,12 +27,7 @@
 | Milo's tilted head hid Brain mid-line | Straighten Milo before Brain speaks |
 | Text sign stayed on over the next shot | End signs before the cut |
 | "Eric" on the voice sheet gave a different Eric | Write the full voice name, not only the first name |
-| ElevenLabs connection failed | The user records one file with all characters in script order and long pauses; `split_takes.py` cuts it. Check words with speech-to-text and each voice against episode 1 |
-
-# Lessons from episode 3
-
-| Problem | Fix |
-|---|---|
+| ElevenLabs connection failed | The user records one file with all characters in script order and long pauses; `split_takes.py` cuts it. Check words with speech-to-text and each voice against `voice_refs/` |
 | Pillow poked through Milo's face | Puffy shapes go well behind the flat characters |
 | Caption covered EVERY SATURDAY, the picture people share | Lay out the text so it ends above the caption line, then move the camera down |
 | "FINE. FIVE" / "MINUTES." | New caption after every sentence; long sentences split into equal halves |
@@ -44,11 +36,6 @@
 | Signature read "Mils", then "Mile" | Read every drawn word in a large frame |
 | Two extra sounds at the end of the recording | Compare the pieces with the script and leave out what isn't in it |
 | A whole courtroom scene stayed interesting | Give the background its own small reactions: the sock jury looks, then gasps |
-
-# Lessons from episode 4
-
-| Problem | Fix |
-|---|---|
 | "I don't hear traffic" became unclear in the mix | The speed-up did it, not the music or the phone effect. Slow that one line (`PICK`) and take the time from the pause after it |
 | The small picture of Gus hid the TREE sign | Put overlays where nothing important passes |
 | Milo's fake grin was cut off by the freeze | Hold a reaction about a third of a second before the world stops |
@@ -57,11 +44,6 @@
 | The candle blocked Denise's mouth | Props go beside a face, never in front |
 | Engine wobble looked like flicker in close-ups | Make shaking smaller as the camera gets closer |
 | The twist needed to be fair | Hide a clue early: Gus has a headboard and pillow behind him on the call |
-
-# Lessons from episode 5
-
-| Problem | Fix |
-|---|---|
 | ElevenLabs' word times were later than the real speech, and some lines opened with breath | Measure the real start of each line and cut the breath |
 | First timing came to 27.9 s | Shorten the pauses between and inside lines before animating |
 | Milo's arm went through Denise's face on "Finally" | Lower the reaching arm and swap the pose before she speaks |
@@ -71,22 +53,28 @@
 | A noodle was left on Denise's chin | Remove a prop a moment before its move ends |
 | Freeze blue spilled into the last shot | End the freeze earlier than the next line |
 | Room sound could click at the loop | Crossfade it, and measure the join |
-
-# Lessons from episode 6
-
-| Problem | Fix |
-|---|---|
 | The SORRY slice, the hidden clue, was out of frame at the start | Check the clue in frame 0 first |
 | A low wall hid Denise in her doorway | Drop furniture that crosses a doorway shot |
 | The plant blocked Brain, the hugged chair could barely be seen | Move props out to the side, and make a hugged prop big |
 | Captions covered the cake, MY LIFE and Gus's mouth | Aim the camera so they land on plain colour, and raise the lettering on the prop |
 | Three of those only showed in the finished file | Look through the whole video before delivering, then render again |
 | Falling back into the chair hid the cake | He drops in at the desk instead, so the cake is in view for "Whose cake is that?" Tell the user about any change to the approved script |
+| Photos on the board were invisible | They sat inside the cork. Put every item clearly in front of its board, then look at a frame |
+| Red string ran across the faces in the photos | Run string behind the photos, from pin to pin |
+| Title card and name plates were cut at the edge | Smaller lettering, or move the camera until the whole word shows, at the start and the end of the move |
+| The phone was half out of frame in three shots | If the phone is the joke, the whole screen stays in frame |
+| A blank phone while Milo typed | Show the words in the typing box, with a send button |
+| Caption sat on "Seen" | Aim the camera lower so the caption lands below the message |
+| The string round Milo vanished one shot early | A costume stays on until the scene changes |
+| "What did you send?" was misheard | Another take of the same line and a slightly longer gap fixed it; more volume did not |
+| The twist needed one look | Mirror the opening: same phone, same words, same board, another person |
 
-## Still open
-- Approved ding and grocery thuds could be swapped for recorded-style ones.
-- Episode 2: the user listened to Brain and chose to keep that voice, Eric - Vivid & Natural.
-- Episode 3: the user approved it. Its alarm, gavel, briefcase, paper and pen sounds are code-made and can be swapped.
-- Episode 4: the user approved it. Its sounds are code-made and can be swapped.
-- Episodes 5 and 6: the user approved both. Most of the sounds in 6 are code-made and can be swapped.
-- As far as we know no episode is published yet, so nothing here is proven by viewer numbers. After posting, compare viewed against swiped away, average percentage viewed, and subscribers per 1,000 views, and add what they show.
+## Feedback the user has given, always follow it
+- Natural acting and fast pacing. Cut pauses before anything else.
+- Captions and props never cover a face, a mouth, hands that act, or words in the picture.
+- No accidental flashes.
+- Write full voice names.
+- The user makes the voices unless they ask you to.
+
+## Not proven yet
+Nothing here is proven by viewer numbers. After posting, compare viewed against swiped away, average percentage viewed, and subscribers per 1,000 views, and add what they show.

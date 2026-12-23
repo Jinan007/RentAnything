@@ -10,16 +10,14 @@
 | Gus (`gus`) | Tom - Australian Bloke for Conversations and Books | `DYkrAHD8iwork3YSUBbs` | [casually] [suspicious] [flat], warm underneath; [sobbing] works too |
 | Stranger (`her`) | Jessica was suggested; the user made the recording | `cgSgspJ2msm6clMCkdW9` | [excited] [calling out from far away] |
 
-**Brain's voice is locked: Eric - Vivid & Natural.** The user chose it in episode 2. ElevenLabs has many voices called Eric, so always write the full name on the voice sheet. Episode 1 used a different one, "Eric - Smooth, Trustworthy"; don't go back to it. The voice is listed under Spanish: when searching the library, clear the language filter.
+**Brain's voice is locked: Eric - Vivid & Natural.** ElevenLabs has many voices called Eric, so always write the full name on the voice sheet. Never use "Eric - Smooth, Trustworthy". The voice is listed under Spanish: when searching the library, clear the language filter.
 
 Every voice can be heard in `studio/audio/voice_refs/` (Brain before the pitch change). Match new recordings to those files.
-
-**Episodes 5 and 6** used exactly these voices and IDs, made through the ElevenLabs connection. **Episodes 3 and 4** used one take of each voice. Milo, Brain and Denise all measured closest to their own samples.
 
 Check that a voice still exists before using it. IDs come from the ElevenLabs voice list, never from a guess.
 
 ## Default way of working: the user makes the voices
-**You give the speakers and the script. The user generates them in ElevenLabs and uploads the MP3s here. You build the video from those files.** Do this for every episode without asking. Use an ElevenLabs connection yourself only if the user asks for that (see "When the user asks you to make them").
+**You give the speakers and the script. The user generates them in ElevenLabs and uploads the MP3s here. You build the video from those files.** Do this every time without asking. Use an ElevenLabs connection yourself only if the user asks for that (see "When the user asks you to make them").
 
 **1. After the script is approved, send a voice sheet.** One block per character, in this layout, ready to copy:
 
@@ -52,24 +50,25 @@ Rules for the sheet:
 7. Run speech-to-text over the finished mix if you can.
 
 ## When the user asks you to make them
-This worked for episodes 5 and 6.
+This has worked several times with exactly the voices above.
 1. Check the account's remaining credits first and tell the user. An episode took about 1,700-2,100. Several ElevenLabs connections may be listed; use the one that answers and has credits.
 2. Use the voices and IDs above with `eleven_v4`. Send one script per character, exactly like the voice sheet: directions in [brackets], `[long pause]` between lines. Three takes of Milo and Brain, two of Denise and Gus, one of Grandma was enough.
 3. Every retry costs again. Never repeat a call just because it is slow: check its status.
 4. Download every take as `milo_a.mp3`, `milo_b.mp3` and so on, and save ElevenLabs' word times in `words.json` beside them: `{"milo_a": [["Quick", start, end], ...]}`.
-5. Check the words with speech-to-text, pick the liveliest clear take of each line, and fill in `PICK`, `SAY` and `HEARD` in `tools/ep06_fit_voices.py` (copied to your episode).
+5. Check the words with speech-to-text, pick the liveliest clear take of each line, and fill in `PICK`, `SAY` and `HEARD` in `tools/epNN_fit_voices.py` (from the bistro, office or detective template).
 6. **Don't trust the given word times for the start of a line:** they run late, and takes often open with a breath. Measure the real start, then cut breaths and gaps inside a line with `HEARD`.
-7. Send only the lines and voice settings. No names, channel details or personal information.
-8. Never buy credits or change a plan without a clear yes.
+7. If one line is misheard, first try the same line from another take, then a slightly longer gap before it. Making it louder did not help.
+8. Send only the lines and voice settings. No names, channel details or personal information.
+9. Never buy credits or change a plan without a clear yes.
 
-**Two kinds of fit script:** `ep02` to `ep04` cut files the user uploaded. `ep05` and `ep06` need the word times from the connection. `new_episode.sh` gives you both when you copy 05 or 06: use `epNN_fit_uploads.py` for uploaded files.
+**Two kinds of fit script:** `shop`, `street`, `courtroom` and `bedcar` cut files the user uploaded. `bistro`, `office` and `detective` need the word times from the connection. `new_episode.sh` gives you both when you copy one of those three: use `epNN_fit_uploads.py` for uploaded files.
 
-**Cost:** about 1 credit per letter per take, sound effects 10 credits per second. Episode 1 took 1,476 credits, episode 6 took 1,718.
+**Cost:** about 1 credit per letter per take, sound effects 10 credits per second. A whole episode takes about 1,500-2,100, so a free month of 10,000 is about five.
 **Licence:** ElevenLabs' free plan is for non-commercial use only. The voices and effects bundled here were made on the free plan. Tell the user before they publish on a channel that earns money.
-**No account, or voices not ready?** `python3 tools/draft_voices.py <model dir> 05` makes free robot stand-ins for every line in that episode's `SCRIPT`, so the picture can be built first. Real voices run slower: episode 2 grew from 22.6 to 27.3 s and had to be tightened to 25.5. Never deliver stand-ins as the finished episode.
+**No account, or voices not ready?** `python3 tools/draft_voices.py <model dir> NN` makes free robot stand-ins for every line in that episode's `SCRIPT`, so the picture can be built first. Real voices run slower, by up to 5 seconds, so tighten the gaps again. Never deliver stand-ins as the finished episode.
 
-## Sounds in episode 1
-| ElevenLabs (`audio/ep01/sfx_*.mp3`) | Prompt idea |
+## Sounds in the shop template
+| ElevenLabs (`audio/shop/sfx_*.mp3`) | Prompt idea |
 |---|---|
 | `declined` | card declined buzzer |
 | `sigh` | small group of impatient people in a queue sigh and groan, comedic, close, no words |
@@ -78,23 +77,26 @@ This worked for episodes 5 and 6.
 | `party` | party popper bang, confetti, tiny cheer |
 | `store` | quiet supermarket, distant beeps, fridge hum, no music (10 s loop) |
 
-Made in code by `ep01_audio.py`: approved ding, grocery thuds, whooshes, heads popping out, heartbeat, victory chord, bossa shop music.
+Made in code by `shop_audio.py`: approved ding, grocery thuds, whooshes, heads popping out, heartbeat, victory chord, bossa shop music.
 
-## Sounds in episode 2
-All made in code by `ep02_audio.py`, except `freeze`: bus arriving and braking, folding doors, one crow, running feet, the hug landing, stretch, engine. If `audio/ep02/` holds `sfx_bus.mp3`, `sfx_door.mp3`, `sfx_crow.mp3` or `sfx_street.mp3`, those are used instead.
+## Sounds in the street template
+All made in code by `street_audio.py`, except `freeze`: bus arriving and braking, folding doors, one crow, running feet, the hug landing, stretch, engine. If `audio/street/` holds `sfx_bus.mp3`, `sfx_door.mp3`, `sfx_crow.mp3` or `sfx_street.mp3`, those are used instead.
 
-## Sounds in episode 3
-All made in code by `ep03_audio.py`, except `freeze`: phone buzz, courtroom bass, briefcase slam, gavel with echo, paper unrolling, pen, ta-da. If `audio/ep03/` holds `sfx_alarm.mp3`, `sfx_gavel.mp3`, `sfx_paper.mp3` or `sfx_room.mp3`, those are used instead.
+## Sounds in the courtroom template
+All made in code by `courtroom_audio.py`, except `freeze`: phone buzz, courtroom bass, briefcase slam, gavel with echo, paper unrolling, pen, ta-da. If `audio/courtroom/` holds `sfx_alarm.mp3`, `sfx_gavel.mp3`, `sfx_paper.mp3` or `sfx_room.mp3`, those are used instead.
 
-## Sounds in episode 4
-All made in code by `ep04_audio.py`, except `freeze`: phone ring, driving gloves, sunglasses ting, a weak engine, cardboard sliding, airbag, egg honk, candle, a sad little tune. If `audio/ep04/` holds `sfx_ring.mp3`, `sfx_honk.mp3`, `sfx_cardboard.mp3`, `sfx_candle.mp3` or `sfx_restaurant.mp3`, those are used instead.
+## Sounds in the bedcar template
+All made in code by `bedcar_audio.py`, except `freeze`: phone ring, driving gloves, sunglasses ting, a weak engine, cardboard sliding, airbag, egg honk, candle, a sad little tune. If `audio/bedcar/` holds `sfx_ring.mp3`, `sfx_honk.mp3`, `sfx_cardboard.mp3`, `sfx_candle.mp3` or `sfx_restaurant.mp3`, those are used instead.
 Gus sounds like a phone call (`phone()`) until we see him in person. Keep that effect light.
 
-## Sounds in episode 5
-ElevenLabs: `freeze`, `plate` (one plate set down, close, dry), `stack` (tall stack of plates wobbling, comedic), `restaurant` (cosy ambience, no clear words, loop). Made in code by `ep05_audio.py`: noodle slurp, camera and flash, plate clinks, whooshes.
+## Sounds in the bistro template
+ElevenLabs: `freeze`, `plate` (one plate set down, close, dry), `stack` (tall stack of plates wobbling, comedic), `restaurant` (cosy ambience, no clear words, loop). Made in code by `bistro_audio.py`: noodle slurp, camera and flash, plate clinks, whooshes.
 
-## Sounds in episode 6
-All made in code by `ep06_audio.py`, except `freeze`: phone buzzing on a desk, door hinge, party blower, thuds. If `audio/ep06/` holds `sfx_office.mp3`, that is used as the room sound.
+## Sounds in the office template
+All made in code by `office_audio.py`, except `freeze`: phone buzzing on a desk, door hinge, party blower, thuds. If `audio/office/` holds `sfx_office.mp3`, that is used as the room sound.
+
+## Sounds in the detective template
+All made in code by `detective_audio.py`, except `freeze`: four notes of detective music, message pops that speed up, knocks, a door hinge, pins, string pulled tight, a squeaky marker, a reply ping, the phone put face down. If `audio/detective/` holds `sfx_office.mp3`, that is used as the room sound.
 
 ## The mix
 - Every sound hangs off a voice line (`SCRIPT` gaps and `E` events), so changing a line moves picture and sound together.

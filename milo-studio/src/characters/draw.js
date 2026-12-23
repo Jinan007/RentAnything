@@ -240,7 +240,7 @@ export const libraryCard = (x, y, rot) => tf(`translate(${x} ${y}) rotate(${rot}
 export const candle = (x, y) => tf(`translate(${x} ${y})`, shape('M-66,-68 L66,-68 L66,66 Q0,80 -66,66Z', '#f4b6c4', '#d98ea3', {w: 8, sx: 14, sy: -6})
   + p('M-58,-34 H58 V34 H-58Z', '#fffaf0', `stroke="${C.ink}" stroke-width="5"`) + `<g font-family="Inter, Arial" font-weight="900" font-size="18" text-anchor="middle" fill="${C.ink}"><text y="-5">FINANCIAL</text><text y="17">STABILITY</text></g>`);
 
-/* ---------- episode 3: Brain the lawyer ---------- */
+/* ---------- Brain the lawyer ---------- */
 /** Added after brainFront(), in Brain's own space. */
 export const briefcase = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, line('M-24,-44 V-64 H24 V-44', 18) + line('M-24,-44 V-64 H24 V-44', 7, '#8a5a3c') + shape('M-78,-46 L78,-46 L78,50 L-78,50Z', '#a86a44', '#7a4830', {w: 9, sx: 8, sy: -7}) + line('M-76,-6 H76', 6) + `<rect x="-13" y="-16" width="26" height="22" rx="4" fill="#f4ead6" stroke="${C.ink}" stroke-width="6"/>`);
 export const penDraw = (x, y, rot = 0, s = 1) => tf(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p('M-9,0 L0,24 L9,0Z', '#f4ead6', `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`) + shape('M-11,-96 L11,-96 L11,0 L-11,0Z', C.tie, '#962a28', {w: 7, sx: 5, sy: -4}) + line('M12,-88 V-52', 6));
@@ -249,7 +249,7 @@ export const hush = (k, x = 14, y = 104) => { const ex = mix(176, x + 22, k), ey
 export const signingArm = () => penDraw(-6, 54, 24, .9) + sleeve([[250, 400], [150, 250], [26, 96]]);
 export const judgeWig = (x, y) => tf(`translate(${x} ${y})`, [-1, 1].map((q) => dots([[q * 92, 24, 24], [q * 100, 62, 22], [q * 96, 98, 18]], '#fffaf0')).join('') + shape('M-96,34 C-112,-50 112,-50 96,34 Q0,2 -96,34Z', '#fffaf0', '#cfc6cc', {w: 7, sx: 8, sy: -6}) + line('M-60,-2 q14,-14 28,0 t28,0 t28,0 t28,0', 5, '#b9aeb6'));
 
-/* ---------- episode 4: driving a bed ---------- */
+/* ---------- driving a bed ---------- */
 export const GLOVE = '#8a5a3c';
 export const sunglasses = (dy = 0) => tf(`translate(0 ${dy})`, line('M-150,10 L-96,8 M150,10 L96,8 M-14,14 Q0,4 14,14', 12) + [-1, 1].map((q) => tf(`translate(${q * 56} 28) scale(${q} 1)`, shape('M-46,-34 L48,-38 Q58,-10 44,22 Q24,42 -10,38 Q-44,30 -46,-34Z', '#3b3150', '#241b33', {w: 8, sx: 8, sy: -8}))).join('') + line('M-86,8 L-64,40 M26,8 L48,40', 7, '#8f87b0'));
 const egg = (press, s = 1) => tf(`scale(${s})`, p('M-54,-6 C-60,-46 -18,-44 0,-52 C28,-60 60,-34 52,-4 C66,26 30,50 2,44 C-26,58 -62,30 -54,-6Z', C.white, `stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"`)) + `<circle r="${24 + press * 6}" cy="${press * 3}" fill="#ffb02e" stroke="${C.ink}" stroke-width="6"/><circle cx="-8" cy="-9" r="6" fill="#fff0b8"/>`;
@@ -261,7 +261,7 @@ export const tieBelt = () => { const d = 'M-104,128 L-62,112 L112,296 L82,330Z';
 /** Brain's gloved hand, reaching across to the horn. In Milo's space. */
 export const reachHorn = (k, x, y) => { const ex = mix(190, x, k), ey = mix(150, y, k); return limb([[204, 128], [mix(196, 120, k), mix(170, 150, k)], [ex, ey]], 17, C.suit, C.suitD) + `<circle cx="${ex}" cy="${ey}" r="15" fill="${GLOVE}" stroke="${C.ink}" stroke-width="6"/>`; };
 
-/* ---------- episode 5: the accidental waiter ---------- */
+/* ---------- the accidental waiter ---------- */
 /** Goes in `under`. dy = how far it still has to fall. */
 export const apron = (dy = 0, sq = 0) => tf(`translate(0 ${dy}) translate(0 170) scale(${1 + sq * .1} ${1 - sq * .1}) translate(0 -170)`, line('M-52,166 Q-60,130 -40,112 M52,166 Q60,130 40,112', 9, '#fffaf0') + shape('M-58,160 L58,160 L64,214 Q108,222 116,238 L112,346 Q0,362 -112,346 L-116,238 Q-108,222 -64,214Z', '#fffaf0', '#d9cfc4', {w: 7, sx: 7, sy: -6})
   + `<g font-family="Inter, Arial" font-weight="900" text-anchor="middle" fill="${C.tie}"><text y="203" font-size="33">I ONLY</text><text y="252" font-size="44">CAME</text><text y="298" font-size="44">TO EAT</text></g>`);
@@ -287,7 +287,7 @@ export const tear = (x, y, s = 1) => tf(`translate(${x} ${y}) scale(${s})`, p('M
 /** Somebody we can't see also wants something. */
 export const raisedArm = (sleeveCol, dark, skin) => limb([[0, 420], [6, 260], [0, 120]], 50, sleeveCol, dark) + withColours({skin, skinD: skin}, () => tf('translate(0 88) rotate(-90)', [[-17, 34], [-6, 42], [6, 42], [17, 34]].map(([y, x]) => line(`M8,${y} L${x},${y * 1.25}`, 19) + line(`M8,${y} L${x},${y * 1.25}`, 9, skin)).join('')) + hand(0, 90, -90));
 
-/* ---------- episode 6: the office ---------- */
+/* ---------- the office ---------- */
 /** Brain in mourning (on = his hat, under his chin a black tie). k = how far he has lifted it off. */
 export const funeralHat = (k = 0) => tf(`translate(${k * 120} ${-k * 60}) rotate(${k * 30} 0 -110)`, shape('M-84,-112 L-76,-250 Q0,-268 76,-250 L84,-112Z', '#3a3346', '#241f2e', {w: 9, sx: 10, sy: -7}) + p('M-83,-134 L83,-134 L85,-108 L-85,-108Z', '#8f87b0') + shape('M-148,-112 Q0,-84 148,-112 Q158,-88 128,-84 Q0,-58 -128,-84 Q-158,-88 -148,-112Z', '#3a3346', '#241f2e', {w: 9, sx: 6, sy: -5}));
 export const partyHat = (rot = 14, sq = 0) => tf(`translate(-34 -146) rotate(${-rot}) scale(${1 + sq * .15} ${1 - sq * .2})`, shape('M-62,8 L0,-142 L62,8 Q0,28 -62,8Z', '#4fa6b8', '#33798a', {w: 9, sx: 8, sy: -5, inside: line('M-52,-18 Q0,4 44,-34 M-34,-62 Q0,-48 26,-78', 13, '#ffd23f')}) + `<circle cx="0" cy="-146" r="22" fill="#f28aa5" stroke="${C.ink}" stroke-width="8"/>`);
@@ -305,7 +305,7 @@ export const sorryCake = (x, y, rot = 0, s = 1) => tf(`translate(${x} ${y}) rota
 /** The chair he will miss. */
 export const chairBack = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, line('M0,120 V230', 34) + line('M0,120 V230', 20, '#8f87b0') + shape('M-92,-104 Q0,-130 92,-104 L84,124 Q0,144 -84,124Z', '#4f86c6', '#38639a', {w: 9, sx: 11, sy: -8, inside: line('M-44,-64 Q0,-76 44,-64 M-42,-24 Q0,-36 42,-24', 7, '#38639a')}));
 
-/* ---------- episode 8: the investigation ---------- */
+/* ---------- the investigation ---------- */
 export const TAN = {suit: '#c49a62', suitD: '#94703f'}; // draw Brain inside withColours(TAN, ...) so the sleeves match the coat
 /** Goes in `coat`: a detective's coat, buttoned all the way, collar up. */
 export const detectiveCoat = () => shape('M-74,114 C-102,136 -98,250 -96,330 Q0,344 96,330 C98,250 102,136 74,114Z', '#c49a62', '#94703f', {inside: line('M4,190 V340', 6) + p('M-110,252 H110 V282 H-110Z', '#8a5a3c', `stroke="${C.ink}" stroke-width="6"`) + [-34, 40].map((x) => [214, 312].map((y) => `<circle cx="${x}" cy="${y}" r="7" fill="${C.ink}"/>`).join('')).join('')})

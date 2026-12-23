@@ -26,24 +26,21 @@
 5. The last line leads back into the first.
 
 ## Story rules
-- The first line names the problem. In episode 1 it is "It says declined."
+- The first line names the problem.
 - Lines are 1-5 words. Real people don't make speeches at a till. Cut any line that only fills time.
 - Everyone else stays calm. Denise is bored, Grandma is kind. That makes Milo's panic funnier.
-- Give people one thing to quote or screenshot. The candle called FINANCIAL STABILITY, the bus to ANYWHERE BUT HERE.
-- **The hidden clue** (since episode 5): something in the first frame shows this has happened before, such as the EMPLOYEE OF THE MONTH photo of Milo on the wall, or an old SORRY cake slice and a BYE balloon. It only makes sense the second time round, so it gives people a reason to watch again.
-- **The loop:** the end causes the beginning. "That's ten cents" is ten cents he doesn't have, so the card is declined again, and that is frame 0.
-- Title: the moment as the viewer would say it. "When your card declines and there's a line behind you".
+- Give people one thing to quote or screenshot: an object, sign or board with a few funny words on it.
+- **The hidden clue** : something in the first frame shows this has happened before, such as a photo on the wall, leftovers from last time, or loose string and pins. It only makes sense the second time round, so it gives people a reason to watch again.
+- **The loop:** the end causes the beginning. He "solves" it in a way that creates the same problem, and that is frame 0.
+- Title: the moment as the viewer would say it. Shapes and examples are in `00_CHANNEL_LOCK.md`.
 
-## Episode ideas
-Episodes 1 to 6 are made. Briefs for 7 to 10, the beat table and the script layout are in `08_NEXT_EPISODES.md`.
+## Choosing what to make
+The beat table, script layout and how to pick a moment are in `08_NEW_SCRIPT.md`.
 
-Card-decline jokes are already a popular meme. That shows people get it, but it's crowded, so episode 1 depends on Brain and the candle being the joke, not the decline itself.
-
-**How we decide:** compare the 10 with each other on viewed vs swiped away, average percentage viewed, and subscribers gained per 1,000 views. Make more of the best two kinds of moment. If every one of them is worse than the old videos, change the character or format before making more.
+**How we decide:** compare about ten Shorts with each other on viewed vs swiped away, average percentage viewed, and subscribers gained per 1,000 views. Make more of the best two kinds of moment. If every one of them is worse than the old videos, change the character or format before making more.
 
 ## Channel page
-- Keep the existing channel and its old videos.
-- Once three Milo Shorts are ready, change the name, picture, banner and description together.
+- Change the name, picture, banner and description together.
 - Logo, banner and all upload text: `studio/brand/`, drawn by `studio/tools/brand.mjs`. Both show the freeze: a cold blue world staring, only Milo and Brain lit. Follow `youtube-text.md` for the style of titles, descriptions and tags.
 - Description: "Milo is doing his best. His brain is not helping."
 - Handle availability must be checked on YouTube before we commit to the name.

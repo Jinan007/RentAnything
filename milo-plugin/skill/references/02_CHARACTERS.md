@@ -45,12 +45,15 @@ Origin is the centre of the head, y goes down, feet at about y = 452. Ink is hea
 | `movingBox(x, y, wobble, size)` | The MY LIFE box, with plant and photo | pass as `front` |
 | `sorryCake(x, y, turn, size)` | The SORRY FOR WHATEVER IT WAS cake | pass as `front`, or its own cut-out on a table; x, y = bottom middle |
 | `chairBack(x, y, turn)` | The office chair he hugs | pass as `over` |
+| `withColours(TAN, () => brainFront({coat, on, over}))` | Brain the detective | `coat` = `detectiveCoat()`, `on` = `detectiveHat()`, `over` = `magnifier(x, y, turn, size)` or `marker(x, y, turn)`. `TAN` makes his sleeves match the coat |
+| `courierCap()`, `stringBox(x, y, turn)` | Denise delivers | cap as `on`, box as `over` in `extra`, at about .72 size so it fits her hands |
+| `tangleHead()`, `tangleBody()` | Milo wrapped in red string | `on` and `front` in `miloFront`; the head string crosses his forehead, not his eyes |
 | `libraryCard(x, y, turn)`, `candle(x, y)` | Held props | |
 | `blend(a, b, k)` | A face between two faces | k from 0 to 1 |
 | `withColours(changes, fn)` | Draw with other colours | |
 | `resetIds()` | Call once per frame | keeps every render identical |
 
-Episode poses for Milo (in `scene.ts`, `POSE`): ep. 1 `hang`, `shrug`, `think`, `card`, `reach`, `hug`; ep. 2 `wave`, `stuck`, `stretch`, `bigger`, `point`; ep. 3 `reach` (for the phone), `clutch` (the blanket); ep. 4 `cover`, `tiny` (an invisible steering wheel), and `grip()` for hands that turn with a real one; ep. 5 `table`, `offer`, `ask`, `carry` (plates on both arms), `bring`, `put`; ep. 6 `table`, `sweep`, `box`, `hug` (the chair), `low` (box and cake), `flop`. Keep hands within about 255 units of the middle, left or right, or the edge of the drawing cuts them off.
+Ready poses for Milo are in each template's `scene.ts`, under `POSE`: **shop** `hang`, `shrug`, `think`, `card`, `reach`, `hug`; **street** `wave`, `stuck`, `stretch`, `bigger`, `point`; **courtroom** `reach` (for the phone), `clutch` (the blanket); **bedcar** `cover`, `tiny` (an invisible steering wheel), and `grip()` for hands that turn with a real one; **bistro** `table`, `offer`, `ask`, `carry` (plates on both arms), `bring`, `put`; **office** `table`, `sweep`, `box`, `hug` (the chair), `low`, `flop`; **detective** `worry`, `cover`, `tiny`, `type` (tapping the phone), `tied`, `slam`. Keep hands within about 255 units of the middle, left or right, or the edge of the drawing cuts them off.
 
 ## Expressions
 A face is numbers: `lid` 0 open to 1 shut, `eye` size, `look` [x, y] pupil offset, `pup` pupil size, `brow` [height, inner angle, asymmetry], `mouth`, `tuft` hair angle, `sweat` drops, `shine` big highlight, `blink`, `drool` 0-1. `left` and `right` change one eye only: `{right: {blink: 1}}` is one eye open.
@@ -75,9 +78,9 @@ Mouths: `flat fake wobble side sad open smirk grin o talkA talkE`. The last thre
 | **Brain** | Milo's face at about a third of the size, combed, navy suit, red tie, lives in the hood | always certain, always wrong, never sorry; only Milo sees him |
 | **Denise** | tall red beehive, cat-eye glasses, teal uniform, name badge | has seen everything, doesn't care |
 | **Grandma** | white bun, round glasses, purple cardigan | truly kind, which makes it worse |
-| **Gus** (`bigguy`) | bald, big dark beard, coral top, wide | Milo's friend since episode 4: calm, friendly, and exactly as bad as Milo. Ep. 5: arrives late in pyjamas and says "You too!" as well. Ep. 6: demands a speech, sobs, then asks who Milo is. Judges silently in ep. 1 and 2 |
+| **Gus** (`bigguy`) | bald, big dark beard, coral top, wide | Milo's friend: calm, friendly, and exactly as bad as Milo, often in pyjamas and a sleep mask. As a passer-by he judges silently |
 | **Teen** | blue beanie, red headphones, cream top | bored |
-| **Office worker / the stranger** (`office`) | cloud of dark curls, pink top | in a hurry in ep. 1; in ep. 2 she waves, runs and hugs the big guy, and speaks as `her` |
+| **Office worker / the stranger** (`office`) | cloud of dark curls, pink top | in a hurry, or far too friendly; speaks as `her` |
 
 ## A new character
 Add an entry to `CAST`: `pal` (skin, hair colours), `dark`, `top`, `topD`, and any of `glasses` (`cat`, `round`), `beard`, `phones`, `wide`, `back()`, `front`, `body()`. Give each one a **silhouette** you can recognise in black, a colour nobody else has, and never mustard.

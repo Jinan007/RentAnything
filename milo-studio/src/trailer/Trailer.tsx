@@ -1,5 +1,5 @@
-import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import React, {useLayoutEffect} from 'react';
+import {AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import '@fontsource/archivo-black/latin-400.css';
 import {Shot, type Ep} from './Shot';
 import {brand, button, card, type Card, INK, K, opening} from './stage';
@@ -47,6 +47,10 @@ const Cards: React.FC<{t: number}> = ({t}) => {
 };
 export const Trailer: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS, {width: w, height: h} = useVideoConfig();
+  useLayoutEffect(() => { // never capture a frame before the drawings and captions are painted
+    const wait = delayRender(`paint ${f}`); let n = 0; const tick = () => (++n < 3 ? requestAnimationFrame(tick) : continueRender(wait)); requestAnimationFrame(tick);
+    return () => { n = 99; continueRender(wait); };
+  }, [f]);
   const shot = t >= 29.15 && t < K.void + .3 ? 1 - cl((t - 29.2) / .3) : 0; // the photo flash becomes the dark
   return <AbsoluteFill style={{background: '#161e3b', overflow: 'hidden'}}>
     {t < K.milo ? <Svg html={opening(t, w, h)} /> : t < K.montage ? <Cards t={t} /> : t >= K.brand ? <Svg html={brand(t, w, h)} /> : t >= K.void ? <Svg html={button(t, w, h)} /> : null}

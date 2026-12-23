@@ -13,3 +13,5 @@ Rebuild (from `milo-studio`):
     python3 tools/trailer_audio.py
     npx remotion render src/index.tsx Trailer out/Channel-trailer-16x9.mp4 --crf=16
     npx remotion render src/index.tsx TrailerShort out/Channel-trailer-9x16.mp4 --crf=16
+
+If a full render stalls (the outlined close-ups are heavy), render 30 frames at a time with `--frames=0-29 --muted`, join the pieces with ffmpeg's concat, and add `public/trailer/mix.mp3`.

@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, cancelRender, continueRender, delayRender, staticFi
 import '@fontsource/archivo-black/latin-400.css';
 import {createScene, FPS, H, STOPS, W} from './scene';
 import timing from './timing.json';
+import {Subscribe} from '../subscribe';
 
 export const FRAMES = Math.round(timing.duration * FPS);
 /** Short phrases: a new one after each sentence, long sentences cut where the halves are most equal. */
@@ -35,6 +36,7 @@ export const Episode: React.FC = () => {
       <AbsoluteFill style={{opacity: flash * .6, background: '#dfe8ff'}} />
       <AbsoluteFill style={{opacity: snap * .75, background: '#fffbe8'}} />
       <Caption t={t} />
+      <Subscribe t={t} from={timing.lines[timing.lines.length - 1].end} />
       <Audio src={staticFile('ep05/mix.mp3')} />
     </AbsoluteFill>
   );

@@ -13,7 +13,7 @@ for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.flac'); assert r == R
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
 E = dict(queue=end['milo2'] + .14, freeze=end['milo2'] + 1.0, unfreeze=end['brain3'] + .1, belt=at['denise3'] + .66, eggs=end['denise3'] + .62, bread=end['denise3'] + .92, milk=end['denise3'] + 1.22,
-         reach=end['denise3'] + 1.56, freeze2=at['brain5'] - .3, unfreeze2=end['brain5'] + .06, ding=end['brain5'] + .24, tail=end['denise6'] + .3)  # tail = the opening shot again, just before the beep
+         reach=end['denise3'] + 1.56, freeze2=at['brain5'] - .3, unfreeze2=end['brain5'] + .06, ding=end['brain5'] + .24, tail=end['denise6'] + 1.0)  # tail = the opening shot again, just before the beep
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 15 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)

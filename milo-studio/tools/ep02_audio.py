@@ -14,7 +14,7 @@ for i, gap, _ in SCRIPT:
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
 E = dict(freeze=end['milo1'] + .1, unfreeze=end['brain2'] + .06, run=end['milo2'] - .12, hug=at['her2'] - .04, crow=end['her2'] + .42, freeze2=end['grandma1'] + .16, unfreeze2=end['brain4'] + .06,
          point=at['brain7'] + .2, bus=end['brain7'] + .5, stop=end['brain7'] + 1.12, sign=end['brain7'] + 1.12, door=at['denise1'] - .3, board=end['milo4'] + .16, drive=end['milo4'] + .5,
-         away=end['brain8'] + .06, back=end['brain8'] + .86, stop2=end['brain8'] + 1.5, out=end['denise2'] + .1, leave=end['denise2'] + .5, tail=end['brain10'] + .24)  # tail = the opening shot again, just before "Heyyy!"
+         away=end['brain8'] + .06, back=end['brain8'] + .86, stop2=end['brain8'] + 1.5, out=end['denise2'] + .1, leave=end['denise2'] + .5, tail=end['brain10'] + 1.0)  # tail = the opening shot again, just before "Heyyy!"
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 15 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)

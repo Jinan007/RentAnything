@@ -12,7 +12,7 @@ for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.flac'); assert r == R
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
 E = dict(freeze=end['milo1'] + .3, unfreeze=end['brain3'] + .08, sweep=end['brain3'] + .16, hat=end['milo3'] + .02, party=at['gus1'] - .12, chair=at['milo4'] - .14, pic=end['gus2'] + .22, door=at['denise1'] - .3,
-         freeze2=end['denise1'] + .22, unfreeze2=end['brain4'] + .1, slam=end['denise2'] + .12, pop=at['brain5'] - .08, sit=end['brain5'] + .06, crack=at['denise3'] - .2, tail=end['denise3'] + .5)  # tail = the phone buzzes, just before "Quick call?"
+         freeze2=end['denise1'] + .22, unfreeze2=end['brain4'] + .1, slam=end['denise2'] + .12, pop=at['brain5'] - .08, sit=end['brain5'] + .06, crack=at['denise3'] - .2, tail=end['denise3'] + .85)  # tail = the phone buzzes, just before "Quick call?"
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 20 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]; HUSH = (E['pic'], E['door'])  # HUSH: only the music stops
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)

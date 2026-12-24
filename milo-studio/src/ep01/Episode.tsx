@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, cancelRender, continueRender, delayRender, staticFi
 import '@fontsource/archivo-black/latin-400.css';
 import {createScene, E, FPS, H, STOPS, W} from './scene';
 import timing from './timing.json';
+import {Subscribe} from '../subscribe';
 
 const PARTY = timing.lines.find((l) => l.id === 'brain6')!.start - .16;
 const SHE_ASKS = timing.lines.find((l) => l.id === 'denise5')!.start - .04; // only Milo sees the confetti
@@ -43,6 +44,7 @@ export const Episode: React.FC = () => {
           return <rect key={i} x={-46} y={-28} width={92} height={56} rx={9} fill={['#cf3a2f', '#2f8f88', '#f3c355', '#c85f86', '#5b7fb5'][i % 5]} stroke="#2b1a2a" strokeWidth={9} transform={`translate(${x} ${y}) rotate(${r(3) * 360 + a * 500 * (r(4) - .5)}) scale(1 ${Math.cos(a * 9 + i)})`} />; })}
       </svg> : null}
       <Caption t={t} />
+      <Subscribe t={t} from={timing.lines[timing.lines.length - 1].end} />
       <Audio src={staticFile('ep01/mix.mp3')} />
     </AbsoluteFill>
   );

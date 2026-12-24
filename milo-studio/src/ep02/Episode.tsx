@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, cancelRender, continueRender, delayRender, staticFi
 import '@fontsource/archivo-black/latin-400.css';
 import {createScene, E, FPS, H, STOPS, W} from './scene';
 import timing from './timing.json';
+import {Subscribe} from '../subscribe';
 
 export const FRAMES = Math.round(timing.duration * FPS);
 /** Two or three words at a time: readable, and never a lone "a". */
@@ -34,6 +35,7 @@ export const Episode: React.FC = () => {
       <AbsoluteFill style={{opacity: flash * .6, background: '#dfe8ff'}} />
       {t >= E.away + .4 && t < Math.min(E.stop2 + .1, timing.lines.find((l) => l.id === 'denise2')!.start - .3) - .001 ? <div style={{position: 'absolute', top: H * .16, width: W, textAlign: 'center', transform: `rotate(-2deg) scale(${.8 + .2 * up(E.away + .4, .1)})`}}><span style={{font: '66px "Archivo Black", Arial', color: '#2b1a2a', background: '#ffd23f', border: '10px solid #2b1a2a', borderRadius: 18, padding: '10px 30px', whiteSpace: 'nowrap'}}>ONE BUS RIDE LATER</span></div> : null}
       <Caption t={t} />
+      <Subscribe t={t} from={timing.lines[timing.lines.length - 1].end} />
       <Audio src={staticFile('ep02/mix.mp3')} />
     </AbsoluteFill>
   );

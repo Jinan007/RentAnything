@@ -12,7 +12,7 @@ for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.flac'); assert r == R
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
 E = dict(freeze=end['milo1'] + .1, boxes=at['brain2'] - .08, unfreeze=end['brain3'] + .12, hug=end['milo4'] + .04, drop=at['denise1'] - .34, write=end['milo5'] + .04, pic=end['milo5'] + .74, stick=at['bob2'] + .62, cheer=end['bob2'] + .08,
-         lean=at['bob3'] - .14, freeze2=end['bob3'] + .16, turn=end['bob3'] + .78, unfreeze2=end['brain6'] + .26, rip=at['bob4'] + .3, tail=end['bob4'] + .05)  # tail = he grabs the hand again
+         lean=at['bob3'] - .14, freeze2=end['bob3'] + .16, turn=end['bob3'] + .78, unfreeze2=end['brain6'] + .26, rip=at['bob4'] + .3, tail=end['bob4'] + 1.3)  # tail = he grabs the hand again
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 6 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]; HUSH = (E['pic'], at['bob2'] - .1)  # HUSH: only the music stops
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)

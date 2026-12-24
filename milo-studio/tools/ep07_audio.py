@@ -13,7 +13,7 @@ for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.flac'); assert r == R
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
 E = dict(freeze=end['milo1'] + .2, unfreeze=end['brain3'] + .12, plant=end['brain4'] + .1, sweep=at['denise1'] - .44, shoes=end['brain5'] + .06, pic=end['brain5'] + .5, bird=end['brain5'] + .9,
-         sit=at['gus2'] - .62, freeze2=end['gus2'] + .3, unfreeze2=end['brain6'] + .1, burst=at['milo6'] - .22, hug=at['gus3'] + .06, wave=at['milo7'] - .16, tail=end['milo7'] + .24)  # tail = they walk off, the same way
+         sit=at['gus2'] - .62, freeze2=end['gus2'] + .3, unfreeze2=end['brain6'] + .1, burst=at['milo6'] - .22, hug=at['gus3'] + .06, wave=at['milo7'] - .16, tail=end['milo7'] + .92)  # tail = they walk off, the same way
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 18 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]; HUSH = (E['pic'], E['sit'])  # HUSH: only the music stops
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)

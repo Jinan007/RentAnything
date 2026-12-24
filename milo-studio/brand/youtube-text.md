@@ -315,6 +315,29 @@ walk into a room and forget, forgot why i came here, doorway effect, forgetful, 
 **Pinned comment:**
 What did you last walk into a room for and forget?
 
+# Episode 14
+
+**Title:** When you say "new year, new me"
+
+**Backup titles:**
+- POV: your New Year's resolution lasted four seconds
+- My brain at 12:01 on January 1st
+
+**Description:**
+"New year, new me!" "With a donut?" It's fine. That's last year's donut. We just have to keep it last year.
+
+How long did your last New Year's resolution survive?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #newyear
+
+**Tags:**
+new year new me, new years resolution, resolution fail, new year comedy, funny new year animation, new years eve, diet fail, donut, last one then i change, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, my brain be like, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+How long did your last New Year's resolution survive?
+
 # Channel trailer
 
 **Title (16:9 trailer):** Milo is doing his best. His brain is not helping.

@@ -269,6 +269,29 @@ push pull door, pushing a pull door, door says pull, awkward moments, embarrassi
 **Pinned comment:**
 Be honest. When did you last push a pull door?
 
+# Episode 12
+
+**Title:** When they got you a gift and you got them nothing
+
+**Backup titles:**
+- POV: they hand you a present and your hands are empty
+- My brain when someone says "I got you something"
+
+**Description:**
+"We got him nothing." "Wrap something. Anything." It was Grandma's house. It was Grandma's lamp. Merry Christmas.
+
+Do you keep a spare gift at home, just in case?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #christmas
+
+**Tags:**
+christmas gift, last minute gift, forgot a gift, christmas comedy, funny christmas animation, awkward christmas, gift fail, regifting, secret santa, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, awkward moments, grandma christmas, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+What's the worst gift you ever gave in a panic?
+
 # Channel trailer
 
 **Title (16:9 trailer):** Milo is doing his best. His brain is not helping.

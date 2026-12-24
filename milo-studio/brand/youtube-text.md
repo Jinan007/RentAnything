@@ -223,6 +223,29 @@ forgetting names, forgot someone's name, bad with names, forgetting a name insta
 **Pinned comment:**
 How many times could you read his name?
 
+# Episode 10
+
+**Title:** When you hate your haircut but say you love it
+
+**Backup titles:**
+- POV: the hairdresser holds up the mirror and you have to lie
+- My brain when the hairdresser asks "You like it?"
+
+**Description:**
+"Should I tell her?" "Never. Say it louder." Milo got a haircut. It has traffic now. He tipped anyway.
+
+What is the worst haircut you ever paid for?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+bad haircut, hate my haircut, saying you love your haircut, hairdresser holding the mirror, barber humor, haircut gone wrong, people pleaser, tipping culture, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, awkward moments, introvert humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Have you ever told a hairdresser the truth?
+
 # Channel trailer
 
 **Title (16:9 trailer):** Milo is doing his best. His brain is not helping.

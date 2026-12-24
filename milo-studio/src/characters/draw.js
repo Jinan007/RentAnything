@@ -96,16 +96,24 @@ const HEAD = 'M-150,-5 C-151,-95 -86,-145 0,-145 C86,-145 150,-95 150,-5 C154,78
 const MOP = 'M-150,34 C-190,-78 -122,-178 -12,-178 C104,-180 186,-92 152,30 Q150,-8 136,-46 Q130,-32 116,-26 Q116,-62 92,-86 Q78,-62 46,-54 Q52,-80 30,-100 Q2,-68 -44,-56 Q-32,-78 -48,-96 Q-76,-56 -118,-32 Q-108,-54 -114,-64 Q-142,-20 -150,34Z';
 const SLICK = 'M-152,20 C-182,-90 -112,-172 -4,-174 C110,-176 180,-92 152,20 Q146,-34 118,-58 C70,-74 -10,-72 -64,-104 Q-84,-70 -124,-52 Q-146,-24 -152,20Z';
 
+/** Shaved: the hair is only drawn outside the stripes, and the stripes get an edge. */
+const ROAD = 33, ACROSS = [-134, -86]; // half as wide as the road, and the crossroad from top to bottom
+function shaved(cut, d, svg) {
+  if (!cut) return svg;
+  const a = `k${uid++}`, b = `k${uid++}`, [y0, y1] = cut > 1 ? ACROSS : [-80, -80], box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  return `<clipPath id="${a}">${[-1, 1].map((q) => { const x = q < 0 ? -300 : ROAD; return box(x, -400, 300 - ROAD, 400 + y0) + box(x, y1, 300 - ROAD, 500); }).join('')}</clipPath><g clip-path="url(#${a})">${svg}</g>`
+    + `<clipPath id="${b}"><path d="${d}"/></clipPath><g clip-path="url(#${b})">${line([-1, 1].map((q) => `M${q * ROAD},-300 V${y0} M${q * ROAD},${y1} V60` + (cut > 1 ? ` M${q * ROAD},${y0} H${q * 200} M${q * ROAD},${y1} H${q * 200}` : '')).join(' '), 7)}</g>`;
+}
 export function headFront(who, exprName) {
   const e = typeof exprName === 'string' ? EXPR[exprName] : exprName, milo = who === 'milo', [by, ba, asym] = e.brow, ey = 26;
   let s = '';
   for (const k of [-1, 1]) s += tf(`translate(${k * 150} 24) scale(${k} 1)`, shape('M-14,-28 C14,-40 34,-20 28,6 C24,28 4,36 -14,26Z', C.skin, C.skinD, {w: 7, sx: 5, sy: -4}) + line('M4,-12 Q18,-6 8,12', 4));
-  if (milo) s += tuft(6, -166, e.tuft);
+  if (milo && !e.cut) s += tuft(6, -166, e.tuft);
   s += shape(HEAD, C.skin, C.skinD, {sx: 17, sy: -15});
   s += eye(-54, ey, {...e, ...e.left}, milo) + eye(54, ey, {...e, ...e.right}, milo); // left / right: one eye on its own
   s += line('M-3,58 Q13,66 2,76', 6);
   s += mouth(e.mouth, 0, 100);
-  s += milo ? shape(MOP, C.hair, '#351d27', {sx: 12, sy: -9, inside: line('M20,-158 Q74,-152 104,-116 M62,-128 Q92,-112 108,-86', 7, C.hairL)})
+  s += milo ? shaved(e.cut, MOP, shape(MOP, C.hair, '#351d27', {sx: 12, sy: -9, inside: line('M20,-158 Q74,-152 104,-116 M62,-128 Q92,-112 108,-86', 7, C.hairL)}))
             : shape(SLICK, C.hair, '#351d27', {sx: 12, sy: -9, inside: line('M-52,-104 C10,-142 84,-128 126,-78 M-24,-126 C30,-156 84,-146 116,-112', 7, C.hairL)});
   s += brow(-56, -30 + by, 62, ba, -1) + brow(56, -30 + by - asym, 62, ba, 1);
   if (e.drool) s += p(`M20,106 C32,${112 + 26 * e.drool} 26,${118 + 52 * e.drool} 36,${118 + 52 * e.drool} C48,${118 + 50 * e.drool} 44,${108 + 20 * e.drool} 40,102Z`, '#a9dbe6', `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`);
@@ -226,14 +234,14 @@ export function extra(who, {expr = 'stare', head = [0, 0, 0], arms = 'hang', und
     let b = limb([[-46, 320], [-48, 370 - step[0] * .4], [-48, 410 - step[0]]], 54, C.jeans, C.jeansD) + limb([[46, 320], [48, 370 - step[1] * .4], [48, 410 - step[1]]], 54, C.jeans, C.jeansD) + shoe(-54, 432 - step[0], -1) + shoe(54, 432 - step[1], 1);
     b += shape(TORSO, k.top, k.topD, {inside: k.body ? k.body() : ''}) + under;
     for (const a of [l, r]) b += limb(a, 46, k.top, k.topD) + hand(a[2][0], a[2][1], 90);
-    let h = k.back ? k.back() : '';
+    let h = k.back ? shaved(e.cut, 'M-52,-160 C-64,-250 64,-250 52,-160Z', k.back()) : '';
     for (const q of [-1, 1]) h += tf(`translate(${q * 150} 24) scale(${q} 1)`, shape('M-14,-28 C14,-40 34,-20 28,6 C24,28 4,36 -14,26Z', C.skin, C.skinD, {w: 7, sx: 5, sy: -4}));
     h += shape(HEAD, C.skin, C.skinD, {sx: 17, sy: -15});
     if (k.cheeks) h += [-1, 1].map((q) => `<ellipse cx="${q * 100}" cy="82" rx="26" ry="17" fill="#ec8f7c"/>`).join('');
     if (k.beard) h += shape('M-150,10 Q-128,60 -84,62 Q0,46 84,62 Q128,60 152,10 C156,100 90,166 4,166 C-90,166 -156,100 -150,10Z', C.hair, k.dark, {sx: 12, sy: -9});
     h += eye(-54, 22, e, false) + eye(54, 22, e, false) + line('M-3,56 Q15,66 2,76', 6);
     h += k.beard ? withColours({ink: '#f3e2d2'}, () => mouth(e.mouth, 0, 102)) : mouth(e.mouth, 0, 102);
-    if (k.front) h += shape(k.front, C.hair, k.dark, {sx: 12, sy: -9});
+    if (k.front) h += shaved(e.cut, k.front, shape(k.front, C.hair, k.dark, {sx: 12, sy: -9}));
     h += brow(-56, -36 + by, 58, ba, -1) + brow(56, -36 + by - asym, 58, ba, 1);
     if (k.glasses === 'cat') h += line('M-104,-6 Q-58,-26 -14,2 Q-12,66 -56,70 Q-98,66 -104,-6Z M104,-6 Q58,-26 14,2 Q12,66 56,70 Q98,66 104,-6Z M-14,8 Q0,0 14,8 M-104,-6 L-124,-18 M104,-6 L124,-18', 9, '#7a2f5c');
     if (k.glasses === 'round') h += line('M-102,24 a47,47 0 1 0 94,0 a47,47 0 1 0 -94,0 M8,24 a47,47 0 1 0 94,0 a47,47 0 1 0 -94,0 M-8,20 Q0,12 8,20', 8, '#6b5240');
@@ -376,3 +384,34 @@ export const shredder = (name, k = 0, run = 0, shake = 0, s = 1) => { const id =
   return tf(`translate(${214 + shake} 152) scale(${s})`, `<clipPath id="${id}"><rect x="-80" y="-170" width="160" height="156"/></clipPath><g clip-path="url(#${id})">` + tf(`translate(0 ${y}) rotate(${-3 + shake})`, shape('M-45,-30 L45,-30 L45,30 L-45,30Z', '#fffaf0', '#e6dccb', {w: 6, sx: 3, sy: -3}) + word(name, 0, 13, name.length > 3 ? 30 : 38, C.tie)) + '</g>'
     + (run > 0 ? Array.from({length: n}, (_, i) => { const x = -36 + i * 12, l = 14 + run * (26 + (i * 37) % 17), w = Math.sin(run * 9 + i * 1.7) * 5; return line(`M${x},14 q${w},${l * .5} ${w * .4},${l}`, 11) + line(`M${x},14 q${w},${l * .5} ${w * .4},${l}`, 6, '#fffaf0'); }).join('') : '')
     + shape('M-62,-16 L62,-16 L56,20 L-56,20Z', '#5b5468', '#3d374a', {w: 7, sx: 5, sy: -4}) + line('M-48,-14 H48', 6) + `<circle cx="42" cy="6" r="5" fill="${run > 0 || k > 0 ? '#e23b2e' : '#8f87b0'}"/>`); };
+
+/* ---------- the barber shop ---------- */
+/** Goes in `front`, over the body and under the chin. hairs = how much has landed on it. */
+export const barberCape = (hairs = 0, col = '#9fd6dc', dark = '#73b0b8') => shape('M-84,146 C-150,168 -186,260 -196,398 Q-100,426 0,418 Q100,426 196,398 C188,290 158,214 112,186 Q96,152 84,146 Q0,206 -84,146Z', col, dark, {w: 8, sx: 14, sy: -8, inside: line('M-70,176 Q-128,280 -134,420 M-30,196 Q-52,300 -48,430 M30,196 Q52,300 48,430 M70,184 Q128,290 134,420', 9, '#fffaf0')})
+  + line('M-86,146 Q0,204 86,146', 17) + line('M-86,146 Q0,204 86,146', 7, '#fffaf0')
+  + [[-92, 240, 20], [-44, 270, -30], [16, 236, 50], [70, 262, 10], [-10, 306, -20], [112, 292, 60], [-120, 312, 0], [50, 326, -50]].slice(0, hairs).map(([x, y, a]) => tf(`translate(${x} ${y}) rotate(${a})`, p('M-20,6 Q0,-16 22,-8 Q8,2 16,12 Q-6,2 -20,6Z', '#4a2c33', `stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"`))).join('');
+/** On a head with a stripe, in the head's own space. cars = [x, y, size, colour, turn]. */
+export const roadOnHead = (k = 1, cross = 0, cars = []) => { const id = `r${uid++}`, dash = (d) => `<path d="${d}" stroke="#ffd23f" stroke-width="6" stroke-dasharray="15 11" fill="none"/>`;
+  return `<clipPath id="${id}"><path d="M-150,-5 C-151,-95 -86,-145 0,-145 C86,-145 150,-95 150,-5Z"/></clipPath><g opacity="${k}" clip-path="url(#${id})"><rect x="${-ROAD + 3}" y="-150" width="${ROAD * 2 - 6}" height="94" fill="#5b5468"/>` + (cross ? `<rect x="-160" y="${ACROSS[0] + 3}" width="320" height="${ACROSS[1] - ACROSS[0] - 6}" fill="#5b5468"/>` + dash('M-150,-110 H-38 M150,-110 H38') + dash('M0,-82 V-58') : dash('M0,-150 V-58')) + '</g>'
+    + (k > 0 ? line(`M${-ROAD},-57 H${ROAD}`, 6) : '') + cars.map((q) => tinyCar(...q)).join(''); };
+export const tinyCar = (x, y, s = 1, col = '#cf3a2f', side = 0) => tf(`translate(${x} ${y}) scale(${side < 0 ? -s : s} ${s})`, side ? // side: driving across, else straight at us
+  shape('M-34,8 L-34,-8 L-20,-10 L-10,-26 L14,-26 L22,-10 L36,-6 L36,8Z', col, '#7a1f1c', {w: 5, sx: 2, sy: -3, inside: p('M-13,-11 L-6,-21 L1,-21 L1,-11Z M5,-11 L5,-21 L12,-21 L17,-11Z', '#dff4fa')}) + [-18, 20].map((q) => `<circle cx="${q}" cy="9" r="7" fill="#3a3346" stroke="${C.ink}" stroke-width="4"/>`).join('')
+  : [-18, 18].map((q) => `<rect x="${q - 6}" y="6" width="12" height="13" fill="${C.ink}"/>`).join('') + shape('M-26,10 L-26,-6 L-17,-10 L-12,-26 L12,-26 L17,-10 L26,-6 L26,10Z', col, '#7a1f1c', {w: 5, sx: 2, sy: -3, inside: p('M-13,-10 L-9,-21 L9,-21 L13,-10Z', '#dff4fa')}) + [-17, 17].map((q) => `<circle cx="${q}" cy="0" r="5" fill="#ffd23f" stroke="${C.ink}" stroke-width="3"/>`).join(''));
+/** Brown cloud that hides the exact moment. k 0..1 */
+export const hairCloud = (k, col = '#4a2c33') => k <= 0 || k >= .78 ? '' : (() => { const g = Math.sin(Math.PI * Math.min(1, k * 1.15 + .08)) ** .5; return tf('translate(0 -118)', Array.from({length: 11}, (_, i) => { const a = i * 2.4 + k * 5, d = (i ? 34 + (i * 29) % 82 : 0) * (.7 + .5 * k), q = (44 + (i * 17) % 22) * Math.max(0, g); return [Math.cos(a) * d * 1.35, Math.sin(a) * d * .62, q]; }).map(([x, y, q]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(q + 5).toFixed(1)}" fill="${C.ink}"/>`).join('') + Array.from({length: 11}, (_, i) => { const a = i * 2.4 + k * 5, d = (i ? 34 + (i * 29) % 82 : 0) * (.7 + .5 * k), q = (44 + (i * 17) % 22) * Math.max(0, g); return `<circle cx="${(Math.cos(a) * d * 1.35).toFixed(1)}" cy="${(Math.sin(a) * d * .62).toFixed(1)}" r="${q.toFixed(1)}" fill="${i % 3 ? col : '#6b434a'}"/>`; }).join('')); })();
+export const clippers = (x, y, rot = 0, buzz = 0) => tf(`translate(${x + buzz} ${y}) rotate(${rot})`, shape('M-20,-14 L20,-14 L24,84 Q0,100 -24,84Z', '#cf3a2f', '#962a28', {w: 7, sx: 5, sy: -5}) + shape('M-24,-40 L24,-40 L20,-12 L-20,-12Z', '#d8d4e6', '#a9a3c4', {w: 7, sx: 4, sy: -3}) + line('M-20,-42 V-52 M-7,-42 V-54 M7,-42 V-54 M20,-42 V-52', 6) + `<circle cx="0" cy="22" r="8" fill="#ffd23f" stroke="${C.ink}" stroke-width="5"/>`);
+/** The back of it: he sees the front. */
+export const handMirror = (x, y, rot = 0, s = 1) => tf(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, line('M0,86 V170', 30) + line('M0,86 V168', 17, '#8a5138') + shape('M-78,0 C-78,-60 -44,-92 0,-92 C44,-92 78,-60 78,0 C78,60 44,92 0,92 C-44,92 -78,60 -78,0Z', '#e8967f', '#bf6a56', {w: 9, sx: 9, sy: -8}) + word('MEH', 0, 16, 44, '#fffaf0'));
+export const barberApron = () => line('M-52,166 Q-60,130 -40,112 M52,166 Q60,130 40,112', 9, '#fffaf0') + shape('M-60,160 L60,160 L66,214 Q108,222 114,238 L110,346 Q0,362 -110,346 L-114,238 Q-108,222 -66,214Z', '#fffaf0', '#d9cfc4', {w: 7, sx: 7, sy: -6}) + word('MEH', 0, 212, 34, C.tie) + word('CUTS', 0, 254, 40, C.tie) + shape('M-46,276 L46,276 L42,330 L-42,330Z', '#f4ead6', '#d9cfc4', {w: 6, sx: 3, sy: -3}) + line('M-20,276 V256 M-20,256 h22', 6);
+export const hardHat = (dy = 0) => tf(`translate(0 ${dy})`, shape('M-138,-72 C-140,-226 140,-226 138,-72 Q0,-108 -138,-72Z', '#ff8a3c', '#cf5f1c', {w: 9, sx: 10, sy: -8}) + shape('M-26,-200 Q0,-212 26,-200 L30,-92 L-30,-92Z', '#ffa765', '#e27a30', {w: 7, sx: 5, sy: -4}) + shape('M-170,-70 Q0,-124 170,-70 Q176,-44 150,-46 Q0,-84 -150,-46 Q-176,-44 -170,-70Z', '#ff8a3c', '#cf5f1c', {w: 9, sx: 5, sy: -5}));
+export const stopSign = (x, y, rot = 0, s = 1) => tf(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, line('M0,60 V230', 22) + line('M0,60 V228', 11, '#d8d4e6') + shape('M-34,-82 L34,-82 L82,-34 L82,34 L34,82 L-34,82 L-82,34 L-82,-34Z', C.tie, '#962a28', {w: 9, sx: 5, sy: -5}) + p('M-29,-70 L29,-70 L70,-29 L70,29 L29,70 L-29,70 L-70,29 L-70,-29Z', 'none', 'stroke="#fffaf0" stroke-width="7"') + word('STOP', 0, 17, 47, '#fffaf0'));
+/** Ten haircuts, nine stamps. last 0..1 = the tenth landing. */
+export const loyaltyCard = (x, y, rot = 0, s = 1, last = 0) => tf(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, shape('M-150,-104 L150,-104 L150,104 L-150,104Z', '#fffaf0', '#e6dccb', {w: 8, sx: 4, sy: -4}) + p('M-146,-100 H146 V-52 H-146Z', '#2f8f88') + word('MEH CUTS CLUB', 0, -64, 32, '#fffaf0')
+  + Array.from({length: 10}, (_, i) => { const cx = -112 + (i % 5) * 56, cy = -10 + Math.floor(i / 5) * 60, on = i < 9 ? 1 : last; return `<circle cx="${cx}" cy="${cy}" r="24" fill="#fff" stroke="${C.ink}" stroke-width="5"/>` + (i === 9 && !on ? word('FREE', cx, cy + 6, 16) : '') + (on > 0 ? tf(`translate(${cx} ${cy}) rotate(${(i * 37) % 40 - 20}) scale(${1 + (1 - on) * 1.6})`, `<g opacity="${Math.min(1, on * 2)}"><circle r="19" fill="${C.tie}"/><path d="M-9,-1 L-3,7 L10,-8" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`) : ''); }).join(''));
+export const stamper = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, shape('M-14,-70 L14,-70 L18,-6 L-18,-6Z', '#8a5138', '#5f3626', {w: 7, sx: 4, sy: -4}) + `<circle cx="0" cy="-78" r="22" fill="#a86a44" stroke="${C.ink}" stroke-width="7"/>` + shape('M-34,-8 L34,-8 L34,14 L-34,14Z', C.tie, '#962a28', {w: 7, sx: 3, sy: -3}));
+/** Everything he has. */
+export const cash = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, [-34, -17, 0, 17, 34].map((a, i) => tf(`rotate(${a} 0 60)`, shape('M-26,-66 L26,-66 L26,40 L-26,40Z', i % 2 ? '#7fb58a' : '#5f9e6e', '#437a54', {w: 6, sx: 3, sy: -3, inside: `<circle cx="0" cy="-14" r="13" fill="#cfe8cf"/>`}))).join(''));
+export const bill = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, shape('M-56,-84 L56,-84 L56,78 L38,66 L19,78 L0,66 L-19,78 L-38,66 L-56,78Z', '#fffaf0', '#e6dccb', {w: 7, sx: 4, sy: -4}) + word('1 ROAD', 0, -44, 26) + line('M-38,-26 H38', 4, '#cdbda6') + word('80', 0, 34, 60, C.tie));
+/** Over the whole head, fresh from the wash. off 0..1 = pulled away. */
+export const towel = (off = 0) => tf(`translate(${off * 260} ${-off * 420}) rotate(${off * 50})`, shape('M-166,96 C-196,-60 -150,-196 0,-200 C150,-196 196,-60 166,96 Q124,124 86,96 Q44,128 0,100 Q-44,128 -86,96 Q-124,124 -166,96Z', '#f6c9b4', '#dba38b', {w: 9, sx: 14, sy: -10, inside: line('M-190,40 Q0,84 190,40 M-190,62 Q0,106 190,62', 9, '#e8967f') + line('M-70,-150 Q-100,-80 -92,0 M60,-150 Q96,-70 84,10', 5, '#dba38b')}));
+export const streetMap = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, shape('M-96,-54 L-48,-66 L0,-54 L48,-66 L96,-54 L96,60 L48,48 L0,60 L-48,48 L-96,60Z', '#fffaf0', '#d9cfc4', {w: 7, sx: 4, sy: -4, inside: line('M-100,-10 Q-40,-30 0,6 T100,0', 9, '#5b7fb5') + line('M-60,-70 L-20,60 M40,-70 L60,60', 6, '#e8967f')}) + line('M-48,-66 V48 M0,-54 V60 M48,-66 V48', 4, '#cdbda6') + word('?', 72, 40, 40, C.tie));

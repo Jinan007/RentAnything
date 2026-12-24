@@ -292,6 +292,29 @@ christmas gift, last minute gift, forgot a gift, christmas comedy, funny christm
 **Pinned comment:**
 What's the worst gift you ever gave in a panic?
 
+# Episode 13
+
+**Title:** When you walk into a room and forget why
+
+**Backup titles:**
+- POV: you had ONE thing to get from the kitchen
+- My brain the second I walk through a doorway
+
+**Description:**
+"Why am I here?" "I just had it." The living room is flooding, Gus is holding the pipe, and the bucket is right there.
+
+What did you last walk into a room for and forget?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+walk into a room and forget, forgot why i came here, doorway effect, forgetful, brain fog funny, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, everyday problems, my brain be like, pov animation, cartoon comedy, flooded house, milo and his brain, milo and brain
+
+**Pinned comment:**
+What did you last walk into a room for and forget?
+
 # Channel trailer
 
 **Title (16:9 trailer):** Milo is doing his best. His brain is not helping.

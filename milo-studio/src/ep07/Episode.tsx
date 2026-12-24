@@ -25,7 +25,7 @@ export const Episode: React.FC = () => {
   useEffect(() => {
     const h = delayRender(`frame ${f}`, {timeoutInMilliseconds: 120000});
     draw.current ??= document.fonts.load('80px "Archivo Black"').then(() => createScene(ref.current!));
-    queue.current = queue.current.then(async () => { await (await draw.current!)(f); }).then(() => { continueRender(h); continueRender(handle); }, (e) => cancelRender(e));
+    queue.current = queue.current.then(async () => { await (await draw.current!)(f); for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r)); }).then(() => { continueRender(h); continueRender(handle); }, (e) => cancelRender(e));
   }, [f, handle]);
   const up = (a: number, d: number) => Math.min(1, Math.max(0, (t - a) / d));
   const k = Math.max(...STOPS.map(([a, b]) => up(a, .18) * (1 - up(b, .12)))), flash = Math.max(...STOPS.map(([a]) => (t >= a ? 1 - up(a, .14) : 0)));

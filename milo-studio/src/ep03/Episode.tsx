@@ -25,7 +25,7 @@ export const Episode: React.FC = () => {
   useEffect(() => {
     const h = delayRender(`frame ${f}`, {timeoutInMilliseconds: 120000});
     draw.current ??= document.fonts.load('80px "Archivo Black"').then(() => createScene(ref.current!));
-    queue.current = queue.current.then(async () => { await (await draw.current!)(f); }).then(() => { continueRender(h); continueRender(handle); }, (e) => cancelRender(e));
+    queue.current = queue.current.then(async () => { await (await draw.current!)(f); for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r)); }).then(() => { continueRender(h); continueRender(handle); }, (e) => cancelRender(e));
   }, [f, handle]);
   const up = (a: number, d: number) => Math.min(1, Math.max(0, (t - a) / d));
   const k = Math.max(...STOPS.map(([a, b]) => up(a, .18) * (1 - up(b, .12)))), flash = Math.max(...STOPS.map(([a]) => (t >= a ? 1 - up(a, .14) : 0)));
@@ -35,7 +35,7 @@ export const Episode: React.FC = () => {
       <AbsoluteFill style={{opacity: k, background: 'radial-gradient(ellipse 62% 46% at 50% 46%, rgba(18,20,48,0) 45%, rgba(18,20,48,.38) 100%)'}} />
       <AbsoluteFill style={{opacity: flash * .6, background: '#dfe8ff'}} />
       <Caption t={t} />
-      <Subscribe t={t} from={timing.lines[timing.lines.length - 1].end} />
+      <Subscribe t={t} from={timing.lines[timing.lines.length - 1].end} top={.022} />
       <Audio src={staticFile('ep03/mix.mp3')} />
     </AbsoluteFill>
   );

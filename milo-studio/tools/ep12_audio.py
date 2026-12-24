@@ -12,7 +12,7 @@ for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.flac'); assert r == R
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
 E = dict(freeze=end['milo1'] + .1, wrap=end['brain2'] + .1, give=at['milo4'] - .2, take=at['gus2'] - .15, open=end['milo5'] + .12, grab=at['gus3'] - .1, open2=at['milo6'] - .4, freeze2=end['grandma2'] + .15, unfreeze2=at['milo8'] - .12, hand=end['milo8'] + .1, glow=at['grandma3'] - .15,
-         pick=at['gus4'] - .2, tail=end['gus4'] + .3); E['unfreeze'] = E['wrap']  # tail = the next present swings up, and it is frame 0 again
+         pick=at['gus4'] - .2, tail=end['gus4'] + 1.25); E['unfreeze'] = E['wrap']  # tail = the next present swings up, and it is frame 0 again
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 8 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]; HUSH = (E['open'], at['grandma1'] - .1)  # HUSH: only the music stops
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)

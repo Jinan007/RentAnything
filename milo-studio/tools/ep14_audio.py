@@ -11,7 +11,7 @@ voice = {}; at = {}; end = {}; t = 0
 for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.flac'); assert r == R
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
-E = dict(freeze=end['denise1'] + .1, unfreeze=at['milo4'] - .85, jump=end['gus1'] + .08, freeze2=end['milo5'] + .15, unfreeze2=at['milo7'] - .15, eat=end['milo7'], release=at['gus2'] - .3, slip=end['gus2'] + .05, tail=end['gus2'] + .95)  # tail = the list goes up, and it is frame 0 again
+E = dict(freeze=end['denise1'] + .1, unfreeze=at['milo4'] - .85, jump=end['gus1'] + .08, freeze2=end['milo5'] + .15, unfreeze2=at['milo7'] - .15, eat=end['milo7'], release=at['gus2'] - .3, slip=end['gus2'] + .05, tail=end['gus2'] + 1.2)  # tail = the list goes up, and it is frame 0 again
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 9 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]; HUSH = (E['jump'], at['denise2'] - .1)  # HUSH: only the music stops
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)

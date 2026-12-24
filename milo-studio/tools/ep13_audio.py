@@ -11,7 +11,7 @@ voice = {}; at = {}; end = {}; t = 0
 for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.flac'); assert r == R
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
-E = dict(freeze=end['gus1'] + .1, unfreeze=at['milo4'] - .12, dash=end['milo4'] + .05, back=at['gus2'] - .2, pic=end['milo5'] + .12, spit=at['gus3'] - .06, run=end['milo6'] + .05, freeze2=end['milo6'] + .8, tail=end['brain3'] + .75)  # tail = one finger goes up, and it is frame 0 again
+E = dict(freeze=end['gus1'] + .1, unfreeze=at['milo4'] - .12, dash=end['milo4'] + .05, back=at['gus2'] - .2, pic=end['milo5'] + .12, spit=at['gus3'] - .06, run=end['milo6'] + .05, freeze2=end['milo6'] + .8, tail=end['brain3'] + 1.2)  # tail = one finger goes up, and it is frame 0 again
 E['unfreeze2'] = E['tail']
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 9 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]; HUSH = (E['pic'], at['grandma1'] - .1)  # HUSH: only the music stops

@@ -12,7 +12,7 @@ for i, gap, _ in SCRIPT:
     x, r = sf.read(f'{V}/{i}.flac'); assert r == R
     voice[i] = x; at[i] = round((t + gap) * FPS) / FPS; t = end[i] = at[i] + len(x) / R
 E = dict(freeze=end['denise1'] + .12, unfreeze=at['milo4'] - .1, crack=end['milo5'] + .12, land=end['milo5'] + .5, perch=end['milo5'] + 1.1, flag=at['brain3'] - .06, enter=end['brain3'] + .16, stand=at['grandma1'] - .14, leave=end['grandma1'] + .2, new=at['denise3'] - .42, slap=at['denise3'] - .12,
-         freeze2=end['denise3'] + .2, unfreeze2=at['milo7'] - .12, flip=end['denise4'] + .05, tail=end['denise4'] + .85)  # tail = he takes a run-up and hits the glass on frame 0
+         freeze2=end['denise3'] + .2, unfreeze2=at['milo7'] - .12, flip=end['denise4'] + .05, tail=end['denise4'] + 1.2)  # tail = he takes a run-up and hits the glass on frame 0
 E = {k: round(v * FPS) / FPS for k, v in E.items()}
 DUR = E['tail'] + 8 / FPS; STOPS = [(E['freeze'], E['unfreeze']), (E['freeze2'], E['unfreeze2'])]; HUSH = (E['crack'], at['brain3'] - .1)  # HUSH: only the music stops
 N = int(DUR * R); T = np.arange(N) / R; rng = np.random.default_rng(4); mix = np.zeros(N)

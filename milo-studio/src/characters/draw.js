@@ -212,6 +212,9 @@ const CAST = {
   bigguy: {pal: {skin: '#b9785a', skinD: '#955a45', bag: '#8a4c48', hair: '#2f2026', hairL: '#4c3840'}, dark: '#1e1319', top: '#d8604c', topD: '#aa4038', wide: 1.18, beard: 1, front: null},
   teen: {pal: {skin: '#dca37c', skinD: '#bb7c60', bag: '#ab6c68', hair: '#5b7fb5', hairL: '#8fb0dc'}, dark: '#3f5d8c', top: '#e9e0d2', topD: '#c2b6aa', phones: 1,
     front: 'M-156,-22 C-182,-120 -110,-186 0,-186 C110,-186 182,-120 156,-22 Q0,-70 -156,-22Z'},
+  bob: {pal: {skin: '#f2bd9c', skinD: '#d9967a', bag: '#c98a86', hair: '#f0cf7e', hairL: '#fbe6ae'}, dark: '#c79c4a', top: '#5aa9d6', topD: '#3d82ac', wide: 1.2, cheeks: 1,
+    back: () => dots([[-138, -40, 40], [138, -40, 40], [-150, 14, 34], [150, 14, 34]], C.hair), front: 'M-152,2 C-172,-100 -110,-170 0,-170 C110,-170 172,-100 152,2 Q140,-28 112,-34 Q104,-66 70,-52 Q48,-84 14,-58 Q-14,-84 -42,-56 Q-76,-72 -92,-38 Q-136,-34 -152,2Z',
+    body: () => [-104, -52, 0, 52, 104].map((x) => line(`M${x},120 V330`, 9, '#8cc7e8')).join('') + `<rect x="-140" y="300" width="280" height="40" fill="#6d4a3c"/>`},
   office: {pal: {skin: '#8f5a44', skinD: '#6f4234', bag: '#6d3a3a', hair: '#2b1c24', hairL: '#48323c'}, dark: '#1a1016', top: '#c85f86', topD: '#99405f',
     back: () => dots([[-130, -60, 62], [130, -60, 62], [-150, 20, 50], [150, 20, 50], [-80, -140, 62], [80, -140, 62], [0, -165, 62]], C.hair),
     front: 'M-150,-2 C-168,-100 -100,-168 0,-168 C100,-168 168,-100 150,-2 Q120,-70 60,-88 Q0,-66 -60,-88 Q-120,-70 -150,-2Z'},
@@ -226,6 +229,7 @@ export function extra(who, {expr = 'stare', head = [0, 0, 0], arms = 'hang', und
     let h = k.back ? k.back() : '';
     for (const q of [-1, 1]) h += tf(`translate(${q * 150} 24) scale(${q} 1)`, shape('M-14,-28 C14,-40 34,-20 28,6 C24,28 4,36 -14,26Z', C.skin, C.skinD, {w: 7, sx: 5, sy: -4}));
     h += shape(HEAD, C.skin, C.skinD, {sx: 17, sy: -15});
+    if (k.cheeks) h += [-1, 1].map((q) => `<ellipse cx="${q * 100}" cy="82" rx="26" ry="17" fill="#ec8f7c"/>`).join('');
     if (k.beard) h += shape('M-150,10 Q-128,60 -84,62 Q0,46 84,62 Q128,60 152,10 C156,100 90,166 4,166 C-90,166 -156,100 -150,10Z', C.hair, k.dark, {sx: 12, sy: -9});
     h += eye(-54, 22, e, false) + eye(54, 22, e, false) + line('M-3,56 Q15,66 2,76', 6);
     h += k.beard ? withColours({ink: '#f3e2d2'}, () => mouth(e.mouth, 0, 102)) : mouth(e.mouth, 0, 102);
@@ -348,3 +352,27 @@ export const bird = (x, y, flap = 0, look = 1) => tf(`translate(${x} ${y}) scale
 /** Denise cleans the street. */
 export const vest = () => shape('M-84,114 C-122,142 -128,240 -122,304 L-20,308 L-30,140 L30,140 L20,308 L122,304 C128,240 122,142 84,114 L40,118 L0,160 L-40,118Z', '#e8743b', '#b9532a', {w: 7, sx: 8, sy: -7, inside: line('M-130,262 L-16,268 M16,268 L130,262', 20, '#fffaf0')});
 export const broom = (x, y, rot = 0) => tf(`translate(${x} ${y}) rotate(${rot})`, line('M0,-236 V0', 22) + line('M0,-236 V0', 11, '#b98556') + shape('M-52,-6 L52,-6 L74,74 Q0,92 -74,74Z', '#d9c08a', '#ad9058', {w: 8, sx: 8, sy: -6, inside: line('M-34,10 L-46,76 M-12,10 L-16,80 M12,10 L16,80 M34,10 L46,76', 5, '#8f7443')}) + shape('M-56,-22 L56,-22 L58,6 L-58,6Z', '#4d6584', '#384b68', {w: 7, sx: 5, sy: -4}));
+
+/* ---------- the man whose name is everywhere ---------- */
+const BLACK = 'font-family="Archivo Black, Arial Black, Arial" font-weight="900" text-anchor="middle"';
+const word = (t, x, y, size, col = C.ink) => `<text x="${x}" y="${y}" ${BLACK} font-size="${size}" fill="${col}">${t}</text>`;
+/** Only somebody's arms, to lay over another person (a hug). */
+export const armsOf = (who, [l, r]) => { const k = CAST[who]; return withColours(k.pal, () => tf(`scale(${k.wide ?? 1} 1)`, [l, r].map((a) => limb(a, 46, k.top, k.topD) + hand(a[2][0], a[2][1], 90)).join(''))); };
+export const bobCap = () => shape('M-138,-62 C-150,-222 150,-222 138,-62 Q0,-104 -138,-62Z', '#f07f6a', '#bf5648', {w: 9, sx: 10, sy: -7}) + shape('M-84,-82 C-92,-196 92,-196 84,-82 Q0,-104 -84,-82Z', '#fffaf0', '#d9cfc4', {w: 7, sx: 6, sy: -4}) + word('BOB', 0, -108, 62, C.tie)
+  + shape('M-144,-66 Q0,-116 144,-66 Q160,-32 118,-36 Q0,-74 -118,-36 Q-160,-32 -144,-66Z', '#bf5648', '#8f3d34', {w: 9, sx: 5, sy: -4});
+/** On his chest, inside the body's own width. */
+export const bobBadge = (x = -28, y = 192) => tf(`translate(${x} ${y}) rotate(-4)`, shape('M-62,-46 L62,-46 L62,46 L-62,46Z', '#fffaf0', '#e6dccb', {w: 7, sx: 3, sy: -3, inside: p('M-70,-52 H70 V-20 H-70Z', C.tie)}) + word('HELLO I&apos;M', 0, -26, 18, '#fffaf0') + word('BOB', 0, 33, 54));
+export const bobBuckle = () => `<rect x="-40" y="292" width="80" height="42" rx="9" fill="#d8d4e6" stroke="${C.ink}" stroke-width="7"/>` + word('BOB', 0, 324, 30);
+/** Written by hand, by somebody who did not care. */
+export const steveSticker = (x = -28, y = 192, rot = 5, s = 1) => tf(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, shape('M-80,-54 L80,-58 L82,54 L-78,58Z', '#fffaf0', '#e6dccb', {w: 7, sx: 4, sy: -4}) + word('BIG', 0, -8, 40, '#2f8f88') + word('STEVE', 0, 38, 41, '#2f8f88'));
+/** A paper cup. (x, y) = its middle. show 0..1 = how much of the name is written. */
+export const cup = (x, y, name = [], {rot = 0, s = 1, show = 1} = {}) => { const id = `q${uid++}`; return tf(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, shape('M-52,-62 L52,-62 L40,70 L-40,70Z', '#fffaf0', '#d9cfc4', {w: 8, sx: 6, sy: -4, inside: p('M-60,-34 H60 V44 H-60Z', '#f4d9b8')}) + shape('M-58,-80 L58,-80 L60,-60 L-60,-60Z', '#6d4a3c', '#4a3029', {w: 7, sx: 4, sy: -3})
+  + `<clipPath id="${id}"><rect x="-56" y="-40" width="${112 * show}" height="90"/></clipPath><g clip-path="url(#${id})">` + (name.length > 1 ? word(name[0], 0, 0, 33) + word(name[1], 0, 29, 23) : name.length ? word(name[0], 0, 17, 33) : '') + '</g>'); };
+export const mug = (x, y, name = 'BOB', rot = 0, s = 1) => tf(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, line('M-48,-26 C-96,-34 -96,36 -46,30', 24) + line('M-48,-26 C-96,-34 -96,36 -46,30', 11, C.tie) + shape('M-54,-56 L54,-56 L50,54 Q0,64 -50,54Z', C.tie, '#962a28', {w: 8, sx: 7, sy: -5}) + word(name, 0, 18, 46, '#fffaf0'));
+/** What a hug leaves behind. Goes in `on`. */
+export const cheekPrint = (k = 1) => tf('translate(98 88) rotate(9)', `<g opacity="${k}"><rect x="-40" y="-20" width="80" height="42" rx="7" fill="#d9705f" fill-opacity=".34" stroke="#b5463c" stroke-width="4"/>` + word('BOB', 0, 14, 34, '#a8362f') + '</g>');
+/** Clipped to the rim of the hood, in Milo's space. card = the name going in, k 0..1 = how deep, run = the paper that comes out. */
+export const shredder = (name, k = 0, run = 0, shake = 0, s = 1) => { const id = `v${uid++}`, y = mix(-66, 6, k), n = 7;
+  return tf(`translate(${214 + shake} 152) scale(${s})`, `<clipPath id="${id}"><rect x="-80" y="-170" width="160" height="156"/></clipPath><g clip-path="url(#${id})">` + tf(`translate(0 ${y}) rotate(${-3 + shake})`, shape('M-45,-30 L45,-30 L45,30 L-45,30Z', '#fffaf0', '#e6dccb', {w: 6, sx: 3, sy: -3}) + word(name, 0, 13, name.length > 3 ? 30 : 38, C.tie)) + '</g>'
+    + (run > 0 ? Array.from({length: n}, (_, i) => { const x = -36 + i * 12, l = 14 + run * (26 + (i * 37) % 17), w = Math.sin(run * 9 + i * 1.7) * 5; return line(`M${x},14 q${w},${l * .5} ${w * .4},${l}`, 11) + line(`M${x},14 q${w},${l * .5} ${w * .4},${l}`, 6, '#fffaf0'); }).join('') : '')
+    + shape('M-62,-16 L62,-16 L56,20 L-56,20Z', '#5b5468', '#3d374a', {w: 7, sx: 5, sy: -4}) + line('M-48,-14 H48', 6) + `<circle cx="42" cy="6" r="5" fill="${run > 0 || k > 0 ? '#e23b2e' : '#8f87b0'}"/>`); };

@@ -200,6 +200,29 @@ left on seen, left on read, seen and no reply, when they don't text back, textin
 **Pinned comment:**
 Look at the wall behind Milo in the very first second. This is not his first investigation.
 
+# Episode 9
+
+**Title:** When you forget someone's name one second after they say it
+
+**Backup titles:**
+- POV: he just told you his name and it's already gone
+- My brain when someone says "And your name?"
+
+**Description:**
+"What was his name?" "I threw it out." Bob has introduced himself. His name is also on his cap, his badge and his cup. It is not enough.
+
+What do you do when the name is gone: ask again, or say "buddy" forever?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+forgetting names, forgot someone's name, bad with names, forgetting a name instantly, meeting new people, awkward introductions, name on coffee cup, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, awkward moments, introvert humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+How many times could you read his name?
+
 # Channel trailer
 
 **Title (16:9 trailer):** Milo is doing his best. His brain is not helping.

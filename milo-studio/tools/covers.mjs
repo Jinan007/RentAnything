@@ -17,6 +17,6 @@ for (const n of process.argv.slice(2)) {
   const line = (t, i, a) => `<div style="font-size:${Math.min(200, 1180 / t.length * 1.18)}px;color:${i === a.length - 1 ? '#ffd23f' : '#fff'}">${t}</div>`;
   await p.setContent(`<style>@font-face{font-family:A;src:url(data:font/woff2;base64,${font})}*{margin:0}div{font-family:A;line-height:1.02;letter-spacing:-4px;-webkit-text-stroke:36px #2b1a2a;paint-order:stroke fill}</style><img src="data:image/png;base64,${fs.readFileSync(png).toString('base64')}" style="position:absolute;width:1080px;filter:${e.filter ?? 'none'}"><section style="position:absolute;top:${e.y}px;width:1080px;text-align:center;transform:rotate(-3deg)">${e.t.map(line).join('')}</section>`);
   await p.evaluate(() => document.fonts.ready); await p.screenshot({path: `${dir}/${slug}-Cover.jpg`, type: 'jpeg', quality: 92});
-  fs.copyFileSync(video, `${dir}/${slug}-HD.mp4`); fs.writeFileSync(`${dir}/${slug}-YouTube.txt`, text(n).replace(/\r?\n/g, '\r\n')); console.log(dir);
+  fs.copyFileSync(e.v ? `out/Episode-0${n}.mp4` : video, `${dir}/${slug}-HD.mp4`); fs.writeFileSync(`${dir}/${slug}-YouTube.txt`, text(n).replace(/\r?\n/g, '\r\n')); console.log(dir);
 }
 await b.close();

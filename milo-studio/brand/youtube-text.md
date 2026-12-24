@@ -246,6 +246,29 @@ bad haircut, hate my haircut, saying you love your haircut, hairdresser holding 
 **Pinned comment:**
 Have you ever told a hairdresser the truth?
 
+# Episode 11
+
+**Title:** When you push a door that says PULL
+
+**Backup titles:**
+- POV: you pushed the door and everyone saw
+- My brain when the sign clearly says PULL
+
+**Description:**
+"She saw us push." "So we push forever." Milo could have pulled the door. Now there is no door.
+
+Push or pull: what do you do when there is no sign?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+push pull door, pushing a pull door, door says pull, awkward moments, embarrassing moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, introvert humor, public embarrassment, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Be honest. When did you last push a pull door?
+
 # Channel trailer
 
 **Title (16:9 trailer):** Milo is doing his best. His brain is not helping.

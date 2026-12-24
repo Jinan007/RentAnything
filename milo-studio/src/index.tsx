@@ -10,6 +10,7 @@ import {Episode as Episode08, FRAMES as FRAMES08} from './ep08/Episode';
 import {Episode as Episode07, FRAMES as FRAMES07} from './ep07/Episode';
 import {Episode as Episode09, FRAMES as FRAMES09} from './ep09/Episode';
 import {Episode as Episode10, FRAMES as FRAMES10} from './ep10/Episode';
+import {Episode as Episode11, FRAMES as FRAMES11} from './ep11/Episode';
 import {Trailer, FRAMES as TRAILER} from './trailer/Trailer';
 
 registerRoot(() => <>
@@ -23,6 +24,7 @@ registerRoot(() => <>
   <Composition id="Ep07" component={Episode07} durationInFrames={FRAMES07} fps={30} width={1080} height={1920} />
   <Composition id="Ep09" component={Episode09} durationInFrames={FRAMES09} fps={30} width={1080} height={1920} />
   <Composition id="Ep10" component={Episode10} durationInFrames={FRAMES10} fps={30} width={1080} height={1920} />
+  <Composition id="Ep11" component={Episode11} durationInFrames={FRAMES11} fps={30} width={1080} height={1920} />
   <Composition id="Trailer" component={Trailer} durationInFrames={TRAILER} fps={30} width={1920} height={1080} />
   <Composition id="TrailerShort" component={Trailer} durationInFrames={TRAILER} fps={30} width={1080} height={1920} />
 </>);

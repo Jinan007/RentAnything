@@ -8,7 +8,7 @@ export const EP = { // frame, lines, distance from the top, folder name (v, x: v
   7: {f: 475, t: ['BE A PLANT'], y: 130, n: 'Same Way', v: 'ep07.mp4'}, 8: {f: 500, t: ['HE SAW IT'], y: 1540, n: 'No Reply', v: 'ep08.mp4'}, 9: {f: 484, t: ['WHAT WAS', 'HIS NAME?'], y: 1500, n: 'Forgot The Name', v: 'Episode-9.mp4'},
   10: {f: 368, t: ['YOU', 'LIKE IT?'], y: 1230, n: 'Haircut'}, 11: {f: 42, t: ['SHE SAW', 'US PUSH'], y: 1370, n: 'Push Pull Door'},
   12: {f: 98, t: ['WE GOT HIM', 'NOTHING'], y: 1340, n: 'Christmas Gift', filter: 'brightness(1.25) saturate(1.15)'}, 13: {f: 300, t: ['WHY AM', 'I HERE?'], y: 250, n: 'Forgot Why'},
-  14: {f: 400, t: ['NEW YEAR', 'NEW ME'], y: 250, n: 'New Year'}};
+  14: {f: 400, t: ['NEW YEAR', 'NEW ME'], y: 70, n: 'New Year'}};
 const font = fs.readFileSync('node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2').toString('base64'), b = await chromium.launch(), p = await b.newPage({viewport: {width: 1080, height: 1920}});
 const md = fs.readFileSync('brand/youtube-text.md', 'utf8'), text = (n) => md.split(/^(?=# )/m).find((x) => x.startsWith(`# Episode ${n}\n`)).replaceAll('**', '').trim() + '\n';
 for (const n of process.argv.slice(2)) {

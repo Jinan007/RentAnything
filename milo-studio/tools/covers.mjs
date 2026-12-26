@@ -9,10 +9,10 @@ export const EP = { // frame, lines, distance from the top, folder name (v, x: v
   10: {f: 368, t: ['YOU', 'LIKE IT?'], y: 1230, n: 'Haircut'}, 11: {f: 42, t: ['SHE SAW', 'US PUSH'], y: 1370, n: 'Push Pull Door'},
   12: {f: 98, t: ['WE GOT HIM', 'NOTHING'], y: 1340, n: 'Christmas Gift', filter: 'brightness(1.25) saturate(1.15)'}, 13: {f: 300, t: ['WHY AM', 'I HERE?'], y: 250, n: 'Forgot Why'},
   14: {f: 400, t: ['NEW YEAR', 'NEW ME'], y: 70, n: 'New Year'},
-  15: {f: 20, t: ['WHAT?'], y: 60, n: 'Say What'}, 16: {f: 2, t: ["DIDN'T BUY", 'ANYTHING'], y: 1480, n: 'Bought Nothing'}, 17: {f: 2, t: ['LOVE YOU,', 'BOSS'], y: 1480, n: 'Love You Boss'},
-  18: {f: 2, t: ["IT'S FROM", '2016'], y: 60, n: 'Old Photo'}, 19: {f: 2, t: ['WHAT DO', 'I DO?'], y: 1480, n: 'Happy Birthday'},
-  20: {f: 27, t: ["THAT WASN'T", 'ME'], y: 1380, n: 'Growling Stomach'}, 21: {f: 2, t: ['TOO FAR', 'AWAY'], y: 1480, n: 'Holding the Door'}, 22: {f: 2, t: ['ANY PLANS', 'THIS WEEKEND?'], y: 1480, n: 'Dentist'},
-  23: {f: 2, t: ['ONE', 'PERCENT'], y: 1480, n: 'One Percent'}, 24: {f: 18, t: ['WHAT WAS', 'THAT?'], y: 60, n: 'Home Alone'}}; // 15 to 19: check the frames again after the real voices
+  15: {f: 0, t: ['WHAT?'], y: 1560, n: 'Say What'}, 16: {f: 0, t: ["DIDN'T BUY", 'ANYTHING'], y: 1480, n: 'Bought Nothing'}, 17: {f: 0, t: ['LOVE YOU,', 'BOSS'], y: 1480, n: 'Love You Boss'},
+  18: {f: 0, t: ["IT'S FROM", '2016'], y: 60, n: 'Old Photo'}, 19: {f: 0, t: ['WHAT DO', 'I DO?'], y: 1480, n: 'Happy Birthday'},
+  20: {f: 0, t: ['NOT ME'], y: 1610, n: 'Growling Stomach'}, 21: {f: 0, t: ['TOO FAR', 'AWAY'], y: 1480, n: 'Holding the Door'}, 22: {f: 0, t: ['ANY PLANS', 'THIS WEEKEND?'], y: 1480, n: 'Dentist'},
+  23: {f: 0, t: ['ONE', 'PERCENT'], y: 1480, n: 'One Percent'}, 24: {f: 18, t: ['WHAT WAS', 'THAT?'], y: 60, n: 'Home Alone'}};
 const font = fs.readFileSync('node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2').toString('base64'), b = await chromium.launch(), p = await b.newPage({viewport: {width: 1080, height: 1920}});
 const md = fs.readFileSync('brand/youtube-text.md', 'utf8'), text = (n) => md.split(/^(?=# )/m).find((x) => x.startsWith(`# Episode ${n}\n`)).replaceAll('**', '').trim() + '\n';
 for (const n of process.argv.slice(2)) {

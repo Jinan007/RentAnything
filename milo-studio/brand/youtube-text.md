@@ -350,3 +350,118 @@ Meet Milo. He just wants to get through one day without being noticed. His Brain
 Short animated comedy about small everyday disasters.
 
 **Pinned comment:** Which plan would you have tried?
+
+# Episode 15
+
+**Title:** When you say "what?" three times and still can't hear them
+
+**Backup titles:**
+- POV: you said yes and have no idea to what
+- My brain after the second "what?"
+
+**Description:**
+"That's two whats." "I need one more." "Three is illegal." So Milo just said yes. He probably shouldn't have.
+
+What is the worst thing you ever said yes to without hearing it?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+saying what three times, cant hear someone, pretending to hear, just nodding, said yes by accident, marathon, awkward conversation, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+What is the worst thing you ever said yes to without hearing it?
+
+# Episode 16
+
+**Title:** When you leave a store without buying anything
+
+**Backup titles:**
+- POV: you bought nothing and now you look guilty
+- My brain walking past the security guard
+
+**Description:**
+"I didn't buy anything." "She thinks we stole." All they had to do was walk out. Slowly. Whistling.
+
+Do you also buy gum just so you can leave?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+leaving a store without buying anything, security guard, looking guilty, feeling guilty for no reason, shopping anxiety, walk innocent, grocery store, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Do you also buy gum just so you can leave?
+
+# Episode 17
+
+**Title:** When you accidentally say "love you" to your boss
+
+**Backup titles:**
+- POV: you ended a work talk with "love you"
+- My brain fixing one small mistake at work
+
+**Description:**
+"Okay, bye. Love you." You can't take it back. But if you say it to everyone, it's just manners.
+
+Who did you accidentally say "love you" to?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+accidentally said love you to boss, love you by accident, awkward work moments, office humor, work comedy, boss, bye love you, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+Who did you accidentally say "love you" to?
+
+# Episode 18
+
+**Title:** When you accidentally like a photo from years ago
+
+**Backup titles:**
+- POV: your thumb slipped and it's from 2016
+- My brain after one wrong like
+
+**Description:**
+"It's from 2016." "We have to move." Unliking it looks sneaky. Liking all of them is a hobby.
+
+How far back did your thumb slip?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+accidentally liked an old photo, deep like, scrolling too far, liked a photo from years ago, social media fails, old photos, stalking her page, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+How far back did your thumb slip?
+
+# Episode 19
+
+**Title:** When everyone sings happy birthday to you
+
+**Backup titles:**
+- POV: it's your birthday and you have hands
+- My brain during the happy birthday song
+
+**Description:**
+Do you smile? Clap? Sing along? Nobody knows. It's your day, and it will not end.
+
+What do YOU do with your hands during the song?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+happy birthday song awkward, everyone sings happy birthday, what to do with your hands, birthday party, birthday awkward, make a wish, birthday comedy, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+What do YOU do with your hands during the song?

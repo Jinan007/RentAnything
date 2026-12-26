@@ -51,7 +51,7 @@ export const cut = (t: number, q: Cam): Shot => [t, t, q];
 type Line = {id: string; who: string; start: number; end: number; amp: number[]; mouth: string[]; words: {t: string; s: number}[]};
 export type Timing<E> = {duration: number; events: E; lines: Line[]};
 export type Brainy = {in: number; out: number; faces: Keys<Expr>; arms?: Keys<unknown[]>; on?: string; over?: string; coat?: string; tilt?: number};
-export type MiloLook = {faces: Keys<Expr>; tilts: Keys<number>; poses: Keys<string>; set: Record<string, Pose>; snap?: number[]; jolts?: number[]; brains?: Brainy[]; dress?: (hands: number[][]) => {under?: string; over?: string; on?: string; front?: string; back?: string}; bob?: number; crouch?: number; step?: [number, number]; babble?: boolean; wide?: number};
+export type MiloLook = {faces: Keys<Expr>; tilts: Keys<number>; poses: Keys<string>; set: Record<string, Pose>; snap?: number[]; jolts?: number[]; brains?: Brainy[]; dress?: (hands: number[][]) => {tuck?: boolean; under?: string; over?: string; on?: string; front?: string; back?: string}; bob?: number; crouch?: number; step?: [number, number]; babble?: boolean; wide?: number};
 export type Look = {expr: Expr; arms?: Pose; head?: number[]; on?: string; under?: string; over?: string; step?: [number, number]; babble?: boolean; hold?: boolean};
 
 export const HL = [[-98, 172], [-150, 232], [-132, 300]], HR = [[98, 172], [150, 232], [132, 300]];
@@ -91,7 +91,7 @@ export function director<E extends Record<string, number>>(timing: Timing<E>, ST
       if (rise > .01) { const vb = loud('brain', t); let q = face(b.faces, t); q = blink(talk('brain', t, eyes({...q, tuft: 0, sweat: 0}, dart(t, 8, 3))), t, 9, speaking('brain', t)); const arms = b.arms ? b.arms[at(b.arms, t)][1] : B.point;
         brain = brainFront({expr: q, arms, head: (b.tilt ?? 0) + noise(t * 1.4, 22) * 4 + vb * 7 * hash(Math.floor(t * 2.6) + 5), on: b.on ?? '', over: b.over ?? '', coat: b.coat ?? ''} as never) as string; } }
     const pts = pose(o.poses, o.set, t, o.snap).map((a, n) => a.map(([x, y, ...r], k) => [x + (k ? noise(w * 1.1, 60 + n + k) * 2 : 0), y + (k ? noise(w * 1.2, 70 + n + k) * 2 : 0), ...r])), d = o.dress?.([pts[0][2], pts[1][2]]) ?? {};
-    await who.draw(miloFront({expr: e, arms: pts, brain, rise, crouch: o.crouch ?? 0, step: o.step ?? [0, 0], head: [noise(t * .7, 12) * 4, noise(t * 1.1, 13) * 3 - j * 8 + vm * 6 + (o.bob ?? 0), tilt(o.tilts, t) + noise(t * .9, 11) * 1.4 + j * 3 + vm * 3 * hash(Math.floor(t * 2.2))], under: d.under ?? '', over: d.over ?? '', on: d.on ?? '', front: d.front ?? '', back: d.back ?? ''} as never) as string, res);
+    await who.draw(miloFront({expr: e, arms: pts, brain, rise, crouch: o.crouch ?? 0, step: o.step ?? [0, 0], head: [noise(t * .7, 12) * 4, noise(t * 1.1, 13) * 3 - j * 8 + vm * 6 + (o.bob ?? 0), tilt(o.tilts, t) + noise(t * .9, 11) * 1.4 + j * 3 + vm * 3 * hash(Math.floor(t * 2.2))], under: d.under ?? '', over: d.over ?? '', on: d.on ?? '', front: d.front ?? '', back: d.back ?? '', tuck: !!d.tuck} as never) as string, res);
     const br = noise(t * .8, 16); who.mesh.scale.set(1 - br * .004, 1 + br * .007 + j * .02, 1);
   }
   async function person(who: CutOut, name: string, voice: string, t: number, res: number, seed: number, o: Look) {
@@ -121,5 +121,10 @@ export function stage(canvas: HTMLCanvasElement, o: {w?: number; h?: number; bg:
       renderer.render(scene, cam);
     }};
 }
+/** The usual framings, by where somebody stands. */
+export const near = (x: number, d = 2.5, y = 1.08, z = 0): Cam => c(x + .06, y, z, d, 0, .03), pair = (x: number, d = 2.9, y = 1.1, z = 0): Cam => c(x + .2, y, z, d, 0, .04), hood = (x: number, y = 1, z = 0): Cam => c(x + .45, y, z, 1.9, 0, .03);
+/** Paper people do not feel the lamps, so night is painted on them. */
+const NIGHT = new THREE.Color('#5a5fa6'), DAY = new THREE.Color('#ffffff');
+export const night = (k: number, ...who: CutOut[]) => who.forEach((p) => p.mat.color.copy(DAY).lerp(NIGHT, k));
 export const sharp = (d: number) => (d < 1.9 ? 3.4 : d < 2.8 ? 2.8 : 2.2);
 export {resetIds};

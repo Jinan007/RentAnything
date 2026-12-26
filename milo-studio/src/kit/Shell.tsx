@@ -27,7 +27,7 @@ export function makeEpisode({n, timing, stops, bg, subTop, scene, Over}: Opt): {
     return <AbsoluteFill style={{background: bg}}>
       <canvas ref={ref} width={W} height={H} style={{width: W, height: H}} />
       <AbsoluteFill style={{opacity: k, background: 'radial-gradient(ellipse 62% 46% at 50% 46%, rgba(18,20,48,0) 45%, rgba(18,20,48,.38) 100%)'}} /><AbsoluteFill style={{opacity: flash * .6, background: '#dfe8ff'}} />
-      {Over ? <Over t={t} /> : null}<Caption t={t} /><Subscribe t={t} from={timing.lines[timing.lines.length - 1].end} top={subTop} />
+      {Over ? <Over t={t} /> : null}<Caption t={t} />{t < timing.events.tail ? <Subscribe t={t} from={timing.lines[timing.lines.length - 1].end} top={subTop} /> : null}
       <Audio src={staticFile(`ep${n}/mix.mp3`)} />
     </AbsoluteFill>;
   };

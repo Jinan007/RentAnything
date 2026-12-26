@@ -19,6 +19,11 @@ import {Episode as Episode16, FRAMES as FRAMES16} from './ep16/Episode';
 import {Episode as Episode17, FRAMES as FRAMES17} from './ep17/Episode';
 import {Episode as Episode18, FRAMES as FRAMES18} from './ep18/Episode';
 import {Episode as Episode19, FRAMES as FRAMES19} from './ep19/Episode';
+import {Episode as Episode20, FRAMES as FRAMES20} from './ep20/Episode';
+import {Episode as Episode21, FRAMES as FRAMES21} from './ep21/Episode';
+import {Episode as Episode22, FRAMES as FRAMES22} from './ep22/Episode';
+import {Episode as Episode23, FRAMES as FRAMES23} from './ep23/Episode';
+import {Episode as Episode24, FRAMES as FRAMES24} from './ep24/Episode';
 import {Trailer, FRAMES as TRAILER} from './trailer/Trailer';
 
 registerRoot(() => <>
@@ -41,6 +46,11 @@ registerRoot(() => <>
   <Composition id="Ep17" component={Episode17} durationInFrames={FRAMES17} fps={30} width={1080} height={1920} />
   <Composition id="Ep18" component={Episode18} durationInFrames={FRAMES18} fps={30} width={1080} height={1920} />
   <Composition id="Ep19" component={Episode19} durationInFrames={FRAMES19} fps={30} width={1080} height={1920} />
+  <Composition id="Ep20" component={Episode20} durationInFrames={FRAMES20} fps={30} width={1080} height={1920} />
+  <Composition id="Ep21" component={Episode21} durationInFrames={FRAMES21} fps={30} width={1080} height={1920} />
+  <Composition id="Ep22" component={Episode22} durationInFrames={FRAMES22} fps={30} width={1080} height={1920} />
+  <Composition id="Ep23" component={Episode23} durationInFrames={FRAMES23} fps={30} width={1080} height={1920} />
+  <Composition id="Ep24" component={Episode24} durationInFrames={FRAMES24} fps={30} width={1080} height={1920} />
   <Composition id="Trailer" component={Trailer} durationInFrames={TRAILER} fps={30} width={1920} height={1080} />
   <Composition id="TrailerShort" component={Trailer} durationInFrames={TRAILER} fps={30} width={1080} height={1920} />
 </>);

@@ -62,6 +62,18 @@ class Mix:
             x = np.sin(2 * np.pi * q) + .12 * np.sin(4 * np.pi * q) if voice == 'whistle' else lowpass(np.sign(np.sin(2 * np.pi * q)) * (.8 + .2 * np.sin(2 * np.pi * 71 * u)), 2600) + .15 * norm(noise(d + 1 / R, 4000, 8)[:n])
             s.add(norm(x) * np.minimum(1, np.minimum(u / .02, np.maximum(0, d - u) / .04)), t, g); t += b * beat
         return t
+    def growl(s, when, d=1.0, g=.4, seed=3):  # a stomach
+        n = int(d * R); u = np.arange(n) / R; f = 62 + 26 * np.sin(2 * np.pi * 1.7 * u + seed) + 14 * np.sin(2 * np.pi * 4.3 * u); q = np.cumsum(f) / R; x = sum(np.sin(2 * np.pi * q * k) / k ** .7 for k in range(1, 9)) * (.45 + .55 * np.abs(np.sin(2 * np.pi * 7.5 * u + 2 * np.sin(5 * u)))) + 2 * norm(noise(d + 1 / R, 420, seed)[:n]); s.add(norm(x) * np.minimum(1, np.minimum(u / .06, np.maximum(0, d - u) / .2)), when, g)
+    def squeak(s, when, d=.35, f=900, to=1500, g=.12):
+        n = int(d * R); u = np.arange(n) / R; q = np.cumsum(f + (to - f) * u / d + 45 * np.sin(2 * np.pi * 31 * u)) / R; s.add(norm(sum(np.sin(2 * np.pi * q * k) / k for k in (1, 2, 3))) * np.minimum(1, np.minimum(u / .02, np.maximum(0, d - u) / .05)), when, g)
+    def crunch(s, when, d=.45, g=.4, seed=7):
+        n = int(d * R); x = np.zeros(n); r = np.random.default_rng(seed)
+        for _ in range(int(60 * d)): i = r.integers(0, n - 700); x[i:i + 700] += r.standard_normal(700) * np.exp(-np.arange(700) / 110) * r.uniform(.3, 1)
+        s.add(norm(lowpass(x, 6000)), when, g)
+    def slurp(s, when, d=.6, g=.14, seed=2):
+        n = int(d * R); u = np.arange(n) / R; x = np.diff(noise(d + 1 / R, 2600, seed))[:n - 1]; u = u[:n - 1]; s.add(norm(x) * (.5 + .5 * np.sin(2 * np.pi * (18 + 30 * u) * u)) * np.sin(np.pi * u / d), when, g)
+    def siren(s, when, d=1.2, g=.09):
+        n = int(d * R); u = np.arange(n) / R; q = np.cumsum(np.where((u / .3).astype(int) % 2, 620, 820)) / R; s.add((np.sin(2 * np.pi * q) + .3 * np.sin(6 * np.pi * q)) * np.minimum(1, np.minimum(u / .1, np.maximum(0, d - u) / .3)), when, g)
     def finish(s):
         starts = json.load(open(f'{s.V}/words.json')); lines = []
         for i, _, text in s.script:

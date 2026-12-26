@@ -465,3 +465,118 @@ happy birthday song awkward, everyone sings happy birthday, what to do with your
 
 **Pinned comment:**
 What do YOU do with your hands during the song?
+
+# Episode 20
+
+**Title:** When your stomach growls in a silent room
+
+**Backup titles:**
+- POV: your stomach picked the quietest room
+- My brain when my stomach starts talking
+
+**Description:**
+It's a library. It's silent. And your stomach has something to say.
+
+What sound did YOUR stomach make, and where?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+stomach growling in class, stomach growling in quiet room, silent room, library, hungry in class, skipped breakfast, quiet exam, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+What sound did YOUR stomach make, and where?
+
+# Episode 21
+
+**Title:** When you hold the door for someone too far away
+
+**Backup titles:**
+- POV: you held the door too early
+- My brain when they start running
+
+**Description:**
+You were being nice. Now he is running, and you work here.
+
+How far away is too far to hold the door?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+holding the door, hold the door too far away, holding the door for someone, awkward door, being polite, too polite, introvert problems, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+How far away is too far to hold the door?
+
+# Episode 22
+
+**Title:** When the dentist asks you a question
+
+**Backup titles:**
+- POV: your mouth is full and she wants to chat
+- My brain at the dentist
+
+**Description:**
+Your mouth is full of tools. She asks about your weekend. Now there is a cake.
+
+What did YOUR dentist ask you with your mouth full?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+dentist asks questions, at the dentist, dentist humor, dentist comedy, dentist small talk, mouth full, going to the dentist, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+What did YOUR dentist ask you with your mouth full?
+
+# Episode 23
+
+**Title:** When your phone is at 1%
+
+**Backup titles:**
+- POV: 1% and no charger
+- My brain at 1% battery
+
+**Description:**
+One percent. One message. It should have been a longer message.
+
+What is YOUR phone at right now?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+phone at 1 percent, 1% battery, low battery, phone dying, no charger, phone addiction, touch grass, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+What is YOUR phone at right now?
+
+# Episode 24
+
+**Title:** When you're home alone and hear a noise
+
+**Backup titles:**
+- POV: that was not the fridge
+- My brain at night when something goes thump
+
+**Description:**
+You live alone. Something went thump. Hide your feet.
+
+What do YOU do when you hear a noise at night?
+
+Milo and His Brain: small everyday problems, handled as badly as possible.
+
+#shorts #relatable #animation
+
+**Tags:**
+home alone at night, hearing noises at night, scared at night, noise in the house, living alone, blanket protects you, monster under the bed, awkward moments, relatable animation, funny animation, animated shorts, relatable comedy, overthinking, social anxiety humor, cartoon comedy, milo and his brain, milo and brain
+
+**Pinned comment:**
+What do YOU do when you hear a noise at night?

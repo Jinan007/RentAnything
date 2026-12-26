@@ -18,7 +18,8 @@ class Mix:
         """events(at, end) -> dict with at least tail. hush = pairs of event names where the music stops. keys = semitones up."""
         s.n, s.script, s.V = n, script, f'audio/ep{n}'; s.voice, s.at, s.end = {}, {}, {}; t = 0
         for i, gap, _ in script:
-            x, r = sf.read(f'{s.V}/{i}.flac'); assert r == R; s.voice[i] = x; s.at[i] = round((t + gap) * FPS) / FPS; t = s.end[i] = s.at[i] + len(x) / R
+            x, r = sf.read(f'{s.V}/{i}.flac'); assert r == R; s.voice[i] = x; gap = gap * .72 if gap <= .45 else gap  # quick answers: the real voices already carry a little air
+            s.at[i] = round((t + gap) * FPS) / FPS; t = s.end[i] = s.at[i] + len(x) / R
         s.E = E = {k: round(v * FPS) / FPS for k, v in events(s.at, s.end).items()}; s.dur = E['tail'] + tail / FPS; N = s.N = round(s.dur * FPS) * R // FPS; T = np.arange(N) / R; s.mix = np.zeros(N); s.stops = [(E[a], E[b]) for a, b in stops]; s.rng = np.random.default_rng(int(n))
         CH = [[q + keys for q in ch] for ch in ([53, 57, 60, 65], [58, 62, 65, 70], [55, 58, 62, 65], [48, 52, 55, 60])]; rate = np.ones(N); live = np.ones(N)
         for a, b in s.stops + [(E[a], E[b]) for a, b in hush]: q = (T >= a) & (T < b); rate[q] = np.clip(1 - (T[q] - a) / .4, 0, 1); live[q] = np.exp(-(T[q] - a) / .06)

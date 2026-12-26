@@ -12,7 +12,7 @@ const MX = .42, GX = -.52, DX = -.05, RX = 1.36, OPEN = c(0, 1.16, 0, 4.9, 0, .0
 const SHOTS: Shot[] = [
   [0, 0, OPEN], cut(E.freeze, pair(MX)), cut(A.milo2 - .06, near(MX)), cut(A.brain2 - .06, hood(MX)), cut(A.milo3 - .06, near(MX)), cut(A.brain3 - .06, hood(MX)), cut(E.unfreeze, c(MX - .1, 1.0, 0, 3.5, 0, .05)), cut(E.stop, c(DX, 1.5, -.7, 3.0, 0, .03)), cut(E.growl2, c(.05, 1.14, 0, 4.4, 0, .06)),
   cut(E.freeze2, hood(MX)), cut(E.unfreeze2, c(MX, .98, 0, 3.1, 0, .05)), cut(A.denise2 - .1, c(.06, 1.2, 0, 4.4, 0, .04)), cut(A.milo4 - .06, near(MX)), cut(E.growl3, c(-.05, 1.14, 0, 4.5, 0, .06)), cut(A.gus1 - .08, c(GX + .16, 1.14, 0, 3.0, 0, .04)), cut(A.brain5 - .1, pair(MX)),
-  cut(E.soup, c(RX - .32, 1.08, 0, 3.4, 0, .04)), cut(A.denise3 - .08, c(DX, 1.5, -.7, 3.0, 0, .03)), cut(E.slurp, c(.1, 1.12, 0, 4.9, 0, .06)), cut(A.milo5 - .08, pair(MX)),
+  cut(E.soup, c(RX - .32, 1.08, 0, 3.4, 0, .04)), cut(A.denise3 - .08, c(DX, 1.5, -.7, 3.0, 0, .03)), cut(E.slurp, c(.1, 1.12, 0, 4.9, 0, .06)), cut(A.milo5 - .08, pair(MX)), [Z.brain6 - .04, Z.brain6 + .3, c(MX + .2, 1.21, 0, 2.9, 0, .03)],
 ];
 const SET: Record<string, Pose> = {belly: [[[-98, 172], [-168, 236], [-46, 244]], [[98, 172], [168, 236], [46, 250]]], hang: [HL, HR], chair: [[[-98, 172], [-186, 230], [-160, 290]], [[98, 172], [186, 230], [160, 290]]], eat: [[[-98, 172], [-176, 236], [-70, 214]], [[98, 172], [190, 190], [44, 118]]], mark: [[[-98, 172], [-176, 236], [-70, 230]], [[98, 172], [196, 186], [150, 96]]], soup: [[[-98, 172], [-170, 236], [-60, 200]], [[98, 172], [170, 236], [60, 200]]]};
 const MILO: MiloLook = {

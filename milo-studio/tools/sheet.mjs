@@ -1,23 +1,6 @@
-// Renders design/character-sheet.png
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import { C, miloFront, miloSide, brainFront, headFront } from '../src/characters/draw.js';
-const { chromium } = createRequire(import.meta.url)('playwright');
-const W = 2000, H = 2050, at = (x, y, k, s) => `<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
-const txt = (x, y, t, size = 26, w = 700, a = 'middle', col = C.ink) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" text-anchor="${a}" fill="${col}">${t}</text>`;
-const shadow = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx * .13}" fill="#2b1a2a" opacity=".16"/>`;
-let s = `<rect width="${W}" height="${H}" fill="#f7e6cf"/><path d="M0,0H${W}V880Q1000,960 0,880Z" fill="#9ccfc6"/>`;
-s += txt(70, 96, "MILO AND HIS BRAIN", 60, 900, 'start') + txt(72, 140, 'Character sheet v2', 28, 600, 'start');
-const floor = 860, k = .92, y = floor - 452 * k;
-s += shadow(290, floor, 170) + at(290, y, k, miloFront()) + txt(290, 920, 'Front');
-s += shadow(740, floor, 170) + at(740, y, k, miloFront({expr: 'panic', arms: 'shrug', brain: brainFront({expr: 'selling', arms: 'point'})})) + txt(740, 920, 'With Brain in his hood');
-s += shadow(1370, floor, 150) + at(1370, y, k, miloSide({expr: 'dying', brain: brainFront()})) + txt(1370, 920, 'Side');
-s += shadow(1780, floor, 130) + at(1780, floor - 432 * .8, .8, brainFront()) + txt(1780, 920, 'Brain (enlarged)');
-const row = (who, list, yy, label) => { s += txt(70, yy - 200, label, 34, 900, 'start'); list.forEach(([e, t], i) => { const x = 200 + i * 320; s += at(x, yy, .78, headFront(who, e)) + txt(x, yy + 162, t); }); };
-row('milo', [['tired', 'Normal (tired)'], ['fake', 'Everything’s fine'], ['panic', 'Panic'], ['lying', 'Lying'], ['dying', 'Dying inside'], ['winning', 'Tiny victory']], 1200, 'MILO');
-row('brain', [['certain', 'Certain'], ['selling', 'Selling it'], ['scheming', 'Scheming'], ['whisper', 'Bad advice'], ['offended', 'Offended'], ['victory', 'We’re rich']], 1650, 'BRAIN');
-[C.skin, C.hair, C.hoodie, C.jeans, C.suit, C.tie, '#9ccfc6', '#f7e6cf', C.ink].forEach((c, i) => { s += `<rect x="${70 + i * 110}" y="1910" width="94" height="80" rx="14" fill="${c}" stroke="${C.ink}" stroke-width="5"/>`; });
-const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: W, height: H } });
-await pg.setContent(`<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Arial,sans-serif">${s}</svg>`);
-await pg.screenshot({ path: fileURLToPath(new URL('../design/character-sheet.png', import.meta.url)) });
-await b.close();
+// Fast contact sheet, one browser for all stills: node tools/sheet.mjs <bundle> <EpNN> <out.jpg> <frame> ...
+import {openBrowser, renderStill, selectComposition} from '@remotion/renderer'; import {execFileSync} from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path';
+const BROWSER = '/opt/pw-browsers/chromium';
+const [bundle, id, out, ...fr] = process.argv.slice(2), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sheet-')), list = fr.map(Number).sort((a, b) => a - b), n = list.length, browser = await openBrowser('chrome', {browserExecutable: BROWSER, chromiumOptions: {gl: 'swangle'}}), composition = await selectComposition({browserExecutable: BROWSER, serveUrl: bundle, id, puppeteerInstance: browser});
+let i = 0; await Promise.all([0, 1].map(async () => { while (i < n) { const k = i++; await renderStill({browserExecutable: BROWSER, chromiumOptions: {gl: 'swangle'}, composition, serveUrl: bundle, frame: list[k], output: path.join(dir, String(k).padStart(3, '0') + '.png'), scale: .4, puppeteerInstance: browser, logLevel: 'error', timeoutInMilliseconds: 90000}).catch((e) => console.log('FAIL', list[k], e.message.slice(0, 300))); } })); await browser.close({silent: true});
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-pattern_type', 'glob', '-i', dir + '/*.png', '-vf', `tile=6x${Math.ceil(n / 6)}:padding=8`, '-frames:v', '1', '-q:v', '3', out]); fs.rmSync(dir, {recursive: true});
